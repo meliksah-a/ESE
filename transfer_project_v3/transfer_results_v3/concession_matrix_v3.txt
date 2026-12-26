@@ -1,0 +1,1252 @@
+CONCESSION MATRIX (each row = base rules + that one concession; 'T' = tentative summer ESE 118 offered)
+======================================================================================================================
+Rules: Spring 2 has no 12-credit requirement; each summer holds at most ONE hard course (hard set per row key); ESE before Spring 2 only as listed
+VC = SBU visiting-student limits applied before Spring 2 (<=24 credits total, <=9 per fall/spring)
+option      T ok  last term F5 S3cr Sp2cr SBUqual ESE124          wvr 118sum calc2@SBU peak waste ESE pre-Sp2
+S           T yes Spring 4  -  6    13    13      Fall 3@B        -   Y      -         15   0     -
+S-noT       - yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+S-VC        T yes Spring 4  -  6    13    13      Fall 3@B        -   Y      -         15   0     -
+S-noT-VC    - yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+124c        T yes Spring 4  -  8    14    15      Summer 1@B      -   Y      -         14   0     124
+124c-noT    - yes Fall 5    Y  0    13    14      Summer 1@B      Y   -      -         13   0     124
+124c-VC     T yes Spring 4  -  8    13    14      Summer 1@B      -   Y      -         14   0     124
+124c-noT-VC - yes Fall 5    Y  0    13    14      Summer 1@B      Y   -      -         13   0     124
+124t        T yes Spring 4  -  8    13    10      Summer 2@B      -   Y      -         14   0     -
+124t-noT    - yes Fall 5    Y  0    13    10      Summer 2@B      Y   -      -         13   0     -
+124t-VC     T yes Spring 4  -  8    13    10      Summer 2@B      -   Y      -         14   0     -
+124t-noT-VC - yes Fall 5    Y  0    13    10      Summer 2@B      Y   -      -         13   0     -
+124b        T yes Spring 4  -  8    14    15      Summer 1@B      -   Y      -         14   0     124
+124b-noT    - yes Fall 5    Y  0    13    14      Summer 1@B      Y   -      -         13   0     124
+124b-VC     T yes Spring 4  -  8    14    15      Summer 1@B      -   Y      -         14   0     124
+124b-noT-VC - yes Fall 5    Y  0    13    14      Summer 1@B      Y   -      -         13   0     124
+physB       T yes Spring 4  -  6    13    10      Fall 3@B        -   Y      -         15   0     -
+physB-noT   - yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+physB-VC    T yes Spring 4  -  6    13    13      Fall 3@B        -   Y      -         15   0     -
+physB-noT-VC- yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+hardN       T yes Spring 4  -  6    13    14      Fall 3@B        -   Y      -         15   0     -
+hardN-noT   - yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+hardN-VC    T yes Spring 4  -  6    13    14      Fall 3@B        -   Y      -         15   0     -
+hardN-noT-VC- yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+hardW       T yes Spring 4  -  6    13    10      Fall 3@B        -   Y      -         15   0     -
+hardW-noT   - yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+hardW-VC    T yes Spring 4  -  6    13    13      Fall 3@B        -   Y      -         15   0     -
+hardW-noT-VC- yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+old12       T yes Spring 4  -  6    16    11      Spring 3@B      -   Y      -         16   9     -
+old12-noT   - yes Fall 5    Y  0    16    11      Fall 3@B        Y   -      -         16   8     -
+old12-VC    T yes Spring 4  -  6    16    15      Spring 3@B      -   Y      -         16   9     -
+old12-noT-VC- yes Fall 5    Y  0    16    11      Spring 3@B      Y   -      -         16   8     -
+allese      T yes Spring 4  -  6    14    20      Fall 3@B        -   Y      -         15   0     305,306,342
+allese-noT  - yes Spring 4  -  2    14    15      Fall 3@B        -   -      -         16   0     123,360
+allese-VC   T yes Spring 4  -  6    15    18      Fall 3@B        -   Y      -         15   0     305,306,337
+allese-noT-VC- yes Spring 4  -  2    14    14      Fall 3@B        -   -      -         16   0     122,123
+nocross     T yes Spring 4  -  6    13    10      Fall 3@B        -   Y      -         15   0     -
+nocross-noT - yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+nocross-VC  T yes Spring 4  -  6    13    10      Fall 3@B        -   Y      -         15   0     -
+nocross-noT-VC- yes Fall 5    Y  3    13    10      Fall 3@B        Y   -      -         13   0     -
+
+LEGEND  F5 = Fall 5 used | S3cr/Sp2cr = credits in Summer 3 / Spring 2 | SBUqual = qualifying credits taken at SBU before Summer 2 | 118sum = relies on tentative summer ESE 118
+
+S            Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer
+S-noT        Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer
+S-VC         Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer
+S-noT-VC     Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer
+124c         ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)
+124c-noT     ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)
+124c-VC      ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)
+124c-noT-VC  ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)
+124t         ESE 124 taken in Spring/Summer 2 as a TSM student (override)
+124t-noT     ESE 124 taken in Spring/Summer 2 as a TSM student (override)
+124t-VC      ESE 124 taken in Spring/Summer 2 as a TSM student (override)
+124t-noT-VC  ESE 124 taken in Spring/Summer 2 as a TSM student (override)
+124b         ESE 124 allowed both while at SCCC and as a TSM student
+124b-noT     ESE 124 allowed both while at SCCC and as a TSM student
+124b-VC      ESE 124 allowed both while at SCCC and as a TSM student
+124b-noT-VC  ESE 124 allowed both while at SCCC and as a TSM student
+physB        3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed
+physB-noT    3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed
+physB-VC     3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed
+physB-noT-VC 3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed
+hardN        NARROW 'hard' = only MAT 132 and PHY 131
+hardN-noT    NARROW 'hard' = only MAT 132 and PHY 131
+hardN-VC     NARROW 'hard' = only MAT 132 and PHY 131
+hardN-noT-VC NARROW 'hard' = only MAT 132 and PHY 131
+hardW        WIDE 'hard' = calc/physics sequence + ESE 305
+hardW-noT    WIDE 'hard' = calc/physics sequence + ESE 305
+hardW-VC     WIDE 'hard' = calc/physics sequence + ESE 305
+hardW-noT-VC WIDE 'hard' = calc/physics sequence + ESE 305
+old12        REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)
+old12-noT    REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)
+old12-VC     REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)
+old12-noT-VC REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)
+allese       REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)
+allese-noT   REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)
+allese-VC    REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)
+allese-noT-VC REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)
+nocross      REFERENCE: no cross-enrollment in either direction
+nocross-noT  REFERENCE: no cross-enrollment in either direction
+nocross-VC   REFERENCE: no cross-enrollment in either direction
+nocross-noT-VC REFERENCE: no cross-enrollment in either direction
+
+
+FULL PLANS
+======================================================================================================================
+
+=== S  Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed SBS (SOC 101, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 4 count toward 12) cum  35: gen-ed HUM (ENG 102, SBU), MAT 132
+Fall 2    [SCCC     ] 15 cr (12 count toward 12) cum  50: CHE 131 (Suffolk: e.g. CHE 133), MAT 211 @SBU, MAT 303, PHY 132
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  63: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  70: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  85: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  88: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 103: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 109: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 124: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 127: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 142: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== S-noT  Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed ARTS (Arts elective, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 4 count toward 12) cum  36: gen-ed USA (HIS 103/104, SBU), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  48: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  51: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  73: ESE 306, gen-ed GLO (HIS 101/102, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  86: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [COMPE] -
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed HUM (ENG 102, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== S-VC  Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed HUM (ENG 102, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  35: gen-ed GLO (HIS 101/102, SCCC), MAT 132
+Fall 2    [SCCC     ] 15 cr (12 count toward 12) cum  50: CHE 131 (Suffolk: e.g. CHE 133), MAT 211 @SBU, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  53: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  66: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  73: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  88: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  91: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 106: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 112: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 127: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 142: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== S-noT-VC  Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed USA (HIS 103/104, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  33: MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  45: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  48: gen-ed GLO (HIS 101/102, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  61: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  70: ESE 306, gen-ed HUM (ENG 102, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== 124c  ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed SBS (SOC 101, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 211, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed HUM (ENG 102, SBU)
+Spring 2  [SBU-TSM  ] 14 cr ( 3 count toward 12) cum  66: ESE 123, ESE 271, ESE 360, MAT 203
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  73: ESE 118, ESE 305
+Fall 3    [SBU-CompE] 14 cr (14 count toward 12) cum  87: ESE 122, ESE 224, ESE 280, ESE 337
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  90: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 14 cr (14 count toward 12) cum 104: ESE 272, ESE 356, ESE 375, ESE 382
+Summer 3  [SBU-CompE]  8 cr ( 5 count toward 12) cum 112: ESE 300, ESE 306, gen-ed ARTS (Arts elective, SBU)
+Fall 4    [SBU-CompE] 14 cr (14 count toward 12) cum 126: ESE 301, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 129: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 14 cr (14 count toward 12) cum 143: ESE 344, ESE 355, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 14
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 8
+   wasted credits: 0
+
+=== 124c-noT  ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed ARTS (Arts elective, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed HUM (ENG 102, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  65: ESE 123, ESE 271, ESE 305, gen-ed GLO (HIS 101/102, SBU)
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  74: ESE 224, ESE 301, ESE 306
+Fall 3    [SBU-CompE] 12 cr (12 count toward 12) cum  86: ESE 118, ESE 122, ESE 300, ESE 342
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum 101: ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 280, ESE 346, ESE 440, MAT 211
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 0
+
+=== 124c-VC  ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed HUM (ENG 102, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 211, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  65: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  8 cr ( 0 count toward 12) cum  73: ESE 118, MAT 203
+Fall 3    [SBU-CompE] 14 cr (14 count toward 12) cum  87: ESE 122, ESE 224, ESE 280, ESE 337
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  90: gen-ed GLO (HIS 101/102, SBU)
+Spring 3  [SBU-CompE] 14 cr (14 count toward 12) cum 104: ESE 272, ESE 356, ESE 375, ESE 382
+Summer 3  [SBU-CompE]  8 cr ( 5 count toward 12) cum 112: ESE 300, ESE 306, gen-ed ARTS (Arts elective, SBU)
+Fall 4    [SBU-CompE] 14 cr (14 count toward 12) cum 126: ESE 301, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 129: gen-ed USA (HIS 103/104, SBU)
+Spring 4  [SBU-CompE] 14 cr (14 count toward 12) cum 143: ESE 344, ESE 355, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 14
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 8
+   wasted credits: 0
+
+=== 124c-noT-VC  ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed HUM (ENG 102, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  65: ESE 123, ESE 305, ESE 360, MAT 211
+Summer 2  [SBU-TSM  ]  8 cr ( 0 count toward 12) cum  73: ESE 271, ESE 301, gen-ed GLO (HIS 101/102, SBU)
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  86: ESE 118, ESE 224, ESE 300, ESE 337
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum 101: ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 122, ESE 280, ESE 306, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed USA (HIS 103/104, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 0
+
+=== 124t  ESE 124 taken in Spring/Summer 2 as a TSM student (override) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed ARTS (Arts elective, SBU)
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  31: gen-ed GLO (HIS 101/102, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  39: CHE 131 (Suffolk: e.g. CHE 133) @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  51: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  8 cr ( 0 count toward 12) cum  72: ESE 118, ESE 124
+Fall 3    [SBU-CompE] 14 cr (14 count toward 12) cum  86: ESE 122, ESE 224, ESE 280, ESE 337
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 14 cr (14 count toward 12) cum 103: ESE 272, ESE 356, ESE 375, ESE 382
+Summer 3  [SBU-CompE]  8 cr ( 8 count toward 12) cum 111: ESE 300, ESE 306, MAT 211
+Fall 4    [SBU-CompE] 14 cr (14 count toward 12) cum 125: ESE 301, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 128: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 14 cr (14 count toward 12) cum 142: ESE 344, ESE 355, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 14
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 8
+   wasted credits: 0
+
+=== 124t-noT  ESE 124 taken in Spring/Summer 2 as a TSM student (override) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed HUM (ENG 102, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 4 count toward 12) cum  36: gen-ed GLO (HIS 101/102, SBU), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  48: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  51: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 0 count toward 12) cum  73: ESE 124, ESE 301, MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  86: ESE 118, ESE 224, ESE 300, ESE 306
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum 101: ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 122, ESE 280, ESE 388, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed USA (HIS 103/104, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 0
+
+=== 124t-VC  ESE 124 taken in Spring/Summer 2 as a TSM student (override) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed HUM (ENG 102, SCCC)
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  31: gen-ed GLO (HIS 101/102, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  39: CHE 131 (Suffolk: e.g. CHE 133) @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  51: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  54: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  67: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  8 cr ( 0 count toward 12) cum  75: ESE 118, ESE 124
+Fall 3    [SBU-CompE] 14 cr (14 count toward 12) cum  89: ESE 122, ESE 224, ESE 280, ESE 337
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  92: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 14 cr (14 count toward 12) cum 106: ESE 272, ESE 356, ESE 375, ESE 382
+Summer 3  [SBU-CompE]  8 cr ( 8 count toward 12) cum 114: ESE 300, ESE 306, MAT 211
+Fall 4    [SBU-CompE] 14 cr (14 count toward 12) cum 128: ESE 301, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 14 cr (14 count toward 12) cum 142: ESE 344, ESE 355, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 14
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 8
+   wasted credits: 0
+
+=== 124t-noT-VC  ESE 124 taken in Spring/Summer 2 as a TSM student (override) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed HUM (ENG 102, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  36: gen-ed ARTS (Arts elective, SCCC), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  48: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  51: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 0 count toward 12) cum  73: ESE 124, ESE 301, MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  86: ESE 118, ESE 224, ESE 300, ESE 306
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum 101: ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 122, ESE 280, ESE 388, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 0
+
+=== 124b  ESE 124 allowed both while at SCCC and as a TSM student ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed ARTS (Arts elective, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 211, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 14 cr ( 3 count toward 12) cum  66: ESE 123, ESE 305, ESE 360, MAT 203
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  73: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 14 cr (14 count toward 12) cum  87: ESE 122, ESE 224, ESE 271, ESE 280
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  90: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 14 cr (14 count toward 12) cum 104: ESE 272, ESE 356, ESE 375, ESE 382
+Summer 3  [SBU-CompE]  8 cr ( 5 count toward 12) cum 112: ESE 300, ESE 346, gen-ed USA (HIS 103/104, SBU)
+Fall 4    [SBU-CompE] 14 cr (14 count toward 12) cum 126: ESE 301, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 129: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 14 cr (14 count toward 12) cum 143: ESE 344, ESE 355, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 14
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 8
+   wasted credits: 0
+
+=== 124b-noT  ESE 124 allowed both while at SCCC and as a TSM student ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed SBS (SOC 101, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed HUM (ENG 102, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  65: ESE 123, ESE 305, gen-ed ARTS (Arts elective, SBU), MAT 211
+Summer 2  [SBU-TSM  ]  9 cr ( 0 count toward 12) cum  74: ESE 224, ESE 271, ESE 301
+Fall 3    [SBU-CompE] 12 cr (12 count toward 12) cum  86: ESE 118, ESE 300, ESE 306, ESE 358
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum 101: ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 122, ESE 280, ESE 388, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 0
+
+=== 124b-VC  ESE 124 allowed both while at SCCC and as a TSM student ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed HUM (ENG 102, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 203, MAT 211, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 14 cr ( 3 count toward 12) cum  66: ESE 123, ESE 305, ESE 360, MAT 303
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  73: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 14 cr (14 count toward 12) cum  87: ESE 122, ESE 224, ESE 271, ESE 280
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  90: gen-ed GLO (HIS 101/102, SBU)
+Spring 3  [SBU-CompE] 14 cr (14 count toward 12) cum 104: ESE 272, ESE 356, ESE 375, ESE 382
+Summer 3  [SBU-CompE]  8 cr ( 5 count toward 12) cum 112: ESE 300, ESE 346, gen-ed USA (HIS 103/104, SBU)
+Fall 4    [SBU-CompE] 14 cr (14 count toward 12) cum 126: ESE 301, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 129: gen-ed ARTS (Arts elective, SBU)
+Spring 4  [SBU-CompE] 14 cr (14 count toward 12) cum 143: ESE 344, ESE 355, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 14
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 8
+   wasted credits: 0
+
+=== 124b-noT-VC  ESE 124 allowed both while at SCCC and as a TSM student ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed HUM (ENG 102, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  37: ESE 124 @SBU, MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  49: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  52: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  65: ESE 123, ESE 305, gen-ed GLO (HIS 101/102, SBU), MAT 211
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  74: ESE 224, ESE 301, ESE 306
+Fall 3    [SBU-CompE] 12 cr (12 count toward 12) cum  86: ESE 118, ESE 271, ESE 300, ESE 388
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum 101: ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 122, ESE 280, ESE 342, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed USA (HIS 103/104, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 0
+
+=== physB  3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed SBS (SOC 101, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  36: CHE 131 (Suffolk: e.g. CHE 133) @SBU, MAT 132
+Fall 2    [SCCC     ] 15 cr (15 count toward 12) cum  51: gen-ed USA (HIS 103/104, SCCC), MAT 211, MAT 303, PHY 132
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  71: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  86: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 104: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 110: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 125: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 128: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 143: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== physB-noT  3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed ARTS (Arts elective, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  33: MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  45: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  48: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  61: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  70: ESE 306, gen-ed USA (HIS 103/104, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed GLO (HIS 101/102, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed HUM (ENG 102, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== physB-VC  3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed HUM (ENG 102, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  35: gen-ed GLO (HIS 101/102, SCCC), MAT 132
+Fall 2    [SCCC     ] 15 cr (12 count toward 12) cum  50: CHE 131 (Suffolk: e.g. CHE 133), MAT 211 @SBU, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  53: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  66: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  73: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  88: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  91: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 106: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 112: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 127: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 142: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== physB-noT-VC  3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed USA (HIS 103/104, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  33: MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  45: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  48: gen-ed GLO (HIS 101/102, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  61: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  70: ESE 306, gen-ed HUM (ENG 102, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== hardN  NARROW 'hard' = only MAT 132 and PHY 131 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed SBS (SOC 101, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  36: MAT 132, PHY 132 @SBU
+Fall 2    [SCCC     ] 15 cr (15 count toward 12) cum  51: CHE 131 (Suffolk: e.g. CHE 133), gen-ed USA (HIS 103/104, SCCC), MAT 211, MAT 303
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  71: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  86: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 104: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 110: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 125: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 128: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 143: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== hardN-noT  NARROW 'hard' = only MAT 132 and PHY 131 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  26: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 4 count toward 12) cum  33: gen-ed ARTS (Arts elective, SBU), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  45: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  48: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  61: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  70: ESE 306, gen-ed USA (HIS 103/104, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== hardN-VC  NARROW 'hard' = only MAT 132 and PHY 131 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed HUM (ENG 102, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  36: MAT 132, PHY 132 @SBU
+Fall 2    [SCCC     ] 15 cr (15 count toward 12) cum  51: CHE 131 (Suffolk: e.g. CHE 133), gen-ed GLO (HIS 101/102, SCCC), MAT 211, MAT 303
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  54: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  67: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  74: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  89: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  92: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 107: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 113: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 128: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 143: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== hardN-noT-VC  NARROW 'hard' = only MAT 132 and PHY 131 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed USA (HIS 103/104, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  33: MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  45: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  48: gen-ed GLO (HIS 101/102, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  61: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  70: ESE 306, gen-ed HUM (ENG 102, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== hardW  WIDE 'hard' = calc/physics sequence + ESE 305 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed SBS (SOC 101, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  36: CHE 131 (Suffolk: e.g. CHE 133) @SBU, MAT 132
+Fall 2    [SCCC     ] 15 cr (15 count toward 12) cum  51: gen-ed USA (HIS 103/104, SCCC), MAT 211, MAT 303, PHY 132
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  71: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  86: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  89: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 104: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 110: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 125: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 128: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 143: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== hardW-noT  WIDE 'hard' = calc/physics sequence + ESE 305 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed ARTS (Arts elective, SBU)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  33: MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  45: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  48: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  61: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  70: ESE 306, gen-ed USA (HIS 103/104, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed GLO (HIS 101/102, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed HUM (ENG 102, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== hardW-VC  WIDE 'hard' = calc/physics sequence + ESE 305 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed HUM (ENG 102, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  35: gen-ed GLO (HIS 101/102, SCCC), MAT 132
+Fall 2    [SCCC     ] 15 cr (12 count toward 12) cum  50: CHE 131 (Suffolk: e.g. CHE 133), MAT 211 @SBU, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  53: gen-ed SBS (SOC 101, SBU)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  66: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  73: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  88: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  91: gen-ed USA (HIS 103/104, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 106: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 112: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 127: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 142: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== hardW-noT-VC  WIDE 'hard' = calc/physics sequence + ESE 305 ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed USA (HIS 103/104, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  33: MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  45: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  48: gen-ed GLO (HIS 101/102, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  61: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  70: ESE 306, gen-ed HUM (ENG 102, SBU), MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== old12  REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 16 cr (16 count toward 12) cum  30: gen-ed ARTS (Arts elective, SCCC), gen-ed GLO (HIS 101/102, SCCC), gen-ed SBS (SOC 101, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  38: MAT 132, PHY 131 @SBU
+Fall 2    [SCCC     ] 15 cr (12 count toward 12) cum  53: CHE 131 (Suffolk: e.g. CHE 133), MAT 203, MAT 211 @SBU, PHY 132
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 16 cr (12 count toward 12) cum  69: ESE 123, ESE 360, EST 100 *, EST 106 *, EST 291 *
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  78: ESE 118, ESE 301, ESE 305
+Fall 3    [SBU-CompE] 16 cr (16 count toward 12) cum  94: ESE 122, ESE 271, ESE 280, ESE 306, ESE 337
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  97: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 16 cr (16 count toward 12) cum 113: ESE 124, ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 119: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 16 cr (16 count toward 12) cum 135: ESE 323, ESE 333, ESE 345, ESE 440, MAT 303
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 16 cr (16 count toward 12) cum 151: ESE 344, ESE 356, ESE 375, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 16
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 9
+
+=== old12-noT  REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed HUM (ENG 102, SCCC), gen-ed SBS (SOC 101, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  36: MAT 132, PHY 132 @SBU
+Fall 2    [SCCC     ] 16 cr (13 count toward 12) cum  52: gen-ed ARTS (Arts elective, SCCC), gen-ed GLO (HIS 101/102, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 203, MAT 211 @SBU
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 16 cr (12 count toward 12) cum  68: CHE 131 (Suffolk: e.g. CHE 133), CSE 101 *, CSE 114 *, ESE 123
+Summer 2  [SBU-TSM  ]  6 cr ( 3 count toward 12) cum  74: ESE 271, ESE 305
+Fall 3    [SBU-CompE] 16 cr (16 count toward 12) cum  90: ESE 118, ESE 124, ESE 300, ESE 306, ESE 337
+Winter 3  [COMPE] -
+Spring 3  [SBU-CompE] 16 cr (16 count toward 12) cum 106: ESE 224, ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 16 cr (16 count toward 12) cum 122: ESE 122, ESE 280, ESE 301, ESE 440, MAT 303
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 16 cr (16 count toward 12) cum 138: ESE 344, ESE 356, ESE 375, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 150: ESE 323, ESE 333, ESE 342, ESE 345
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 16
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 8
+
+=== old12-VC  REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 13 cr (13 count toward 12) cum  27: gen-ed ARTS (Arts elective, SCCC), gen-ed GLO (HIS 101/102, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  35: MAT 132, PHY 131 @SBU
+Fall 2    [SCCC     ] 16 cr (12 count toward 12) cum  51: CHE 131 (Suffolk: e.g. CHE 133), MAT 203 @SBU, MAT 211, PHY 132
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 16 cr (12 count toward 12) cum  67: ESE 123, ESE 305, EST 106 *, EST 291 *, EST 305 *
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  76: ESE 118, ESE 301, ESE 306
+Fall 3    [SBU-CompE] 16 cr (16 count toward 12) cum  92: ESE 122, ESE 271, ESE 280, ESE 337, ESE 346
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  95: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 16 cr (16 count toward 12) cum 111: ESE 124, ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 117: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 16 cr (16 count toward 12) cum 133: ESE 323, ESE 333, ESE 345, ESE 440, MAT 303
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 136: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 16 cr (16 count toward 12) cum 152: ESE 344, ESE 356, ESE 375, ESE 381, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 16
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 9
+
+=== old12-noT-VC  REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 14 cr (14 count toward 12) cum  28: gen-ed ARTS (Arts elective, SCCC), gen-ed SBS (SOC 101, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  8 cr ( 4 count toward 12) cum  36: MAT 132, PHY 132 @SBU
+Fall 2    [SCCC     ] 16 cr (13 count toward 12) cum  52: gen-ed GLO (HIS 101/102, SCCC), gen-ed HUM (ENG 102, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 211 @SBU, MAT 303
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 16 cr (12 count toward 12) cum  68: CHE 131 (Suffolk: e.g. CHE 133), CSE 101 *, CSE 114 *, ESE 123
+Summer 2  [SBU-TSM  ]  3 cr ( 3 count toward 12) cum  71: ESE 305
+Fall 3    [SBU-CompE] 16 cr (16 count toward 12) cum  87: ESE 118, ESE 271, ESE 300, ESE 337, MAT 203
+Winter 3  [COMPE] -
+Spring 3  [SBU-CompE] 16 cr (16 count toward 12) cum 103: ESE 124, ESE 272, ESE 355, ESE 382
+Summer 3  [COMPE] -
+Fall 4    [SBU-CompE] 16 cr (16 count toward 12) cum 119: ESE 224, ESE 280, ESE 301, ESE 306, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 16 cr (16 count toward 12) cum 135: ESE 344, ESE 356, ESE 360, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 15 cr (15 count toward 12) cum 150: ESE 122, ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 16
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 0
+   wasted credits: 8
+
+=== allese  REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 15 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), ESE 305 @SBU, MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 4 count toward 12) cum  36: ESE 306 @SBU, MAT 132
+Fall 2    [SCCC     ] 15 cr (12 count toward 12) cum  51: ESE 342 @SBU, gen-ed ARTS (Arts elective, SCCC), gen-ed HUM (ENG 102, SCCC), gen-ed SBS (SOC 101, SCCC), gen-ed USA (HIS 103/104, SCCC)
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 14 cr ( 0 count toward 12) cum  65: ESE 123, ESE 271, MAT 211, MAT 303
+Summer 2  [SBU-TSM  ]  8 cr ( 0 count toward 12) cum  73: ESE 118, MAT 203
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  88: ESE 124, ESE 280, ESE 337, PHY 132
+Winter 3  [COMPE] -
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 103: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 109: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 124: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 127: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 142: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== allese-noT  REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 16 cr (13 count toward 12) cum  30: ESE 360 @SBU, gen-ed ARTS (Arts elective, SCCC), gen-ed SBS (SOC 101, SCCC), gen-ed USA (HIS 103/104, SCCC), MAT 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  34: MAT 132
+Fall 2    [SCCC     ] 16 cr (12 count toward 12) cum  50: CHE 131 (Suffolk: e.g. CHE 133), ESE 123 @SBU, MAT 303, PHY 131
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 14 cr ( 3 count toward 12) cum  64: ESE 118, ESE 305, gen-ed HUM (ENG 102, SBU), MAT 203
+Summer 2  [SBU-TSM  ]  9 cr ( 3 count toward 12) cum  73: ESE 271, ESE 306, MAT 211
+Fall 3    [SBU-CompE] 16 cr (16 count toward 12) cum  89: ESE 122, ESE 124, ESE 280, ESE 301, ESE 342
+Winter 3  [COMPE] -
+Spring 3  [SBU-CompE] 16 cr (16 count toward 12) cum 105: ESE 224, ESE 272, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  2 cr ( 2 count toward 12) cum 107: ESE 300
+Fall 4    [SBU-CompE] 16 cr (16 count toward 12) cum 123: ESE 323, ESE 333, ESE 345, ESE 440, PHY 132
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 126: gen-ed GLO (HIS 101/102, SBU)
+Spring 4  [SBU-CompE] 16 cr (16 count toward 12) cum 142: ESE 344, ESE 355, ESE 356, ESE 375, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 16
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 2
+   wasted credits: 0
+
+=== allese-VC  REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 15 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), ESE 305 @SBU, MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 4 count toward 12) cum  36: ESE 306 @SBU, MAT 132
+Fall 2    [SCCC     ] 15 cr (12 count toward 12) cum  51: ESE 337 @SBU, gen-ed ARTS (Arts elective, SCCC), gen-ed HUM (ENG 102, SCCC), gen-ed SBS (SOC 101, SCCC), gen-ed USA (HIS 103/104, SCCC)
+Winter 2  [SCCC] -
+Spring 2  [SBU-TSM  ] 15 cr ( 6 count toward 12) cum  66: ESE 123, ESE 360, MAT 203, PHY 132
+Summer 2  [SBU-TSM  ]  7 cr ( 0 count toward 12) cum  73: ESE 118, ESE 271
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  88: ESE 124, ESE 280, MAT 211, MAT 303
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  91: gen-ed GLO (HIS 101/102, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 106: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 112: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 127: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 142: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== allese-noT-VC  REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this) ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC] -
+Spring 1  [SCCC     ] 16 cr (12 count toward 12) cum  30: CHE 131 (Suffolk: e.g. CHE 133), ESE 123 @SBU, MAT 131, PHY 131
+Summer 1  [SCCC     ]  4 cr ( 4 count toward 12) cum  34: MAT 132
+Fall 2    [SCCC     ] 16 cr (13 count toward 12) cum  50: ESE 122 @SBU, gen-ed ARTS (Arts elective, SCCC), gen-ed GLO (HIS 101/102, SCCC), gen-ed HUM (ENG 102, SCCC), MAT 303
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  53: gen-ed USA (HIS 103/104, SCCC)
+Spring 2  [SBU-TSM  ] 14 cr ( 3 count toward 12) cum  67: ESE 118, ESE 271, ESE 360, MAT 211 @SCCC
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  74: ESE 305, MAT 203
+Fall 3    [SBU-CompE] 16 cr (16 count toward 12) cum  90: ESE 124, ESE 280, ESE 301, ESE 306, ESE 337
+Winter 3  [COMPE] -
+Spring 3  [SBU-CompE] 16 cr (16 count toward 12) cum 106: ESE 224, ESE 272, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  2 cr ( 2 count toward 12) cum 108: ESE 300
+Fall 4    [SBU-CompE] 16 cr (16 count toward 12) cum 124: ESE 323, ESE 333, ESE 345, ESE 440, PHY 132
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 127: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 16 cr (16 count toward 12) cum 143: ESE 344, ESE 355, ESE 356, ESE 375, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 16
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 2
+   wasted credits: 0
+
+=== nocross  REFERENCE: no cross-enrollment in either direction ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed SBS (SOC 101, SCCC)
+Spring 1  [SCCC     ] 15 cr (15 count toward 12) cum  32: CHE 131 (Suffolk: e.g. CHE 133), gen-ed USA (HIS 103/104, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  39: gen-ed GLO (HIS 101/102, SCCC), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  51: MAT 211, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  54: gen-ed ARTS (Arts elective, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  67: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  74: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  89: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  92: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 107: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 113: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 128: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 143: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== nocross-noT  REFERENCE: no cross-enrollment in either direction ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed USA (HIS 103/104, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  36: gen-ed HUM (ENG 102, SCCC), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  48: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  51: gen-ed GLO (HIS 101/102, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  6 cr ( 3 count toward 12) cum  70: ESE 306, MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0
+
+=== nocross-VC  REFERENCE: no cross-enrollment in either direction ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed SBS (SOC 101, SCCC)
+Spring 1  [SCCC     ] 15 cr (15 count toward 12) cum  32: CHE 131 (Suffolk: e.g. CHE 133), gen-ed USA (HIS 103/104, SCCC), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  39: gen-ed GLO (HIS 101/102, SCCC), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  51: MAT 211, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  54: gen-ed ARTS (Arts elective, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  67: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  7 cr ( 3 count toward 12) cum  74: ESE 118, ESE 306
+Fall 3    [SBU-CompE] 15 cr (15 count toward 12) cum  89: ESE 124, ESE 280, ESE 346, MAT 203
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  92: gen-ed HUM (ENG 102, SBU)
+Spring 3  [SBU-CompE] 15 cr (15 count toward 12) cum 107: ESE 272, ESE 375, ESE 381, ESE 382
+Summer 3  [SBU-CompE]  6 cr ( 6 count toward 12) cum 113: ESE 224, ESE 300
+Fall 4    [SBU-CompE] 15 cr (15 count toward 12) cum 128: ESE 122, ESE 323, ESE 333, ESE 345, ESE 440
+Winter 4  [COMPE] -
+Spring 4  [SBU-CompE] 15 cr (15 count toward 12) cum 143: ESE 301, ESE 344, ESE 355, ESE 356, ESE 441
+Summer 4  [COMPE] -
+Fall 5    [COMPE] -
+(* = wasted/filler credit)  ESE 300 waiver used: False
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 0
+   peak term load: 15
+   math overload: 0
+   CompE load spread: 0
+   relies on tentative summer ESE 118: 1
+   Summer 3 credits: 6
+   wasted credits: 0
+
+=== nocross-noT-VC  REFERENCE: no cross-enrollment in either direction ===
+Fall 1  [SCCC, done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100
+Winter 1  [SCCC     ]  3 cr ( 0 count toward 12) cum  17: gen-ed USA (HIS 103/104, SCCC)
+Spring 1  [SCCC     ] 12 cr (12 count toward 12) cum  29: CHE 131 (Suffolk: e.g. CHE 133), MAT 131, PHY 131
+Summer 1  [SCCC     ]  7 cr ( 7 count toward 12) cum  36: gen-ed HUM (ENG 102, SCCC), MAT 132
+Fall 2    [SCCC     ] 12 cr (12 count toward 12) cum  48: MAT 203, MAT 303, PHY 132
+Winter 2  [SCCC     ]  3 cr ( 0 count toward 12) cum  51: gen-ed GLO (HIS 101/102, SCCC)
+Spring 2  [SBU-TSM  ] 13 cr ( 3 count toward 12) cum  64: ESE 123, ESE 271, ESE 305, ESE 360
+Summer 2  [SBU-TSM  ]  6 cr ( 3 count toward 12) cum  70: ESE 306, MAT 211
+Fall 3    [SBU-CompE] 13 cr (13 count toward 12) cum  83: ESE 118, ESE 122, ESE 124, ESE 300
+Winter 3  [SBU-CompE]  3 cr ( 0 count toward 12) cum  86: gen-ed ARTS (Arts elective, SBU)
+Spring 3  [SBU-CompE] 12 cr (12 count toward 12) cum  98: ESE 272, ESE 355, ESE 382
+Summer 3  [SBU-CompE]  3 cr ( 3 count toward 12) cum 101: ESE 346
+Fall 4    [SBU-CompE] 13 cr (13 count toward 12) cum 114: ESE 224, ESE 280, ESE 301, ESE 440
+Winter 4  [SBU-CompE]  3 cr ( 0 count toward 12) cum 117: gen-ed SBS (SOC 101, SBU)
+Spring 4  [SBU-CompE] 13 cr (13 count toward 12) cum 130: ESE 344, ESE 356, ESE 375, ESE 381
+Summer 4  [COMPE] -
+Fall 5    [SBU-CompE] 12 cr (12 count toward 12) cum 142: ESE 323, ESE 333, ESE 345, ESE 441
+(* = wasted/filler credit)  ESE 300 waiver used: True
+   Calc 2 taken at SBU: 0
+   Summer 4 credits: 0
+   Fall 5 used: 1
+   peak term load: 13
+   math overload: 0
+   CompE load spread: 1
+   relies on tentative summer ESE 118: 0
+   Summer 3 credits: 3
+   wasted credits: 0

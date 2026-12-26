@@ -1,0 +1,3190 @@
+[
+ {
+  "key": "S",
+  "desc": "Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 13,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "S-noT",
+  "desc": "Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "S-VC",
+  "desc": "Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 13,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "S-noT-VC",
+  "desc": "Strict base: no ESE before Spring 2, ESE 124 only after CompE admission; Spring 2 has no credit requirement; <=1 hard course per summer",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124c",
+  "desc": "ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 8,
+  "s4": 0,
+  "spring2": 14,
+  "qual": 15,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 14,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    14,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    8,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124c-noT",
+  "desc": "ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 14,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124c-VC",
+  "desc": "ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 8,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 14,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 14,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [
+    "MAT 203"
+   ],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    14,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    8,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124c-noT-VC",
+  "desc": "ESE 124 taken at SBU while still at SCCC (needs ECE override + CEAS visiting exception)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 14,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124t",
+  "desc": "ESE 124 taken in Spring/Summer 2 as a TSM student (override)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 8,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Summer 2",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 14,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    14,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    8,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124t-noT",
+  "desc": "ESE 124 taken in Spring/Summer 2 as a TSM student (override)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Summer 2",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124t-VC",
+  "desc": "ESE 124 taken in Spring/Summer 2 as a TSM student (override)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 8,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Summer 2",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 14,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    14,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    8,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124t-noT-VC",
+  "desc": "ESE 124 taken in Spring/Summer 2 as a TSM student (override)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Summer 2",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124b",
+  "desc": "ESE 124 allowed both while at SCCC and as a TSM student",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 8,
+  "s4": 0,
+  "spring2": 14,
+  "qual": 15,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 14,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    14,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    8,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124b-noT",
+  "desc": "ESE 124 allowed both while at SCCC and as a TSM student",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 14,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124b-VC",
+  "desc": "ESE 124 allowed both while at SCCC and as a TSM student",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 8,
+  "s4": 0,
+  "spring2": 14,
+  "qual": 15,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 14,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    14,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    8,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "124b-noT-VC",
+  "desc": "ESE 124 allowed both while at SCCC and as a TSM student",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 14,
+  "pre_ese": [
+   "ESE 124"
+  ],
+  "e124": [
+   "Summer 1",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "physB",
+  "desc": "3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "physB-noT",
+  "desc": "3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "physB-VC",
+  "desc": "3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 13,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "physB-noT-VC",
+  "desc": "3-semester physics sequence PHY 125/126/127 (+133/134) at SBU allowed",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardN",
+  "desc": "NARROW 'hard' = only MAT 132 and PHY 131",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 14,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardN-noT",
+  "desc": "NARROW 'hard' = only MAT 132 and PHY 131",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardN-VC",
+  "desc": "NARROW 'hard' = only MAT 132 and PHY 131",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 14,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardN-noT-VC",
+  "desc": "NARROW 'hard' = only MAT 132 and PHY 131",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardW",
+  "desc": "WIDE 'hard' = calc/physics sequence + ESE 305",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardW-noT",
+  "desc": "WIDE 'hard' = calc/physics sequence + ESE 305",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardW-VC",
+  "desc": "WIDE 'hard' = calc/physics sequence + ESE 305",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 13,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "hardW-noT-VC",
+  "desc": "WIDE 'hard' = calc/physics sequence + ESE 305",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "old12",
+  "desc": "REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 16,
+  "qual": 11,
+  "pre_ese": [],
+  "e124": [
+   "Spring 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 16,
+  "waste": 9,
+  "hard_summers": {
+   "Summer 1": [],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    16,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    9,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "old12-noT",
+  "desc": "REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 16,
+  "qual": 11,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 16,
+  "waste": 8,
+  "hard_summers": {
+   "Summer 1": [],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    16,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    8,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "old12-VC",
+  "desc": "REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 16,
+  "qual": 15,
+  "pre_ese": [],
+  "e124": [
+   "Spring 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 16,
+  "waste": 9,
+  "hard_summers": {
+   "Summer 1": [],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    16,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    9,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "old12-noT-VC",
+  "desc": "REFERENCE: previous rules (Spring 2 still needs 12 counting credits, no hard-course limit)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 0,
+  "s4": 0,
+  "spring2": 16,
+  "qual": 11,
+  "pre_ese": [],
+  "e124": [
+   "Spring 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 16,
+  "waste": 8,
+  "hard_summers": {
+   "Summer 1": [],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    16,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    0,
+    true
+   ],
+   [
+    "wasted credits",
+    8,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "allese",
+  "desc": "REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 14,
+  "qual": 20,
+  "pre_ese": [
+   "ESE 305",
+   "ESE 306",
+   "ESE 342"
+  ],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [
+    "MAT 203"
+   ],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "allese-noT",
+  "desc": "REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 2,
+  "s4": 0,
+  "spring2": 14,
+  "qual": 15,
+  "pre_ese": [
+   "ESE 123",
+   "ESE 360"
+  ],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 16,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    16,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    2,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "allese-VC",
+  "desc": "REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 15,
+  "qual": 18,
+  "pre_ese": [
+   "ESE 305",
+   "ESE 306",
+   "ESE 337"
+  ],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "allese-noT-VC",
+  "desc": "REFERENCE: ESE 123/118/305 also allowed at SBU while at SCCC (you excluded this)",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 2,
+  "s4": 0,
+  "spring2": 14,
+  "qual": 14,
+  "pre_ese": [
+   "ESE 122",
+   "ESE 123"
+  ],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 16,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [
+    "MAT 203"
+   ],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    16,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    2,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "nocross",
+  "desc": "REFERENCE: no cross-enrollment in either direction",
+  "tentative_118_summer_offered": true,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "nocross-noT",
+  "desc": "REFERENCE: no cross-enrollment in either direction",
+  "tentative_118_summer_offered": false,
+  "visit_caps": false,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "nocross-VC",
+  "desc": "REFERENCE: no cross-enrollment in either direction",
+  "tentative_118_summer_offered": true,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Spring 4",
+  "f5": false,
+  "s3": 6,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": false,
+  "tent": true,
+  "calc2": false,
+  "physB": false,
+  "peak": 15,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    0,
+    true
+   ],
+   [
+    "peak term load",
+    15,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    0,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    1,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    6,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ },
+ {
+  "key": "nocross-noT-VC",
+  "desc": "REFERENCE: no cross-enrollment in either direction",
+  "tentative_118_summer_offered": false,
+  "visit_caps": true,
+  "feasible": true,
+  "last": "Fall 5",
+  "f5": true,
+  "s3": 3,
+  "s4": 0,
+  "spring2": 13,
+  "qual": 10,
+  "pre_ese": [],
+  "e124": [
+   "Fall 3",
+   "B"
+  ],
+  "waiver": true,
+  "tent": false,
+  "calc2": false,
+  "physB": false,
+  "peak": 13,
+  "waste": 0,
+  "hard_summers": {
+   "Summer 1": [
+    "MAT 132"
+   ],
+   "Summer 2": [],
+   "Summer 3": [],
+   "Summer 4": []
+  },
+  "stages": [
+   [
+    "Calc 2 taken at SBU",
+    0,
+    true
+   ],
+   [
+    "Summer 4 credits",
+    0,
+    true
+   ],
+   [
+    "Fall 5 used",
+    1,
+    true
+   ],
+   [
+    "peak term load",
+    13,
+    true
+   ],
+   [
+    "math overload",
+    0,
+    true
+   ],
+   [
+    "CompE load spread",
+    1,
+    true
+   ],
+   [
+    "relies on tentative summer ESE 118",
+    0,
+    true
+   ],
+   [
+    "Summer 3 credits",
+    3,
+    true
+   ],
+   [
+    "wasted credits",
+    0,
+    true
+   ]
+  ]
+ }
+]
