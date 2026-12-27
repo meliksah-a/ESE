@@ -1,0 +1,24 @@
+NOTE CATEGORY SORTING LIST (1 TO 11)
+
+Credit Note - Field: credits:
+Assigned course credit amount or variable credit range (e.g., 2 credits, 3 credits, 4 credits, 0-3 credits, 1-3 credits).
+Course Prerequisite Note - Field: prerequisite:
+Required prior coursework, equivalents, or elective prerequisites (e.g., ESE 123, WRT 102, AMS 210 or equivalent, any 3 or 4 credit 100-level GEO course, two ESE electives for ESE majors or two ECE electives for ECE majors; or none).
+Corequisite Note - Field: corequisite:
+Courses that must be taken concurrently or as a pre- or corequisite (e.g., CHE 152, ESE 123, MAT 125 or MAT 131, ISE 316 or CSE 310; or none).
+Major Restriction Flag Note - Field: major restriction:
+Indicates whether enrollment is restricted by major (yes or no).
+Required Major Note - Field: required major:
+Specific major or list of majors required for enrollment (e.g., ESE or ECE major, TSM major, CSE, ISE, or DAS major, TSM, CIV, ISE, or MEC major; or none).
+Standing Note - Field: standing restriction:
+Required undergraduate class standing (e.g., U2 or higher, U3, U3 or U4, U4; or none).
+Not-for-Credit Anti-Requisite Note - Field: not for credit:
+Courses that cannot be taken for credit in addition to the listed course (e.g., EEO 218/EEO 219, CHE 129 or CHE 152, AMS 341, CSE 385; or none).
+Prior-Credit Exclusion Note - Field: prior credit exclusion:
+Courses that block enrollment if the student already holds credit for them (e.g., CSE 110, CSE 114, or CSE 160, ESE 346, CSE 310; or none).
+Elective / Degree-Credit Restriction Note - Field: elective restriction:
+Restrictions on how the course counts toward degree or elective requirements (e.g., not counted as a technical elective; or none).
+High Demand / Controlled Access (HD/CA) Note - Field: hd/ca restriction:
+High Demand/Controlled Access designation (High Demand/Controlled Access (HD/CA) course; or none).
+Repeatability Note - Field: repeatable:
+Allowed number of times the course may be repeated (e.g., 2 times, infinite times; or none).

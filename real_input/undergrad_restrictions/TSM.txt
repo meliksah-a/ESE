@@ -1,0 +1,57 @@
+CSE 101: 4 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: not for credit in addition to CSE 103; may not be taken by students with credit for CSE 110, CSE 114, or CSE 160
+CSE 103: 4 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: not for credit in addition to CSE 101; may not be taken by students with credit for CSE 114 or CSE 160
+CSE 114: 4 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: High Demand/Controlled Access (HD/CA) course
+CSE 190: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: repeatable as the topic changes
+CSE 191: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: repeatable as the topic changes
+CSE 192: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: repeatable as the topic changes
+CSE 214: 4 credits; course restriction: CSE 114; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+CSE 310: 3 credits; course restriction: CSE 214 or CSE 260; CSE 220 or ISE 218; CSE or ISE major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: may not be taken by students with credit for ESE 346
+CSE 337: 3 credits; course restriction: CSE 214 or CSE 260; CSE, ISE, or DAS major; corequisite: none; major restriction: yes; standing restriction: U3 or U4; other restriction: none
+CSE 373: 3 credits; course restriction: CSE 113 or CSE 150 or CSE 215 or MAT 200 or MAT 250; MAT 211; CSE 214 or CSE 260; CSE, MAT, or DAS major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: not for credit in addition to CSE 385
+CSE 390: 3 credits; course restriction: CSE 214 or CSE 260; CSE or ISE major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: may be repeated as the topic changes, but cannot be used more than twice to satisfy CSE major requirements
+
+EST 100: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 106: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 110: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 194: 3 credits; course restriction: TSM major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: none
+EST 201: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 202: 3 credits; course restriction: TSM major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: none
+EST 204: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 205: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 207: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 209: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 221: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 230: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 240: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 280: 3 credits; course restriction: MAT 131; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 291: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 304: 3 credits; course restriction: WRT 102; TSM major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: none
+EST 305: 3 credits; course restriction: EST 100 or CSE 101; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 310: 3 credits; course restriction: TSM or ISE major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: none
+EST 320: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 323: 3 credits; course restriction: CSE 214 or CSE 230 or CSE 260 or ISE 208; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 325: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 326: 3 credits; course restriction: WRT 102; corequisite: none; major restriction: no; standing restriction: U3 or U4; other restriction: none
+EST 327: 3 credits; course restriction: MAT 132; WRT 102; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 331: 3 credits; course restriction: WRT 102; TSM major; corequisite: none; major restriction: yes; standing restriction: U3 or U4; other restriction: none
+EST 339: 3 credits; course restriction: ISE or TSM major; corequisite: none; major restriction: yes; standing restriction: U3 or U4; other restriction: none
+EST 342: 3 credits; course restriction: MAT 132; corequisite: none; major restriction: no; standing restriction: none; other restriction: not for credit in addition to AMS 341
+EST 344: 3 credits; course restriction: EST 304; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 364: 3 credits; course restriction: completion of WRT 102; corequisite: none; major restriction: no; standing restriction: U3 or U4; other restriction: none
+EST 371: 3 credits; course restriction: MAT 132; CSE 114; corequisite: none; major restriction: no; standing restriction: U3 or U4; other restriction: none
+EST 372: 3 credits; course restriction: MAT 132; EST 320; corequisite: CSE 114; major restriction: no; standing restriction: U3 or U4; other restriction: none
+EST 389: 3 credits; course restriction: TSM major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: may be repeated as the topic changes
+EST 391: 3 credits; course restriction: MAT 132; TSM or ISE major; corequisite: none; major restriction: yes; standing restriction: U3 or U4; other restriction: none
+EST 392: 3 credits; course restriction: MAT 132; TSM, CIV, ISE, or MEC major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: none
+EST 393: 3 credits; course restriction: MAT 132; TSM or ISE major; corequisite: none; major restriction: yes; standing restriction: U3 or U4; other restriction: none
+EST 440: 3 credits; course restriction: EST 391; TSM major; corequisite: none; major restriction: yes; standing restriction: U4; other restriction: not counted as a technical elective
+EST 441: 3 credits; course restriction: EST 440; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 475: 3 credits; course restriction: undergraduate CEAS major; corequisite: none; major restriction: yes; standing restriction: U3 or U4; other restriction: B or better in the course being assisted; may be used as an open elective only (does not count toward TSM major or specialization requirements); may be repeated once
+EST 488: 1-3 credits; course restriction: TSM major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: may be repeated up to 12 credits, but only 3 credits may be used for TSM major credit or specialization credit
+EST 499: 0-3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: faculty supervisor agreement; may be repeated, but only 3 credits of research electives may count toward engineering technical elective requirements
+
+ISE 218: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+ISE 305: 3 credits; course restriction: ISE 208 or CSE 114 or CSE 230; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+ISE 316: 3 credits; course restriction: CSE 114 or ISE 208; corequisite: none; major restriction: no; standing restriction: none; other restriction: may not be taken by students with credit for CSE 310
+ISE 321: 3 credits; course restriction: ISE 316 or CSE 310; ISE or CSE major; corequisite: none; major restriction: yes; standing restriction: none; other restriction: none
+ISE 331: 3 credits; course restriction: ISE 218 or CSE 220; corequisite: ISE 316 or CSE 310; major restriction: no; standing restriction: none; other restriction: none

@@ -1,0 +1,110 @@
+COURSE RESTRICTION TABLE – FORMATTING RULES
+
+1. REQUIRED FORMAT
+
+Every course must follow this exact format, with one course per line:
+
+COURSE CODE: [number of credits]; course restriction: [requirements]; corequisite: [requirements]; major restriction: [yes/no]; standing restriction: [requirements]; other restriction: [requirements]
+
+Example:
+
+ESE 118: 4 credits; course restriction: ESE 123; corequisite: none; major restriction: no; standing restriction: none; other restriction: not for credit in addition to EEO 218/EEO 219
+
+2. CATEGORY RULES
+
+Course credits:
+Include the number of credits assigned to each course.
+Place the credit information immediately after the course code and before course restriction.
+Use the exact number of credits stated in the supplied catalog.
+Preserve credit ranges when specified, such as 0-3 credits or 1-3 credits.
+Do not estimate or invent credit amounts.
+
+Course restriction:
+Include course prerequisites.
+Include required majors when specified.
+Exclude grade requirements such as C or higher, B or better, and B+ or higher, but retain the prerequisite course codes.
+Exclude mathematics placement requirements and placement examinations.
+Exclude Declared Area of Interest (AOI) requirements.
+Include only actual major requirements, not areas of interest.
+Exclude instructor or department permission requirements.
+Preserve AND/OR requirements exactly as applicable.
+Write none when no course restrictions apply.
+
+Corequisite:
+Include all corequisites.
+Put all pre- or corequisites in this category as well.
+Exclude advisory prerequisites and advisory corequisites.
+Do not put corequisites under course restriction.
+Write none when no corequisite requirements apply.
+
+Major restriction:
+Write yes when enrollment requires a specific major or an approved list of majors.
+Write no when there is no major requirement.
+A course prerequisite that merely mentions another course does not count as a major restriction.
+
+Standing restriction:
+Include the required undergraduate standing exactly as stated (U2, U3, U4, etc.).
+Write none when no standing requirement is specified.
+
+Other restriction:
+Include not-for-credit restrictions and anti-requisites.
+Include repeatability restrictions.
+Include special enrollment conditions not already represented in another category.
+Include High Demand/Controlled Access (HD/CA) restrictions when stated.
+Exclude GPA requirements.
+Exclude instructor and department permission requirements.
+Write none when no additional restrictions apply.
+
+3. COURSE ORGANIZATION
+
+Sort courses alphabetically by prefix and numerically by course number.
+Include every course listed in the supplied data table.
+Add courses that are missing from the main table.
+Never duplicate a course code.
+If a course appears multiple times in the supplied data, consolidate its information into one entry.
+Do not create separate entries for courses mentioned only as prerequisites unless they are independently included in the supplied course list.
+
+4. ACCURACY RULES
+
+Use the supplied data table as the source of information.
+Do not invent prerequisites, corequisites, major restrictions, standing requirements, credits, or other restrictions.
+Do not remove existing restrictions unless the new source contradicts or updates them.
+Preserve course codes, credit amounts, and credit restrictions accurately.
+Keep AND and OR distinctions intact.
+Do not confuse a course prerequisite with a corequisite.
+Do not treat DEC or SBC designations as restrictions.
+Do not include course descriptions or unrelated catalog information.
+
+5. HANDLING MISSING INFORMATION
+
+When course restriction information is not specified, write none.
+When corequisite information is not specified, write none.
+For major restriction, always write yes or no.
+When standing restriction is not specified, write none.
+When other restriction information is not specified, write none.
+Always include all five restriction categories for every course.
+Always include the course credit amount immediately after the course code.
+If the catalog does not provide a credit amount, flag it as missing rather than inventing one.
+
+6. FINAL VERIFICATION
+
+Before submitting the completed table:
+
+1. Check that every course from the supplied data is included.
+2. Check that no course code appears more than once.
+3. Check that every course has the correct credit amount.
+4. Check that credits appear immediately after the course code.
+5. Check that all prerequisites are in the correct category.
+6. Check that all corequisites and pre- or corequisites are in the corequisite category.
+7. Check that no advisory requirements are included.
+8. Check that major restrictions are marked correctly.
+9. Check that undergraduate standing requirements are included.
+10. Check that all additional restrictions, anti-requisites, and repeatability conditions are preserved.
+11. Confirm that grade thresholds, placement requirements, AOI requirements, permission requirements, and GPA requirements have been excluded.
+12. Confirm that every course uses the exact required format.
+13. Confirm that every empty restriction category is represented by none.
+14. Confirm that no restriction category is left blank.
+
+MOST IMPORTANT:
+
+Keep the original five restriction categories unchanged. Include course credits as a required field immediately after the course code. Use none whenever a restriction category has no applicable information. Only update restriction information, add missing courses, and correct errors. Never duplicate courses, redesign the table, or introduce additional restriction categories.

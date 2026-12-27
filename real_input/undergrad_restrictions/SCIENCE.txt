@@ -1,0 +1,18 @@
+BIO 202: 3 credits; course restriction: CHE 129 or CHE 131; corequisite: CHE 152; major restriction: no; standing restriction: none; other restriction: High Demand/Controlled Access (HD/CA) course
+BIO 203: 3 credits; course restriction: CHE 129 or CHE 131; corequisite: CHE 152; major restriction: no; standing restriction: none; other restriction: High Demand/Controlled Access (HD/CA) course
+CHE 131: 4 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: not for credit in addition to CHE 129 or CHE 152; High Demand/Controlled Access (HD/CA) course
+CHE 132: 4 credits; course restriction: CHE 129 or CHE 131; corequisite: none; major restriction: no; standing restriction: none; other restriction: not for credit in addition to CHE 152; High Demand/Controlled Access (HD/CA) course
+ENS 101: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+EST 102: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+GEO 101: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+GEO 102: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: not for credit in addition to GEO 122
+GEO 304: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+GEO 311: 3 credits; course restriction: any 3 or 4 credit 100-level GEO course; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+GEO 313: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+GEO 315: 3 credits; course restriction: GEO 102 or GEO 122; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+MAR 104: 3 credits; course restriction: none; corequisite: none; major restriction: no; standing restriction: none; other restriction: none
+PHY 125: 3 credits; course restriction: none; corequisite: MAT 125 or MAT 131 or MAT 141 or AMS 151; major restriction: no; standing restriction: none; other restriction: not for credit in addition to PHY 121, PHY 131, or PHY 141; High Demand/Controlled Access (HD/CA) course
+PHY 126: 4 credits; course restriction: PHY 125 or PHY 131 or PHY 141; corequisite: MAT 126 or MAT 132 or MAT 142 or MAT 171 or AMS 161; major restriction: no; standing restriction: none; other restriction: not for credit in addition to PHY 132 or PHY 142; High Demand/Controlled Access (HD/CA) course
+PHY 127: 4 credits; course restriction: PHY 125 or PHY 131 or PHY 141; corequisite: MAT 126 or MAT 132 or MAT 142 or MAT 171 or AMS 161; major restriction: no; standing restriction: none; other restriction: not for credit in addition to PHY 122, PHY 132, or PHY 142; High Demand/Controlled Access (HD/CA) course
+PHY 131: 4 credits; course restriction: none; corequisite: MAT 125 or MAT 131 or MAT 141 or AMS 151; major restriction: no; standing restriction: none; other restriction: not for credit in addition to PHY 121, PHY 125, or PHY 141; High Demand/Controlled Access (HD/CA) course
+PHY 132: 4 credits; course restriction: PHY 131 or PHY 141; corequisite: MAT 132 or MAT 142 or MAT 126 or MAT 171 or AMS 161; major restriction: no; standing restriction: none; other restriction: not for credit in addition to PHY 122, PHY 127, or PHY 142; High Demand/Controlled Access (HD/CA) course

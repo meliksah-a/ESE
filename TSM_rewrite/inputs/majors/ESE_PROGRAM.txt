@@ -1,0 +1,78 @@
+Program: Computer Engineering, BE - Stony Brook University
+Spring 2027 Undergraduate Catalog
+(Excerpt of the full catalog page: Degree Requirements through the Grading section.)
+
+Degree Requirements
+
+Completion of the major requires approximately 110 credits.
+
+1. Mathematics
+
+MAT 131 - Calculus I 4 credits
+MAT 132 - Calculus II 4 credits
+MAT 211 - Introduction to Linear Algebra 3 credits
+MAT 203 - Calculus III with Applications 4 credits
+MAT 303 - Calculus IV with Applications 4 credits
+
+2. Natural Sciences
+
+PHY 131 - Classical Physics I 4 credits
+PHY 132 - Classical Physics II 4 credits
+OR
+PHY 125 - Classical Physics A 3 credits
+PHY 126 - Classical Physics B 4 credits
+PHY 127 - Classical Physics C 4 credits
+
+One course from:
+
+CHE 131 - General Chemistry IB 4 credits
+CHE 152 - Molecular Science I 4 credits
+BIO 202 - Fundamentals of Biology: Molecular and Cellular Biology 3 credits
+BIO 203 - Fundamentals of Biology: Cellular and Organ Physiology 3 credits
+ESG 198 - Fundamentals of Engineering Chemistry 3 credits
+PHY 251 - Modern Physics 3 credits
+
+3. Freshman Introduction to Computer Engineering
+
+ESE 123 - Introduction to Electrical and Computer Engineering 4 credits
+
+4. Engineering Topics
+
+Engineering Core Courses
+
+ESE 118 - Digital Logic Design 4 credits
+ESE 271 - Electrical Circuit Analysis 3 credits
+ESE 272 - Electronics 4 credits
+ESE 305 - Deterministic Signals and Systems 3 credits
+
+Engineering Design
+
+ESE 280 - Embedded Microcontroller Systems Design I 4 credits
+ESE 345 - Computer Architecture 3 credits
+ESE 382 - Digital Design Using VHDL and PLDs 4 credits
+ESE 440 - Senior Design I 3 credits
+ESE 441 - Senior Design II 3 credits
+
+5. Discrete Mathematics and Probability and Statistics
+
+ESE 122 - Discrete Mathematics for Engineers 3 credits
+ESE 306 - Random Signals and Systems 3 credits
+
+6. Software
+
+ESE 124 - Programming Fundamentals 4 credits
+ESE 224 - Advanced Programming and Data Structures 4 credits
+ESE 333 - Real-Time Operating Systems 3 credits
+ESE 344 - Software Techniques for Engineers 3 credits
+
+7. Computer Engineering Electives
+
+Seven upper-level ESE courses OR Five upper-level ESE courses and 2 graduate-level ESE courses (numbered 500 or higher). A list of acceptable electives can be found in the ESE_ROSTER.txt
+
+8. Engineering Ethics
+
+ESE 301 - Engineering Ethics and Societal Impact 2 credits
+
+9. Upper-Division Writing Requirement:
+
+ESE 300 - Technical Communication for Electrical and Computer Engineers 2 credits
