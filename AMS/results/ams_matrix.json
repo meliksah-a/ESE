@@ -1,0 +1,642 @@
+{
+  "matrix": [
+    {
+      "config": "std",
+      "mode": "balanced",
+      "desc": "ESE 124 scheduled; summer ESE 118 offered; default hard set",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 8,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 7,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 13,
+        "Spring 3": 13,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std",
+      "mode": "fastest",
+      "desc": "ESE 124 scheduled; summer ESE 118 offered; default hard set",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 8,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 7,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 14,
+        "Spring 3": 12,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std",
+      "mode": "no_summer",
+      "desc": "ESE 124 scheduled; summer ESE 118 offered; default hard set",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 18,
+      "spread_fs": 6,
+      "s2_cr": 4,
+      "s3_cr": 0,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 18,
+        "Spring 3": 17,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std-noT",
+      "mode": "balanced",
+      "desc": "ESE 124 scheduled; summer ESE 118 NOT offered",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 10,
+      "spread_fs": 6,
+      "s2_cr": 9,
+      "s3_cr": 3,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 14,
+        "Spring 3": 14,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std-noT",
+      "mode": "fastest",
+      "desc": "ESE 124 scheduled; summer ESE 118 NOT offered",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 10,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 5,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 14,
+        "Spring 3": 14,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std-noT",
+      "mode": "no_summer",
+      "desc": "ESE 124 scheduled; summer ESE 118 NOT offered",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 18,
+      "spread_fs": 6,
+      "s2_cr": 4,
+      "s3_cr": 0,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 18,
+        "Spring 3": 17,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std-hardW",
+      "mode": "balanced",
+      "desc": "ESE 124 scheduled; wide hard set (includes ESE 305 in summer)",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 8,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 7,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 13,
+        "Spring 3": 13,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std-hardW",
+      "mode": "fastest",
+      "desc": "ESE 124 scheduled; wide hard set (includes ESE 305 in summer)",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 8,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 7,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 13,
+        "Spring 3": 13,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "std-hardW",
+      "mode": "no_summer",
+      "desc": "ESE 124 scheduled; wide hard set (includes ESE 305 in summer)",
+      "feasible": true,
+      "ese124_done": false,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 18,
+      "spread_fs": 6,
+      "s2_cr": 4,
+      "s3_cr": 0,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 18,
+        "Spring 3": 17,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done",
+      "mode": "balanced",
+      "desc": "ESE 124 COMPLETE; summer ESE 118 offered; default hard set",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 7,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 4,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 12,
+        "Spring 3": 12,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done",
+      "mode": "fastest",
+      "desc": "ESE 124 COMPLETE; summer ESE 118 offered; default hard set",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 7,
+      "spread_fs": 6,
+      "s2_cr": 4,
+      "s3_cr": 7,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 12,
+        "Spring 3": 13,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done",
+      "mode": "no_summer",
+      "desc": "ESE 124 COMPLETE; summer ESE 118 offered; default hard set",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 18,
+      "spread_fs": 6,
+      "s2_cr": 0,
+      "s3_cr": 0,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 18,
+        "Spring 3": 17,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done-noT",
+      "mode": "balanced",
+      "desc": "ESE 124 COMPLETE; summer ESE 118 NOT offered",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 8,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 3,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 13,
+        "Spring 3": 13,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done-noT",
+      "mode": "fastest",
+      "desc": "ESE 124 COMPLETE; summer ESE 118 NOT offered",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 8,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 3,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 13,
+        "Spring 3": 13,
+        "Fall 4": 12,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done-noT",
+      "mode": "no_summer",
+      "desc": "ESE 124 COMPLETE; summer ESE 118 NOT offered",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 18,
+      "spread_fs": 6,
+      "s2_cr": 0,
+      "s3_cr": 0,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 18,
+        "Spring 3": 17,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done-hardW",
+      "mode": "balanced",
+      "desc": "ESE 124 COMPLETE; wide hard set (includes ESE 305 in summer)",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 7,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 4,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 12,
+        "Spring 3": 12,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done-hardW",
+      "mode": "fastest",
+      "desc": "ESE 124 COMPLETE; wide hard set (includes ESE 305 in summer)",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 7,
+      "spread_fs": 6,
+      "s2_cr": 7,
+      "s3_cr": 4,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": true,
+      "fs_loads": {
+        "Fall 3": 12,
+        "Spring 3": 12,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    },
+    {
+      "config": "124done-hardW",
+      "mode": "no_summer",
+      "desc": "ESE 124 COMPLETE; wide hard set (includes ESE 305 in summer)",
+      "feasible": true,
+      "ese124_done": true,
+      "last_term": "Fall 5",
+      "peak_fs": 18,
+      "excess_over_12": 18,
+      "spread_fs": 6,
+      "s2_cr": 0,
+      "s3_cr": 0,
+      "s4_cr": 0,
+      "total_cr": 142,
+      "waiver": true,
+      "tent_118": false,
+      "fs_loads": {
+        "Fall 3": 18,
+        "Spring 3": 17,
+        "Fall 4": 13,
+        "Spring 4": 18,
+        "Fall 5": 12
+      }
+    }
+  ],
+  "probes": [
+    [
+      "std_pk17_impossible",
+      false,
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      "124done_pk17_imposs",
+      false,
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      "std_noWvr_F5",
+      false,
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      "124done_noWvr_F5",
+      false,
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      "std_noSum_F5",
+      false,
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      "124done_noSum_F5",
+      true,
+      "Fall 5",
+      18,
+      0,
+      0,
+      0,
+      true
+    ],
+    [
+      "std_noT_S3S4free",
+      true,
+      "Fall 5",
+      18,
+      9,
+      0,
+      0,
+      true
+    ],
+    [
+      "124done_noT_S3S4free",
+      true,
+      "Fall 5",
+      18,
+      9,
+      0,
+      0,
+      true
+    ],
+    [
+      "std_Sp4_impossible",
+      false,
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      "124done_Sp4_imposs",
+      false,
+      "-",
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ]
+  ],
+  "buckets": [
+    [
+      "std",
+      "pk18-ex10-S4free",
+      129,
+      420
+    ],
+    [
+      "std",
+      "pk18-ex12-S4free",
+      128,
+      400
+    ],
+    [
+      "std",
+      "pk18-S3S4free",
+      58,
+      340
+    ],
+    [
+      "std",
+      "pk18-S4free-open",
+      22,
+      320
+    ],
+    [
+      "std",
+      "pk19-S4free",
+      18,
+      200
+    ],
+    [
+      "std-noT",
+      "pk18-ex10-S4free",
+      0,
+      320
+    ],
+    [
+      "std-noT",
+      "pk18-S3S4free",
+      0,
+      280
+    ],
+    [
+      "std-noT",
+      "pk18-S4used",
+      6,
+      180
+    ],
+    [
+      "std-hardW",
+      "pk18-ex10-S4free",
+      0,
+      200
+    ],
+    [
+      "124done",
+      "pk18-ex8-S4free",
+      199,
+      420
+    ],
+    [
+      "124done",
+      "pk18-ex10-S4free",
+      271,
+      380
+    ],
+    [
+      "124done",
+      "pk18-S3S4free",
+      150,
+      320
+    ],
+    [
+      "124done",
+      "pk18-NO-SUMMERS",
+      8,
+      320
+    ],
+    [
+      "124done",
+      "pk19-S4free",
+      35,
+      200
+    ],
+    [
+      "124done-noT",
+      "pk18-ex9-S4free",
+      34,
+      300
+    ],
+    [
+      "124done-noT",
+      "pk18-NO-SUMMERS",
+      0,
+      220
+    ],
+    [
+      "124done-hardW",
+      "pk18-ex9-S4free",
+      7,
+      180
+    ]
+  ]
+}
