@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Self-contained SCCC -> SBU TSM -> SBU CompE schedule planner (updated specs, 12-core multiprocess).
 
-Reads ONLY ./inputs/{roster,undergrad_restrictions,program}.txt and writes ONLY inside this folder:
+Reads ONLY inside ./inputs/:
+  ./inputs/rosters/ESE_ROSTER.txt
+  ./inputs/majors/ESE_PROGRAM.txt
+  ./inputs/undergrad_restrictions/{ESE,MAT,SCIENCE}.txt (11-field schema per TABLE_RULES.txt / NOTE_RULES.txt)
+Writes ONLY inside this folder:
   ./all_available_schedules.txt
   ./logs.txt (overwritten on every run)
   ./transfer_results_v4/{schedules_v4.json,matrix_v4.json}
@@ -44,9 +48,28 @@ REQ_EL = [355, 375, 381, 356, 323]
 EXTRA_EL = sorted([327, 337, 342, 343, 346, 358, 360, 388, 457])
 EXTRA_IDS = [f"ESE {n}" for n in EXTRA_EL]
 EL_IDS = [f"ESE {n}" for n in REQ_EL + EXTRA_EL]
-EL_CR = {355: 4, 381: 4}
-USER_PRE = {"ESE 346": ("course", "ESE 306")}
-ALIASES = {"ESE 218": "ESE 118"}
+ROSTER_PATH = INP / "rosters" / "ESE_ROSTER.txt"
+PROGRAM_PATH = INP / "majors" / "ESE_PROGRAM.txt"
+RESTRICTION_PATHS = [
+    INP / "undergrad_restrictions" / "ESE.txt",
+    INP / "undergrad_restrictions" / "MAT.txt",
+    INP / "undergrad_restrictions" / "SCIENCE.txt",
+]
+# Exact 11-field schema & order specified in inputs/undergrad_restrictions/{TABLE_RULES,NOTE_RULES}.txt
+TABLE_FIELDS = (
+    "credits", "prerequisite", "corequisite", "major restriction", "required major",
+    "standing restriction", "not for credit", "prior credit exclusion",
+    "elective restriction", "hd/ca restriction", "repeatable",
+)
+TABLE_FIELD_RE = re.compile(rf"(?:^|;\s*)({'|'.join(re.escape(k) for k in TABLE_FIELDS)}):\s*")
+OMITTED_LABS = {"PHY 133", "PHY 134"}
+# Explicit overrides where catalog tables reference courses outside our degree path:
+# - MAT 123 (precalc prereq on MAT 131) is satisfied by Fall 1 MAT 120X.
+# - MAT 211 lists corequisite MAT 126 (only applicable for the MAT 125 track, not MAT 131).
+# Note: ESE 346's ESE 306 requirement is now read directly from ESE.txt (corequisite: ESE 306).
+USER_PRE = {}
+USER_CO = {"MAT 211": ("true",)}
+ALIASES = {"ESE 218": "ESE 118", "MAT 123": "MAT 120X"}
 DONE0 = {"WRT 102", "SPN 111", "COM 100", "MAT 120X", "TCE 100"}
 GE = ["HUM", "GLO", "USA", "ARTS", "SBS"]
 GE_IDS = [f"GE-{g}" for g in GE]
@@ -72,9 +95,13 @@ def parse_clause(c):
             continue
         atoms = []
         for p in re.split(r"\s+and\s+", a):
-            cs = [f"{x} {y}" for x, y in CODE_RE.findall(p)]
+            raw_cs = [f"{x} {y}" for x, y in CODE_RE.findall(p)]
+            cs = [z for z in raw_cs if z not in OMITTED_LABS]
+            if raw_cs and not cs:
+                continue  # standalone omitted lab (e.g., PHY 133/134)
             atoms.append(TRUE if not cs else ("course", cs[0]) if len(cs) == 1 else ("and", [("course", z) for z in cs]))
-        alts.append(("and", atoms))
+        if atoms:
+            alts.append(("and", atoms))
     return ("or", alts) if alts else TRUE
 
 
@@ -83,31 +110,72 @@ def parse_req(txt):
     return TRUE if not t or t.lower() == "none" else ("and", [parse_clause(c) for c in t.split(";") if c.strip()])
 
 
+def parse_restriction_table(path, target):
+    """Parse an 11-field restriction table strictly following TABLE_RULES.txt / NOTE_RULES.txt."""
+    for lineno, raw in enumerate(path.read_text().splitlines(), 1):
+        ln = raw.strip()
+        if not ln:
+            continue
+        m_head = re.match(r"^([A-Z]{3}\s+\d{3})\s*:\s*(.*)$", ln)
+        if not m_head:
+            raise ValueError(f"{path.name}:{lineno}: expected 'COURSE CODE: fields...'")
+        cid, rest = re.sub(r"\s+", " ", m_head.group(1)), m_head.group(2)
+        if cid in target:
+            raise ValueError(f"{path.name}:{lineno}: duplicate course code {cid}")
+        matches = list(TABLE_FIELD_RE.finditer(rest))
+        found_keys = tuple(m.group(1) for m in matches)
+        if found_keys != TABLE_FIELDS:
+            raise ValueError(f"{path.name}:{lineno} ({cid}): fields {found_keys} != required {TABLE_FIELDS}")
+        f = {}
+        for i, m in enumerate(matches):
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(rest)
+            val = rest[m.end():end].strip().rstrip(";").strip()
+            if not val:
+                raise ValueError(f"{path.name}:{lineno} ({cid}): empty field {m.group(1)!r}")
+            f[m.group(1)] = val
+        mr = f["major restriction"].lower()
+        if mr not in ("yes", "no"):
+            raise ValueError(f"{path.name}:{lineno} ({cid}): major restriction must be yes/no, got {mr!r}")
+        if (mr == "yes") != (f["required major"].lower() != "none"):
+            raise ValueError(f"{path.name}:{lineno} ({cid}): major restriction={mr!r} inconsistent with required major={f['required major']!r}")
+        mc = re.match(r"^(\d+)(?:\s*-\s*(\d+))?\s*credits?$", f["credits"], re.I)
+        if not mc:
+            raise ValueError(f"{path.name}:{lineno} ({cid}): invalid credits {f['credits']!r}")
+        sm = re.search(r"U(\d)", f["standing restriction"])
+        target[cid] = {
+            "credits": int(mc.group(2) or mc.group(1)),
+            "credits_raw": f["credits"],
+            "prereq": parse_req(f["prerequisite"]),
+            "coreq": parse_req(f["corequisite"]),
+            "major_restricted": mr == "yes",
+            "required_major": f["required major"],
+            "standing": int(sm.group(1)) if sm else 0,
+            "not_for_credit": f["not for credit"],
+            "prior_exclusion": f["prior credit exclusion"],
+            "elective_restriction": f["elective restriction"],
+            "hdca": f["hd/ca restriction"].lower() != "none",
+            "repeatable": f["repeatable"],
+        }
+
+
 def load_data():
     off = {}
-    for ln in (INP / "roster.txt").read_text().splitlines():
+    for ln in ROSTER_PATH.read_text().splitlines():
         m = re.match(r"\s*(Summer|Fall|Spring)\s*:\s*(.*)", ln)
         if m:
             for a, b in CODE_RE.findall(m.group(2)):
                 off.setdefault(f"{a} {b}", set()).add(m.group(1))
-    ug, keys = {}, "course restriction|corequisite|major restriction|standing restriction|other restriction"
-    for ln in (INP / "undergrad_restrictions.txt").read_text().splitlines():
-        if not ln.strip().startswith("ESE"):
-            continue
-        ps = re.split(rf"({keys}):", ln)
-        f = {ps[i]: ps[i + 1].strip().rstrip(";").strip() for i in range(1, len(ps) - 1, 2)}
-        sm = re.search(r"U(\d)", f.get("standing restriction", ""))
-        ug[ps[0].strip().rstrip(":").strip()] = {
-            "prereq": parse_req(f.get("course restriction", "none")),
-            "coreq": parse_req(f.get("corequisite", "none")),
-            "major_restricted": f.get("major restriction", "no").lower().startswith("yes"),
-            "standing": int(sm.group(1)) if sm else 0,
-        }
-    pt = (INP / "program.txt").read_text()
+    ug = {}
+    for rp in RESTRICTION_PATHS:
+        parse_restriction_table(rp, ug)
+    pt = PROGRAM_PATH.read_text()
     body = pt[pt.find("Degree Requirements"):pt.find("\nGrading") if "\nGrading" in pt else None]
     cred = {}
     for m in re.finditer(r"^([A-Z]{3}) (\d{3}) - .+? (\d+) credits?\s*$", body, re.M):
-        cred.setdefault(f"{m.group(1)} {m.group(2)}", int(m.group(3)))
+        cid, cr = f"{m.group(1)} {m.group(2)}", int(m.group(3))
+        cred.setdefault(cid, cr)
+        if cid in ug and ug[cid]["credits"] != cr:
+            raise ValueError(f"Credit mismatch for {cid}: ESE_PROGRAM={cr} vs restriction table={ug[cid]['credits']}")
     return {"offered": off, "ug": ug, "credits": cred}
 
 
@@ -154,53 +222,62 @@ def build_courses(data, opt):
                   "pl": {}, "standing": 0, "ese_w": {}}
         return cid
 
-    # --- Mathematics (all available every term; MAT at SBU allowed during SCCC for the 10-cr cap) ---
-    add("MAT 131", qual=True, prereq=[[]])
+    # --- Mathematics (credits & prereq/coreq read directly from MAT.txt / ESE_PROGRAM.txt; MAT @SBU allowed during SCCC) ---
+    pool = REQ_ESE + EL_IDS
+    non_ese_pool = ["MAT 131", "MAT 132", "MAT 203", "MAT 211", "MAT 303", "PHY 131", "PHY 132", "CHE 131"]
+    if opt.get("phy_b"): non_ese_pool += ["PHY 125", "PHY 126", "PHY 127"]
+    pids = set(non_ese_pool) | set(pool) | set(GE_IDS)
+
+    def req_dnf(cid, field):
+        if field == "prereq":
+            ex = USER_PRE.get(cid) or (ug[cid]["prereq"] if cid in ug else TRUE)
+        else:
+            ex = USER_CO.get(cid) or (ug[cid]["coreq"] if cid in ug else TRUE)
+        return [sorted(a) for a in dnf(ex, pids)]
+
+    def sbu_cr(cid):
+        return cred[cid] if cid in cred else ug[cid]["credits"]
+
+    add("MAT 131", qual=True, prereq=req_dnf("MAT 131", "prereq"), coreq=req_dnf("MAT 131", "coreq"))
     put("MAT 131", [SPRING1], "S", 4, 4)
-    if cross: put("MAT 131", [SPRING1], "B", 4, 0)
+    if cross: put("MAT 131", [SPRING1], "B", sbu_cr("MAT 131"), 0)
 
-    add("MAT 132", qual=True, prereq=[["MAT 131"]])
+    add("MAT 132", qual=True, prereq=req_dnf("MAT 132", "prereq"), coreq=req_dnf("MAT 132", "coreq"))
     put("MAT 132", [SUMMER1], "S", 4, 4)
-    if cross: put("MAT 132", [SUMMER1], "B", 4, 0)
+    if cross: put("MAT 132", [SUMMER1], "B", sbu_cr("MAT 132"), 0)
 
-    for m, crb in (("MAT 203", 4), ("MAT 211", 3), ("MAT 303", 4)):
-        add(m, qual=True, prereq=[["MAT 131" if m == "MAT 211" else "MAT 132"]])
+    for m in ("MAT 203", "MAT 211", "MAT 303"):
+        crb = sbu_cr(m)
+        add(m, qual=True, prereq=req_dnf(m, "prereq"), coreq=req_dnf(m, "coreq"))
         put(m, SCCC_T, "S", 4, 4)
         if cross: put(m, SCCC_T, "B", crb, 0)
         put(m, TSM_T, "B", crb, 0)
         put(m, COMPE_T, "B", crb, crb)
 
-    # --- Physics (available every term, incl. Summer 3 & Summer 4; no PHY 133/134 labs) ---
-    # physA: PHY 131/132; PHY 132 prereq PHY 131; PHY 131 coreq MAT 131
-    add("PHY 131", "physA", qual=True, prereq=[[]], coreq=[["MAT 131"]])
-    put("PHY 131", SCCC_T, "S", 4, 4)
-    if cross: put("PHY 131", SCCC_T, "B", 4, 0)
-    put("PHY 131", TSM_T, "B", 4, 3)
-    put("PHY 131", COMPE_T, "B", 4, 4)
+    # --- Physics (credits & prereq/coreq read directly from SCIENCE.txt / ESE_PROGRAM.txt; no PHY 133/134 labs) ---
+    # physA: PHY 131 (4 cr), PHY 132 (4 cr)
+    for pid in ("PHY 131", "PHY 132"):
+        crp = sbu_cr(pid)
+        add(pid, "physA", qual=True, prereq=req_dnf(pid, "prereq"), coreq=req_dnf(pid, "coreq"))
+        put(pid, SCCC_T, "S", crp, crp)
+        if cross: put(pid, SCCC_T, "B", crp, 0)
+        put(pid, TSM_T, "B", crp, crp)
+        put(pid, COMPE_T, "B", crp, crp)
 
-    add("PHY 132", "physA", qual=True, prereq=[["PHY 131"]])
-    put("PHY 132", SCCC_T, "S", 4, 4)
-    if cross: put("PHY 132", SCCC_T, "B", 4, 0)
-    put("PHY 132", TSM_T, "B", 4, 3)
-    put("PHY 132", COMPE_T, "B", 4, 4)
-
-    # physB: PHY 125/126/127; PHY 125 coreq MAT 131; PHY 126 & PHY 127 prereq PHY 125
+    # physB: PHY 125 (3 cr), PHY 126 (4 cr), PHY 127 (4 cr) — updated per ESE_PROGRAM.txt & SCIENCE.txt
     if opt.get("phy_b"):
-        add("PHY 125", "physB", qual=True, prereq=[[]], coreq=[["MAT 131"]])
-        if cross: put("PHY 125", SCCC_T, "B", 3, 0)
-        put("PHY 125", TSM_T, "B", 3, 3)
-        put("PHY 125", COMPE_T, "B", 3, 3)
-        for pid in ("PHY 126", "PHY 127"):
-            add(pid, "physB", qual=True, prereq=[["PHY 125"]])
-            if cross: put(pid, SCCC_T, "B", 3, 0)
-            put(pid, TSM_T, "B", 3, 3)
-            put(pid, COMPE_T, "B", 3, 3)
+        for pid in ("PHY 125", "PHY 126", "PHY 127"):
+            crp = sbu_cr(pid)
+            add(pid, "physB", qual=True, prereq=req_dnf(pid, "prereq"), coreq=req_dnf(pid, "coreq"))
+            if cross: put(pid, SCCC_T, "B", crp, 0)
+            put(pid, TSM_T, "B", crp, crp)
+            put(pid, COMPE_T, "B", crp, crp)
 
     # --- Chemistry (available every term; SCCC only during SCCC phase — only MAT/PHY allowed @SBU during SCCC) ---
-    add("CHE 131", label="CHE 131 (Suffolk: e.g. CHE 133)", prereq=[[]])
-    put("CHE 131", SCCC_T, "S", 4, 4)
-    put("CHE 131", TSM_T, "B", 4, 4)
-    put("CHE 131", COMPE_T, "B", 4, 4)
+    add("CHE 131", label="CHE 131 (Suffolk: e.g. CHE 133)", prereq=req_dnf("CHE 131", "prereq"), coreq=req_dnf("CHE 131", "coreq"))
+    put("CHE 131", SCCC_T, "S", sbu_cr("CHE 131"), sbu_cr("CHE 131"))
+    put("CHE 131", TSM_T, "B", sbu_cr("CHE 131"), sbu_cr("CHE 131"))
+    put("CHE 131", COMPE_T, "B", sbu_cr("CHE 131"), sbu_cr("CHE 131"))
 
     # --- Optional Gen Eds (HUM, GLO, USA, ARTS, SBS = 15 cr total; no requirements; usable any term to hit 12 cr) ---
     for g in GE:
@@ -213,16 +290,13 @@ def build_courses(data, opt):
     # Every ESE course only at SBU, only in its roster seasons.
     # Exception: ESE 124 is NOT subject to roster season or major restriction; allowed after Fall 1 except non-CompE summers (Su1, Su2).
     # ESE/ECE-restricted courses (major_restricted=True, except ESE 124) cannot be taken before Fall 3.
-    pool = REQ_ESE + EL_IDS
-    pids = set(C) | set(pool)
     for code in pool:
-        expr = USER_PRE.get(code) or (ug[code]["prereq"] if code in ug else TRUE)
-        cr = cred[code] if code in cred else EL_CR.get(int(code[4:]), 3)
+        cr = sbu_cr(code)
         restr = bool(code in ug and ug[code]["major_restricted"]) if code != "ESE 124" else False
         seas = off.get(code, set()) - ({"Summer"} if opt.get("no_tentative") and code == "ESE 118" else set())
         add(code, "req" if code in REQ_ESE else "elective",
-            prereq=[sorted(a) for a in dnf(expr, pids)],
-            coreq=[sorted(a) for a in dnf(ug[code]["coreq"], pids)] if code in ug else [[]],
+            prereq=req_dnf(code, "prereq"),
+            coreq=req_dnf(code, "coreq"),
             qual=(code in REQ_ESE and code not in ("ESE 300", "ESE 301")))
         C[code]["standing"] = ug[code]["standing"] if code in ug else 0
         for t in ALL_T:
@@ -615,7 +689,9 @@ def _verify_chunk(off, ug, chunk, start_idx):
     # Independent manual prereq/coreq table matching the NEW specifications
     manual_pre = {"MAT 132": ["MAT 131"], "MAT 203": ["MAT 132"], "MAT 211": ["MAT 131"], "MAT 303": ["MAT 132"],
                   "PHY 132": ["PHY 131"], "PHY 126": ["PHY 125"], "PHY 127": ["PHY 125"]}
-    manual_co = {"PHY 131": ["MAT 131"], "PHY 125": ["MAT 131"]}
+    manual_co = {"PHY 131": ["MAT 131"], "PHY 125": ["MAT 131"],
+                 "PHY 132": ["MAT 132"], "PHY 126": ["MAT 132"], "PHY 127": ["MAT 132"],
+                 "ESE 123": ["MAT 131"], "ESE 305": ["ESE 271"], "ESE 346": ["ESE 306"], "ESE 360": ["ESE 346"]}
     for offset, r in enumerate(chunk):
         idx = start_idx + offset
         errs, P, spec, opt = [], r["plan"], r["courses"], r["options"]
@@ -673,7 +749,13 @@ def _verify_chunk(off, ug, chunk, start_idx):
             if c in ug or c in USER_PRE:
                 ex = USER_PRE.get(c) or ug[c]["prereq"]
                 if not ev(TRUE if (c == "ESE 300" and wvr) else ex, dn): errs.append(f"{c} ug pre")
-            if c in ug and not ev(ug[c]["coreq"], sm): errs.append(f"{c} ug co")
+            if c in ug or c in USER_CO:
+                co_ex = USER_CO.get(c) or ug[c]["coreq"]
+                if not ev(co_ex, sm): errs.append(f"{c} ug co")
+            if c in ug and l == "B" and cr(c) != ug[c]["credits"]:
+                errs.append(f"{c} credits {cr(c)}!={ug[c]['credits']}")
+            if c == "ESE 271" and not (("PHY 127" in sm) or ("PHY 132" in sm)):
+                errs.append("ESE 271 co PHY127/132")
             if c in ug and ug[c]["standing"] and BASE_CR + sum(cr(p) for p in dn) < STANDING[ug[c]["standing"]]:
                 errs.append(f"{c} stand")
             if c == "ESE 440" and sum(1 for p in dn if p in el) < 2: errs.append("440 el")
