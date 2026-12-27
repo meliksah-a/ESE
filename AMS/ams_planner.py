@@ -230,11 +230,14 @@ def build_model(data, opt):
             m.Add(here("ESE 280", t) == here("ESE 440", t)).OnlyEnforceIf(w)
 
     # Term loads (ONLY Summer 2 .. Fall 5!)
-    tot = {t: sum(courses[c]["credits"] * v for (c, tt), v in x.items() if tt == t) for t in range(NT)}
-
+    # Materialize tot_var[t] so all derived vars (peak, lo, exc) are EXACTLY determined by x
+    # (prevents unbound auxiliary vars from generating duplicate callbacks under enumerate_all_solutions).
+    tot = {}
     for t in range(NT):
         cap = FS_CAP if t in FS_INDICES else SUMMER_CAP
-        m.Add(tot[t] <= cap)
+        tv = m.NewIntVar(0, cap, f"tot_{t}")
+        m.Add(tv == sum(courses[c]["credits"] * v for (c, tt), v in x.items() if tt == t))
+        tot[t] = tv
 
     hard = set(opt.get("hard_set", HARD_DEFAULT))
     for t in SUMMER_INDICES:
@@ -260,6 +263,11 @@ def build_model(data, opt):
 
     if opt.get("force_s4_free"):
         m.Add(tot[SUMMER4] == 0)
+    if opt.get("force_s4_used"):
+        m.Add(tot[SUMMER4] >= 1)
+    if opt.get("force_tent118"):
+        sum118 = [v for (c, tt), v in x.items() if c == "ESE 118" and tt in SUMMER_INDICES]
+        m.Add(sum(sum118) >= 1)
     if opt.get("force_s3_free"):
         m.Add(tot[SUMMER3] == 0)
     if opt.get("force_s2_free"):
@@ -268,38 +276,41 @@ def build_model(data, opt):
         for t in SUMMER_INDICES:
             m.Add(tot[t] <= opt["max_summer_cr"])
 
-    # Peak credits: STRICTLY over scheduled Fall/Spring semesters (Fall 3 .. Fall 5)!
-    peak = m.NewIntVar(0, 30, "peak_fs_sched")
-    for t in MIN12_INDICES:
-        m.Add(peak >= tot[t])
-    if not opt.get("no_f5"):
-        m.Add(peak >= tot[OPT_FS]).OnlyEnforceIf(u5)
+    # Peak credits: EXACT max over scheduled Fall/Spring semesters (Fall 3 .. Fall 5)!
+    # When u5 == 0, tot[OPT_FS] == 0 while all MIN12 terms are >= 12, so max over all is exact.
+    used_fs_terms = list(MIN12_INDICES) + ([OPT_FS] if not opt.get("no_f5") else [])
+    peak = m.NewIntVar(0, FS_CAP, "peak_fs_sched")
+    m.AddMaxEquality(peak, [tot[t] for t in used_fs_terms])
 
     if opt.get("max_peak") is not None:
         m.Add(peak <= opt["max_peak"])
     if opt.get("min_peak") is not None:
         m.Add(peak >= opt["min_peak"])
 
-    # Excess over 12 strictly over scheduled Fall/Spring semesters
+    # Excess over 12: EXACT sum of max(0, tot[t] - 12) over scheduled Fall/Spring semesters!
+    # When u5 == 0, tot[OPT_FS] == 0 -> max(0, -12) == 0, exact.
     exc = []
-    for t in MIN12_INDICES:
-        e = m.NewIntVar(0, 15, f"exc_{t}")
-        m.Add(e >= tot[t] - 12)
+    for t in used_fs_terms:
+        diff = m.NewIntVar(-12, FS_CAP - 12, f"diff_{t}")
+        m.Add(diff == tot[t] - 12)
+        e = m.NewIntVar(0, FS_CAP - 12, f"exc_{t}")
+        m.AddMaxEquality(e, [0, diff])
         exc.append(e)
-    if not opt.get("no_f5"):
-        e5 = m.NewIntVar(0, 15, "exc_f5")
-        m.Add(e5 >= tot[OPT_FS] - 12).OnlyEnforceIf(u5)
-        exc.append(e5)
     excess_over_12 = sum(exc)
     if opt.get("max_excess12") is not None:
         m.Add(excess_over_12 <= opt["max_excess12"])
+    if opt.get("min_excess12") is not None:
+        m.Add(excess_over_12 >= opt["min_excess12"])
 
-    # Spread strictly over scheduled used Fall/Spring semesters
-    lo = m.NewIntVar(0, 30, "lo_fs_sched")
-    for t in MIN12_INDICES:
-        m.Add(lo <= tot[t])
+    # Spread: EXACT peak - min over used Fall/Spring semesters!
+    lo_terms = [tot[t] for t in MIN12_INDICES]
     if not opt.get("no_f5"):
-        m.Add(lo <= tot[OPT_FS]).OnlyEnforceIf(u5)
+        lo_f5 = m.NewIntVar(0, 30, "lo_f5")
+        m.Add(lo_f5 == tot[OPT_FS]).OnlyEnforceIf(u5)
+        m.Add(lo_f5 == 30).OnlyEnforceIf(u5.Not())
+        lo_terms.append(lo_f5)
+    lo = m.NewIntVar(0, FS_CAP, "lo_fs_sched")
+    m.AddMinEquality(lo, lo_terms)
     spread = peak - lo
 
     # Total degree credits >= 120 (fixed pre-credits + scheduled CompE credits)
@@ -466,18 +477,20 @@ def enumerate_bucket(data, opt, config_key, bucket_label, limit, seen_sigs, time
         return CB()
 
     pair_limit = max(12, (limit + len(pairs) - 1) // len(pairs))
-    # Single clean sweep per extra-elective pair (each pair is disjoint, so zero cross-pair duplication!)
+    # Single clean sweep per extra-elective pair (each pair is disjoint, so zero cross-pair duplication!).
+    # Because all auxiliary variables are now bound by exact equalities, each callback is a unique placement
+    # within the pair; only cross-bucket overlap hits seen_sigs, so use a generous skip ceiling.
     for pair in pairs:
         if len(results) >= limit or (time.time() - t_start) > time_limit:
             break
         p_opt = {**opt, "force_pair": pair}
         pm, pctx = build_model(data, p_opt)
         ps = cp_model.CpSolver()
-        ps.parameters.max_time_in_seconds = 0.8
+        ps.parameters.max_time_in_seconds = 1.0
         ps.parameters.num_workers = 1
         ps.parameters.enumerate_all_solutions = True
         take = min(pair_limit, limit - len(results))
-        cb = make_cb(pctx, p_opt, take, max_skip=max(400, take * 20))
+        cb = make_cb(pctx, p_opt, take, max_skip=50000)
         ps.Solve(pm, cb)
 
     # One quick pass with randomized search if a bucket only had a few feasible pairs
@@ -489,7 +502,7 @@ def enumerate_bucket(data, opt, config_key, bucket_label, limit, seen_sigs, time
         ps.parameters.num_workers = 1
         ps.parameters.enumerate_all_solutions = True
         ps.parameters.random_seed = 42
-        cb = make_cb(pctx, opt, rem, max_skip=max(2000, rem * 10))
+        cb = make_cb(pctx, opt, rem, max_skip=50000)
         ps.Solve(pm, cb)
 
     return results
@@ -645,27 +658,36 @@ def main():
     all_plans = list(optimal_plans)
     remaining = lambda: max(0, args.cap - len(all_plans))
 
+    # Ordered MORE-RESTRICTIVE buckets FIRST so looser supersets never starve restrictive configs
+    # while keeping seen_sigs deduplicating globally (zero duplicate schedules in output).
+    # Covers: ESE 124 scheduled AND completed, noT and T (tentative Summer ESE 118),
+    # NO-SUMMERS, S3+S4 free, S4 free, S4 used (ex<=10 and ex>=11), peak=18 and true peak=19.
+    # NOTE: In AMS, all math/physics courses are finished before Summer 2, so HARD_WIDE adds only
+    # ESE 305 (a single course, so sum <= 1 in any summer is trivially satisfied — equivalent to HARD_DEFAULT).
     buckets = [
-        # --- ESE 124 NOT completed (must be scheduled) ---
-        ("std",       "pk18-ex10-S4free",    dict(ese124_done=False, max_peak=18, max_excess12=10, force_s4_free=True, hard_set=HARD_DEFAULT), 420),
-        ("std",       "pk18-ex12-S4free",    dict(ese124_done=False, max_peak=18, max_excess12=12, force_s4_free=True, hard_set=HARD_DEFAULT), 400),
-        ("std",       "pk18-S3S4free",       dict(ese124_done=False, max_peak=18, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 340),
-        ("std",       "pk18-S4free-open",    dict(ese124_done=False, max_peak=18, force_s4_free=True, hard_set=HARD_DEFAULT), 320),
-        ("std",       "pk19-S4free",         dict(ese124_done=False, min_peak=19, max_peak=19, force_s4_free=True, hard_set=HARD_DEFAULT), 200),
-        ("std-noT",   "pk18-ex10-S4free",    dict(ese124_done=False, no_tentative=True, max_peak=18, max_excess12=10, force_s4_free=True, hard_set=HARD_DEFAULT), 320),
-        ("std-noT",   "pk18-S3S4free",       dict(ese124_done=False, no_tentative=True, max_peak=18, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 280),
-        ("std-noT",   "pk18-S4used",         dict(ese124_done=False, no_tentative=True, max_peak=18, max_excess12=10, hard_set=HARD_DEFAULT), 180),
-        ("std-hardW", "pk18-ex10-S4free",    dict(ese124_done=False, max_peak=18, max_excess12=10, force_s4_free=True, hard_set=HARD_WIDE), 200),
+        # --- ESE 124 NOT completed (restrictive -> general) ---
+        ("std-noT", "pk18-S3S4free",      dict(ese124_done=False, no_tentative=True,  max_peak=18, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 280),
+        ("std-noT", "pk18-ex10-S4free",   dict(ese124_done=False, no_tentative=True,  max_peak=18, max_excess12=10, force_s4_free=True, hard_set=HARD_DEFAULT), 280),
+        ("std-noT", "pk18-S4used",        dict(ese124_done=False, no_tentative=True,  max_peak=18, force_s4_used=True, hard_set=HARD_DEFAULT), 240),
+        ("std-noT", "pk19-S4free",        dict(ese124_done=False, no_tentative=True,  min_peak=19, max_peak=19, force_s4_free=True, hard_set=HARD_DEFAULT), 180),
+        ("std",     "pk18-118s-S4free",   dict(ese124_done=False, force_tent118=True, max_peak=18, force_s4_free=True, hard_set=HARD_DEFAULT), 420),
+        ("std",     "pk18-118s-S4used-10",dict(ese124_done=False, force_tent118=True, max_peak=18, max_excess12=10, force_s4_used=True, hard_set=HARD_DEFAULT), 260),
+        ("std",     "pk18-118s-S4used-11+",dict(ese124_done=False, force_tent118=True, max_peak=18, min_excess12=11, force_s4_used=True, hard_set=HARD_DEFAULT), 260),
+        ("std",     "pk18-ex12-S4free",   dict(ese124_done=False, max_peak=18, max_excess12=12, force_s4_free=True, hard_set=HARD_DEFAULT), 260),
+        ("std",     "pk19-S4free",        dict(ese124_done=False, min_peak=19, max_peak=19, force_s4_free=True, hard_set=HARD_DEFAULT), 200),
+        ("std",     "pk19-S4used",        dict(ese124_done=False, min_peak=19, max_peak=19, force_s4_used=True, hard_set=HARD_DEFAULT), 180),
 
-        # --- ESE 124 COMPLETED (special option) ---
-        ("124done",       "pk18-ex8-S4free",     dict(ese124_done=True, max_peak=18, max_excess12=8,  force_s4_free=True, hard_set=HARD_DEFAULT), 420),
-        ("124done",       "pk18-ex10-S4free",    dict(ese124_done=True, max_peak=18, max_excess12=10, force_s4_free=True, hard_set=HARD_DEFAULT), 380),
-        ("124done",       "pk18-S3S4free",       dict(ese124_done=True, max_peak=18, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 320),
-        ("124done",       "pk18-NO-SUMMERS",     dict(ese124_done=True, max_peak=18, force_s2_free=True, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 320),
-        ("124done",       "pk19-S4free",         dict(ese124_done=True, min_peak=19, max_peak=19, force_s4_free=True, hard_set=HARD_DEFAULT), 200),
-        ("124done-noT",   "pk18-ex9-S4free",     dict(ese124_done=True, no_tentative=True, max_peak=18, max_excess12=9, force_s4_free=True, hard_set=HARD_DEFAULT), 300),
-        ("124done-noT",   "pk18-NO-SUMMERS",     dict(ese124_done=True, no_tentative=True, max_peak=18, force_s2_free=True, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 220),
-        ("124done-hardW", "pk18-ex9-S4free",     dict(ese124_done=True, max_peak=18, max_excess12=9, force_s4_free=True, hard_set=HARD_WIDE), 180),
+        # --- ESE 124 COMPLETED (restrictive -> general) ---
+        ("124done-noT", "pk18-NO-SUMMERS",  dict(ese124_done=True, no_tentative=True,  max_peak=18, force_s2_free=True, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 200),
+        ("124done-noT", "pk18-S3S4free",    dict(ese124_done=True, no_tentative=True,  max_peak=18, force_s3_free=True, force_s4_free=True, hard_set=HARD_DEFAULT), 280),
+        ("124done-noT", "pk18-ex9-S4free",  dict(ese124_done=True, no_tentative=True,  max_peak=18, max_excess12=9, force_s4_free=True, hard_set=HARD_DEFAULT), 300),
+        ("124done-noT", "pk18-S4used",      dict(ese124_done=True, no_tentative=True,  max_peak=18, force_s4_used=True, hard_set=HARD_DEFAULT), 240),
+        ("124done-noT", "pk19-S4free",      dict(ese124_done=True, no_tentative=True,  min_peak=19, max_peak=19, force_s4_free=True, hard_set=HARD_DEFAULT), 180),
+        ("124done",     "pk18-118s-ex8-S4f",dict(ese124_done=True, force_tent118=True, max_peak=18, max_excess12=8, force_s4_free=True, hard_set=HARD_DEFAULT), 320),
+        ("124done",     "pk18-118s-ex10",   dict(ese124_done=True, force_tent118=True, max_peak=18, max_excess12=10, force_s4_free=True, hard_set=HARD_DEFAULT), 300),
+        ("124done",     "pk18-118s-S4used", dict(ese124_done=True, force_tent118=True, max_peak=18, force_s4_used=True, hard_set=HARD_DEFAULT), 280),
+        ("124done",     "pk19-S4free",      dict(ese124_done=True, min_peak=19, max_peak=19, force_s4_free=True, hard_set=HARD_DEFAULT), 180),
+        ("124done",     "pk19-S4used",      dict(ese124_done=True, min_peak=19, max_peak=19, force_s4_used=True, hard_set=HARD_DEFAULT), 160),
     ]
 
     bucket_counts = []

@@ -41,9 +41,9 @@
       "waiver": true,
       "tent_118": true,
       "fs_loads": {
-        "Fall 3": 14,
-        "Spring 3": 12,
-        "Fall 4": 12,
+        "Fall 3": 12,
+        "Spring 3": 13,
+        "Fall 4": 13,
         "Spring 4": 18,
         "Fall 5": 12
       }
@@ -233,9 +233,9 @@
       "waiver": true,
       "tent_118": true,
       "fs_loads": {
-        "Fall 3": 12,
+        "Fall 3": 13,
         "Spring 3": 12,
-        "Fall 4": 13,
+        "Fall 4": 12,
         "Spring 4": 18,
         "Fall 5": 12
       }
@@ -250,16 +250,16 @@
       "peak_fs": 18,
       "excess_over_12": 7,
       "spread_fs": 6,
-      "s2_cr": 4,
-      "s3_cr": 7,
+      "s2_cr": 7,
+      "s3_cr": 4,
       "s4_cr": 0,
       "total_cr": 142,
       "waiver": true,
       "tent_118": true,
       "fs_loads": {
         "Fall 3": 12,
-        "Spring 3": 13,
-        "Fall 4": 12,
+        "Spring 3": 12,
+        "Fall 4": 13,
         "Spring 4": 18,
         "Fall 5": 12
       }
@@ -377,9 +377,9 @@
       "waiver": true,
       "tent_118": true,
       "fs_loads": {
-        "Fall 3": 12,
+        "Fall 3": 13,
         "Spring 3": 12,
-        "Fall 4": 13,
+        "Fall 4": 12,
         "Spring 4": 18,
         "Fall 5": 12
       }
@@ -417,7 +417,7 @@
       "last_term": "Fall 5",
       "peak_fs": 18,
       "excess_over_12": 18,
-      "spread_fs": 6,
+      "spread_fs": 5,
       "s2_cr": 0,
       "s3_cr": 0,
       "s4_cr": 0,
@@ -425,11 +425,11 @@
       "waiver": true,
       "tent_118": false,
       "fs_loads": {
-        "Fall 3": 18,
+        "Fall 3": 16,
         "Spring 3": 17,
         "Fall 4": 13,
         "Spring 4": 18,
-        "Fall 5": 12
+        "Fall 5": 14
       }
     }
   ],
@@ -537,106 +537,124 @@
   ],
   "buckets": [
     [
-      "std",
-      "pk18-ex10-S4free",
-      129,
-      420
-    ],
-    [
-      "std",
-      "pk18-ex12-S4free",
-      128,
-      400
-    ],
-    [
-      "std",
+      "std-noT",
       "pk18-S3S4free",
-      58,
-      340
-    ],
-    [
-      "std",
-      "pk18-S4free-open",
-      22,
-      320
-    ],
-    [
-      "std",
-      "pk19-S4free",
-      18,
-      200
+      193,
+      280
     ],
     [
       "std-noT",
       "pk18-ex10-S4free",
-      0,
-      320
-    ],
-    [
-      "std-noT",
-      "pk18-S3S4free",
-      0,
+      14,
       280
     ],
     [
       "std-noT",
       "pk18-S4used",
-      6,
+      71,
+      240
+    ],
+    [
+      "std-noT",
+      "pk19-S4free",
+      82,
       180
     ],
     [
-      "std-hardW",
-      "pk18-ex10-S4free",
-      0,
-      200
-    ],
-    [
-      "124done",
-      "pk18-ex8-S4free",
-      199,
+      "std",
+      "pk18-118s-S4free",
+      382,
       420
     ],
     [
-      "124done",
-      "pk18-ex10-S4free",
-      271,
-      380
+      "std",
+      "pk18-118s-S4used-10",
+      41,
+      260
     ],
     [
-      "124done",
-      "pk18-S3S4free",
-      150,
-      320
+      "std",
+      "pk18-118s-S4used-11+",
+      23,
+      260
     ],
     [
-      "124done",
-      "pk18-NO-SUMMERS",
-      8,
-      320
+      "std",
+      "pk18-ex12-S4free",
+      40,
+      260
     ],
     [
-      "124done",
+      "std",
       "pk19-S4free",
-      35,
+      3,
+      200
+    ],
+    [
+      "std",
+      "pk19-S4used",
+      9,
+      180
+    ],
+    [
+      "124done-noT",
+      "pk18-NO-SUMMERS",
+      17,
       200
     ],
     [
       "124done-noT",
+      "pk18-S3S4free",
+      280,
+      280
+    ],
+    [
+      "124done-noT",
       "pk18-ex9-S4free",
-      34,
+      139,
       300
     ],
     [
       "124done-noT",
-      "pk18-NO-SUMMERS",
-      0,
-      220
+      "pk18-S4used",
+      180,
+      240
     ],
     [
-      "124done-hardW",
-      "pk18-ex9-S4free",
-      7,
+      "124done-noT",
+      "pk19-S4free",
+      100,
       180
+    ],
+    [
+      "124done",
+      "pk18-118s-ex8-S4f",
+      191,
+      320
+    ],
+    [
+      "124done",
+      "pk18-118s-ex10",
+      182,
+      300
+    ],
+    [
+      "124done",
+      "pk18-118s-S4used",
+      87,
+      280
+    ],
+    [
+      "124done",
+      "pk19-S4free",
+      3,
+      180
+    ],
+    [
+      "124done",
+      "pk19-S4used",
+      9,
+      160
     ]
   ]
 }

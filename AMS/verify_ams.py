@@ -152,6 +152,12 @@ for idx, res in enumerate(plans, 1):
         errs.append(f"peak mismatch: computed {computed_peak} != stored {res['peak_fs']}")
     if opt.get("max_peak") is not None and computed_peak > opt["max_peak"]:
         errs.append(f"peak {computed_peak} > max_peak {opt['max_peak']}")
+    if opt.get("min_peak") is not None and computed_peak < opt["min_peak"]:
+        errs.append(f"peak {computed_peak} < min_peak {opt['min_peak']}")
+    if opt.get("force_s4_used") and tot_by_t[6] == 0:
+        errs.append("Summer 4 empty despite force_s4_used")
+    if opt.get("force_s4_free") and tot_by_t[6] != 0:
+        errs.append("Summer 4 used despite force_s4_free")
 
     total_cr = start_cr + sum(tot_by_t)
     if total_cr < 120:
