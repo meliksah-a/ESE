@@ -1,20 +1,14 @@
 #!/usr/bin/env python3
-"""Self-contained SCCC -> SBU TSM -> SBU CompE schedule planner, verifier, and bug auditor.
+"""Self-contained SCCC -> SBU TSM -> SBU CompE schedule planner (updated specs, 12-core multiprocess).
 
 Reads ONLY ./inputs/{roster,undergrad_restrictions,program}.txt and writes ONLY inside this folder:
   ./all_available_schedules.txt
+  ./logs.txt (overwritten on every run)
   ./transfer_results_v4/{schedules_v4.json,matrix_v4.json}
-(Matches the schema expected by the unedited ./browse_schedules.py copy.)
-
-Fixes all three bugs from the earlier v4/AMS planners:
-  1. Every auxiliary var (peak, exc_t, over_math, hi_ce, lo_ce, ec, prereq alt booleans) is
-     EXACTLY bound (AddMaxEquality / AddMinEquality / two-way reification).
-  2. Enumeration uses exact x-only no-good cuts (zero duplicate callbacks, zero max_skip starvation).
-  3. Buckets explicitly cover previously omitted valid regions (S4 used, actual seqB==1 3-sem physics,
-     peak 16-19, waste>0, optGE for 124/physB/hard configs, GE outside SCCC main, noT pk13 ex12>4).
+(JSON maps the 13 winter-free terms onto the 17-slot timeline expected by ./browse_schedules.py.)
 """
 import argparse, collections, json, multiprocessing as mp, os, re, sys, time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from ortools.sat.python import cp_model
 
@@ -22,22 +16,28 @@ HERE = Path(__file__).resolve().parent
 INP = HERE / "inputs"
 OUT_DIR = HERE / "transfer_results_v4"
 
-TERMS = ["Fall 1", "Winter 1", "Spring 1", "Summer 1", "Fall 2", "Winter 2", "Spring 2", "Summer 2",
-         "Fall 3", "Winter 3", "Spring 3", "Summer 3", "Fall 4", "Winter 4", "Spring 4", "Summer 4", "Fall 5"]
-SEAS = ["Fall", "Winter", "Spring", "Summer", "Fall", "Winter", "Spring", "Summer",
-        "Fall", "Winter", "Spring", "Summer", "Fall", "Winter", "Spring", "Summer", "Fall"]
-PHASE = ["SCCC"] * 6 + ["TSM"] * 2 + ["COMPE"] * 9
+# Winter terms completely removed (13 terms total)
+TERMS = ["Fall 1", "Spring 1", "Summer 1", "Fall 2", "Spring 2", "Summer 2",
+         "Fall 3", "Spring 3", "Summer 3", "Fall 4", "Spring 4", "Summer 4", "Fall 5"]
+SEAS = ["Fall", "Spring", "Summer", "Fall", "Spring", "Summer",
+        "Fall", "Spring", "Summer", "Fall", "Spring", "Summer", "Fall"]
+PHASE = ["SCCC"] * 4 + ["TSM"] * 2 + ["COMPE"] * 7
 NT = len(TERMS)
-WINTER = [t for t in range(NT) if SEAS[t] == "Winter"]
+# Mapping from 13 winter-free indices -> 17-slot browse_schedules.py indices (for unedited browser compat)
+BROWSER_TERMS = ["Fall 1", "Winter 1", "Spring 1", "Summer 1", "Fall 2", "Winter 2", "Spring 2", "Summer 2",
+                 "Fall 3", "Winter 3", "Spring 3", "Summer 3", "Fall 4", "Winter 4", "Spring 4", "Summer 4", "Fall 5"]
+TO_BROWSER_IDX = [BROWSER_TERMS.index(n) for n in TERMS]
+
 SUMMER = [t for t in range(NT) if SEAS[t] == "Summer"]
 FS = [t for t in range(NT) if SEAS[t] in ("Fall", "Spring")]
-MIN12, OPT_FS, SPRING2, SUMMER3, SUMMER4 = [2, 4, 6, 8, 10, 12, 14], 16, 6, 11, 15
-BASE_CR, FS_CAP, SUM_CAP, WIN_CAP = 14, 19, 9, 4
-TOT_MIN, MAX_XFER, SBU_MIN, ADM_MIN, ESE_TSM_MAX = 120, 84, 36, 10, 3
-STANDING = {3: 56, 4: 85}
-HARD_CORE = ("MAT 132", "PHY 131")
-HARD_DEF = HARD_CORE + ("MAT 203", "MAT 303", "PHY 132", "PHY 125", "PHY 126", "PHY 127")
-HARD_WIDE = HARD_DEF + ("ESE 305",)
+MIN12 = [1, 3, 6, 7, 9, 10]       # Spring 1, Fall 2, Fall 3, Spring 3, Fall 4, Spring 4 (Spring 2 = 0 min)
+SPRING1, SUMMER1, FALL2, SPRING2, SUMMER2, FALL3, SUMMER3, SUMMER4, OPT_FS = 1, 2, 3, 4, 5, 6, 8, 11, 12
+
+BASE_CR, FS_CAP, SUM_CAP = 14, 19, 10
+ADM_MIN, ESE_TSM_MAX = 10, 3
+VISIT_TOT_CAP, VISIT_FS_CAP = 24, 9
+STANDING = {3: 35, 4: 64}
+HARD_DEF = ("MAT 132", "PHY 131", "MAT 203", "MAT 303", "PHY 132", "PHY 125", "PHY 126", "PHY 127", "ESE 305")
 REQ_ESE = ["ESE 123", "ESE 118", "ESE 271", "ESE 272", "ESE 305", "ESE 280", "ESE 345", "ESE 382", "ESE 440",
            "ESE 441", "ESE 122", "ESE 306", "ESE 124", "ESE 224", "ESE 333", "ESE 344", "ESE 301", "ESE 300"]
 REQ_EL = [355, 375, 381, 356, 323]
@@ -51,9 +51,16 @@ DONE0 = {"WRT 102", "SPN 111", "COM 100", "MAT 120X", "TCE 100"}
 GE = ["HUM", "GLO", "USA", "ARTS", "SBS"]
 GE_IDS = [f"GE-{g}" for g in GE]
 GE_NAME = {"HUM": "ENG 102", "GLO": "HIS 101/102", "USA": "HIS 103/104", "ARTS": "Arts elective", "SBS": "SOC 101"}
-TSM_FILL = {"CSE 114": 4, "ISE 218": 3, "EST 194": 3, "EST 202": 3, "EST 100": 3, "EST 106": 3, "EST 291": 3, "EST 305": 3}
 CODE_RE = re.compile(r"\b([A-Z]{3})\s*(\d{3})\b")
 TRUE = ("true",)
+
+# Process-pool fork globals
+_G_DATA = None
+_G_BASE = None
+_G_BUCKETS = None
+_G_PRIOR_BY_PAIR = None
+_G_OFF = None
+_G_UG = None
 
 
 def parse_clause(c):
@@ -132,79 +139,106 @@ def ev(expr, done):
 def build_courses(data, opt):
     off, ug, cred = data["offered"], data["ug"], data["credits"]
     cross = not opt.get("no_cross", False)
-    S_MAIN, S_WIN, TSMT = [2, 3, 4], [1, 5], [6, 7]
-    CNW = [t for t in range(8, NT) if SEAS[t] != "Winter"]
-    CFS = [t for t in CNW if SEAS[t] in ("Fall", "Spring")]
-    SX, BX = ([6, 7, 11], [2, 3, 4]) if cross else ([], [])
+    SCCC_T = [SPRING1, SUMMER1, FALL2]            # 1, 2, 3
+    TSM_T = [SPRING2, SUMMER2]                    # 4, 5
+    COMPE_T = list(range(FALL3, NT))              # 6..12 (every Fall, Spring, Summer)
+    ALL_T = list(range(1, NT))                    # 1..12 (every term after Fall 1)
     C = {}
 
     def put(cid, terms, loc, cr, cnt):
         for t in terms: C[cid]["pl"][(t, loc)] = (cr, cnt)
 
-    def add(cid, kind="req", label=None, waste=False, qual=False, prereq=None, same=False):
-        C[cid] = {"id": cid, "kind": kind, "label": label or cid, "waste": waste, "qual": qual,
-                  "prereq": prereq, "same": same, "pl": {}, "standing": 0, "ese_w": {}}
+    def add(cid, kind="req", label=None, qual=False, prereq=None, coreq=None, same=False):
+        C[cid] = {"id": cid, "kind": kind, "label": label or cid, "waste": False, "qual": qual,
+                  "prereq": prereq, "coreq": coreq if coreq is not None else [[]], "same": same,
+                  "pl": {}, "standing": 0, "ese_w": {}}
         return cid
 
-    add("MAT 131", qual=True, prereq=[[]]); put("MAT 131", [2], "S", 4, 4)
-    add("MAT 132", qual=True, prereq=[["MAT 131"]]); put("MAT 132", [3], "S", 4, 4)
-    if cross: put("MAT 132", [3], "B", 4, 0)
-    add("MAT 200", "opt", waste=True, prereq=[["MAT 132"]]); put("MAT 200", [4], "S", 3, 3)
+    # --- Mathematics (all available every term; MAT at SBU allowed during SCCC for the 10-cr cap) ---
+    add("MAT 131", qual=True, prereq=[[]])
+    put("MAT 131", [SPRING1], "S", 4, 4)
+    if cross: put("MAT 131", [SPRING1], "B", 4, 0)
+
+    add("MAT 132", qual=True, prereq=[["MAT 131"]])
+    put("MAT 132", [SUMMER1], "S", 4, 4)
+    if cross: put("MAT 132", [SUMMER1], "B", 4, 0)
+
     for m, crb in (("MAT 203", 4), ("MAT 211", 3), ("MAT 303", 4)):
         add(m, qual=True, prereq=[["MAT 131" if m == "MAT 211" else "MAT 132"]])
-        put(m, [4], "S", 4, 4); put(m, SX[:2], "S", 4, 0)
-        # MAT 211 at SBU only requires MAT 131 (completed in Spring 1, t=2), so Summer 1 (t=3) is valid when cross-enrolling
-        put(m, (BX[1:] if m == "MAT 211" else BX[2:]), "B", crb, 0); put(m, TSMT, "B", crb, 0); put(m, CNW, "B", crb, crb)
-    add("PHY 131", "physA", qual=True, prereq=[["MAT 131"]], same=True)
-    put("PHY 131", S_MAIN, "S", 4, 4); put("PHY 131", SX[:2], "S", 4, 0); put("PHY 131", BX, "B", 4, 0)
-    put("PHY 131", TSMT, "B", 4, 3); put("PHY 131", CFS, "B", 4, 4)
+        put(m, SCCC_T, "S", 4, 4)
+        if cross: put(m, SCCC_T, "B", crb, 0)
+        put(m, TSM_T, "B", crb, 0)
+        put(m, COMPE_T, "B", crb, crb)
+
+    # --- Physics (available every term, incl. Summer 3 & Summer 4; no PHY 133/134 labs) ---
+    # physA: PHY 131/132; PHY 132 prereq PHY 131; PHY 131 coreq MAT 131
+    add("PHY 131", "physA", qual=True, prereq=[[]], coreq=[["MAT 131"]])
+    put("PHY 131", SCCC_T, "S", 4, 4)
+    if cross: put("PHY 131", SCCC_T, "B", 4, 0)
+    put("PHY 131", TSM_T, "B", 4, 3)
+    put("PHY 131", COMPE_T, "B", 4, 4)
+
     add("PHY 132", "physA", qual=True, prereq=[["PHY 131"]])
-    put("PHY 132", [3, 4], "S", 4, 4); put("PHY 132", SX[:2], "S", 4, 0)
-    if cross: put("PHY 132", [3, 4], "B", 4, 0)
-    put("PHY 132", TSMT, "B", 4, 3); put("PHY 132", CFS, "B", 4, 4)
-    add("CHE 131", label="CHE 131 (Suffolk: e.g. CHE 133)", prereq=[[]])
-    put("CHE 131", S_MAIN, "S", 4, 4); put("CHE 131", SX[:2], "S", 4, 0); put("CHE 131", BX, "B", 4, 0)
-    put("CHE 131", TSMT, "B", 4, 4); put("CHE 131", CNW, "B", 4, 4)
+    put("PHY 132", SCCC_T, "S", 4, 4)
+    if cross: put("PHY 132", SCCC_T, "B", 4, 0)
+    put("PHY 132", TSM_T, "B", 4, 3)
+    put("PHY 132", COMPE_T, "B", 4, 4)
+
+    # physB: PHY 125/126/127; PHY 125 coreq MAT 131; PHY 126 & PHY 127 prereq PHY 125
     if opt.get("phy_b"):
-        for pid, crd, pre, lab in (("PHY 125", 3, [["MAT 131"]], False), ("PHY 127", 3, [["PHY 125"]], False),
-                                   ("PHY 126", 3, [["PHY 127"]], False), ("PHY 133", 1, [[]], True), ("PHY 134", 1, [[]], True)):
-            add(pid, "physB", qual=True, prereq=pre, same=(pid == "PHY 125"))
-            put(pid, BX, "B", crd, 0); put(pid, TSMT, "B", crd, 0 if lab else crd); put(pid, CFS, "B", crd, crd)
+        add("PHY 125", "physB", qual=True, prereq=[[]], coreq=[["MAT 131"]])
+        if cross: put("PHY 125", SCCC_T, "B", 3, 0)
+        put("PHY 125", TSM_T, "B", 3, 3)
+        put("PHY 125", COMPE_T, "B", 3, 3)
+        for pid in ("PHY 126", "PHY 127"):
+            add(pid, "physB", qual=True, prereq=[["PHY 125"]])
+            if cross: put(pid, SCCC_T, "B", 3, 0)
+            put(pid, TSM_T, "B", 3, 3)
+            put(pid, COMPE_T, "B", 3, 3)
+
+    # --- Chemistry (available every term; SCCC only during SCCC phase — only MAT/PHY allowed @SBU during SCCC) ---
+    add("CHE 131", label="CHE 131 (Suffolk: e.g. CHE 133)", prereq=[[]])
+    put("CHE 131", SCCC_T, "S", 4, 4)
+    put("CHE 131", TSM_T, "B", 4, 4)
+    put("CHE 131", COMPE_T, "B", 4, 4)
+
+    # --- Optional Gen Eds (HUM, GLO, USA, ARTS, SBS = 15 cr total; no requirements; usable any term to hit 12 cr) ---
     for g in GE:
         gid = f"GE-{g}"
-        add(gid, "opt", label=GE_NAME[g], waste=False, prereq=[[]])
-        put(gid, S_WIN, "S", 3, 0); put(gid, S_MAIN, "S", 3, 3)
-        if cross: put(gid, SX + [9, 13], "S", 3, 0); put(gid, BX + S_WIN, "B", 3, 0)
-        put(gid, TSMT + list(range(8, NT)), "B", 3, 0)
-    if not opt.get("cse101_done"):
-        add("CSE 101", "opt", waste=True, prereq=[[]])
-        put("CSE 101", S_MAIN, "S", 4, 4); put("CSE 101", TSMT, "B", 4, 4); put("CSE 101", BX, "B", 4, 0)
-    for i in (1, 2):
-        add(f"TCE PE {i}", "opt", waste=True, prereq=[[]]); put(f"TCE PE {i}", S_MAIN, "S", 1, 1)
-    for f, crd in TSM_FILL.items():
-        add(f, "opt", waste=True, prereq=[[]]); put(f, TSMT, "B", crd, crd)
+        add(gid, "opt", label=GE_NAME[g], prereq=[[]])
+        put(gid, SCCC_T, "S", 3, 3)
+        put(gid, TSM_T + COMPE_T, "B", 3, 3)
+
+    # --- ESE Courses ---
+    # Every ESE course only at SBU, only in its roster seasons.
+    # Exception: ESE 124 is NOT subject to roster season or major restriction; allowed after Fall 1 except non-CompE summers (Su1, Su2).
+    # ESE/ECE-restricted courses (major_restricted=True, except ESE 124) cannot be taken before Fall 3.
     pool = REQ_ESE + EL_IDS
     pids = set(C) | set(pool)
     for code in pool:
         expr = USER_PRE.get(code) or (ug[code]["prereq"] if code in ug else TRUE)
         cr = cred[code] if code in cred else EL_CR.get(int(code[4:]), 3)
-        restr = bool(code in ug and ug[code]["major_restricted"] and not (opt.get("allow_124_tsm") and code == "ESE 124"))
+        restr = bool(code in ug and ug[code]["major_restricted"]) if code != "ESE 124" else False
         seas = off.get(code, set()) - ({"Summer"} if opt.get("no_tentative") and code == "ESE 118" else set())
-        add(code, "req" if code in REQ_ESE else "elective", prereq=[sorted(a) for a in dnf(expr, pids)],
+        add(code, "req" if code in REQ_ESE else "elective",
+            prereq=[sorted(a) for a in dnf(expr, pids)],
+            coreq=[sorted(a) for a in dnf(ug[code]["coreq"], pids)] if code in ug else [[]],
             qual=(code in REQ_ESE and code not in ("ESE 300", "ESE 301")))
         C[code]["standing"] = ug[code]["standing"] if code in ug else 0
-        C[code]["coreq"] = [sorted(a) for a in dnf(ug[code]["coreq"], pids)] if code in ug else [[]]
-        for t in range(2, NT):
+        for t in ALL_T:
+            if code == "ESE 124":
+                if t in (SUMMER1, SUMMER2): continue     # blocked in non-CompE summers
+                if not cross and t < SPRING2: continue   # nocross forbids SBU during SCCC phase
+                C[code]["pl"][(t, "B")] = (cr, 0 if t < FALL3 else cr)
+                continue
             if SEAS[t] not in seas: continue
-            if t in (2, 3, 4):
-                ce = opt.get("cross_ese", ())
-                if cross and ((ce == "all" and not restr) or (ce != "all" and code in ce)):
-                    C[code]["pl"][(t, "B")] = (cr, 0)
-            elif t in TSMT and not restr:
+            if t < SPRING2: continue                     # other ESE courses start Spring 2+
+            if t < FALL3 and restr: continue             # ESE/ECE-restricted courses cannot be taken before Fall 3
+            if t in TSM_T:
                 C[code]["pl"][(t, "B")] = (cr, 0)
                 if int(code[4:]) >= 300 and cr == 3:
                     C[code]["ese_w"][t] = cr
-            elif t >= 8:
+            else:
                 C[code]["pl"][(t, "B")] = (cr, cr)
     return C
 
@@ -218,14 +252,22 @@ def build_model(data, opt):
     for (cid, t, l), v in x.items(): by_c[cid].append((t, l, v))
     done = lambda p, t, inc=False: sum(v for (s, _, v) in by_c.get(p, []) if (s <= t if inc else s < t))
     here = lambda p, t: sum(v for (s, _, v) in by_c.get(p, []) if s == t)
-    def reify_pos(expr, upper, tag):
+
+    def reify_pos(expr, tag):
         b = m.NewBoolVar(tag)
         m.Add(expr >= 1).OnlyEnforceIf(b)
         m.Add(expr <= 0).OnlyEnforceIf(b.Not())
         return b
 
+    # Exact term variables for ESE 300 and ESE 280 -> deterministic waiver variable w (ZERO slack!)
+    t300 = sum(s * v for (s, _, v) in by_c.get("ESE 300", []))
+    t280 = sum(s * v for (s, _, v) in by_c.get("ESE 280", []))
     w = m.NewBoolVar("w")
+    m.Add(t300 <= t280).OnlyEnforceIf(w)         # waiver used: ESE 300 before OR same term as ESE 280 (NOT after)
+    m.Add(t300 > t280).OnlyEnforceIf(w.Not())    # no waiver: ESE 300 strictly after ESE 280
     if opt.get("no_waiver"): m.Add(w == 0)
+    if opt.get("force_waiver"): m.Add(w == 1)
+
     seqB = m.NewBoolVar("seqB")
     if not opt.get("phy_b"): m.Add(seqB == 0)
     if opt.get("force_phys_b") is True: m.Add(seqB == 1)
@@ -245,96 +287,64 @@ def build_model(data, opt):
             m.Add(tot_v == s)
             sel[cid] = s
     m.Add(sum(sel.values()) == 7 - len(REQ_EL))
-    m.Add(here("MAT 131", 2) == 1)
-    m.Add(here("MAT 132", 3) == 1)
-    if opt.get("no_calc2_sbu") and ("MAT 132", 3, "B") in x: m.Add(x["MAT 132", 3, "B"] == 0)
-    if opt.get("force_calc2_sbu") and ("MAT 132", 3, "B") in x: m.Add(x["MAT 132", 3, "B"] == 1)
-    elif opt.get("force_calc2_sbu"): m.Add(0 == 1)
 
-    # Prerequisites (EXACT two-way reification when multiple alts -> zero unbound bool vars!)
+    m.Add(here("MAT 131", SPRING1) == 1)
+    m.Add(here("MAT 132", SUMMER1) == 1)
+    if opt.get("no_calc2_sbu") and ("MAT 132", SUMMER1, "B") in x: m.Add(x["MAT 132", SUMMER1, "B"] == 0)
+    if opt.get("force_calc2_sbu"):
+        if ("MAT 132", SUMMER1, "B") in x: m.Add(x["MAT 132", SUMMER1, "B"] == 1)
+        else: m.Add(0 == 1)
+
     p_cache = {}
     def p_ok(p, t, inc):
         key = (p, t, inc)
         if key not in p_cache:
             d = done(p, t, inc)
-            p_cache[key] = 0 if isinstance(d, int) else reify_pos(d, 1, f"po_{p}_{t}{int(inc)}")
+            p_cache[key] = 0 if isinstance(d, int) else reify_pos(d, f"po_{p}_{t}{int(inc)}")
         return p_cache[key]
 
-    for (cid, t, l), xv in x.items():
-        c = C[cid]
-        if cid == "ESE 300":
-            m.Add(done("ESE 280", t) + w >= xv)
-        elif c["prereq"] == []:
+    def add_req(cid, t, l, xv, req_dnf, inc, tag):
+        if req_dnf == []:
             m.Add(xv == 0)
-        elif c["prereq"] not in (None, [[]]):
-            if len(c["prereq"]) == 1:
-                for p in c["prereq"][0]: m.Add(done(p, t, c["same"]) >= xv)
+        elif req_dnf not in (None, [[]]):
+            if len(req_dnf) == 1:
+                for p in req_dnf[0]: m.Add(done(p, t, inc) >= xv)
             else:
                 alts = []
-                for ai, alt in enumerate(c["prereq"]):
-                    oks = [p_ok(p, t, c["same"]) for p in alt]
+                for ai, alt in enumerate(req_dnf):
+                    oks = [p_ok(p, t, inc) for p in alt]
                     if any(isinstance(o, int) and o == 0 for o in oks): continue
                     if not oks: alts = None; break
-                    b = m.NewBoolVar(f"alt_{cid}_{t}{l}_{ai}")
+                    b = m.NewBoolVar(f"{tag}_{cid}_{t}{l}_{ai}")
                     m.AddBoolAnd(oks).OnlyEnforceIf(b)
                     m.AddBoolOr([o.Not() for o in oks]).OnlyEnforceIf(b.Not())
                     alts.append(b)
                 if alts is not None: m.Add(sum(alts) >= 1).OnlyEnforceIf(xv)
+
+    for (cid, t, l), xv in x.items():
+        c = C[cid]
+        if cid != "ESE 300":
+            add_req(cid, t, l, xv, c["prereq"], c["same"], "alt")
+        add_req(cid, t, l, xv, c["coreq"], True, "calt")   # corequisite = SAME term OR BEFORE
         if c["standing"]:
             earned = BASE_CR + sum(C[p]["pl"][(s, ll)][0] * vv for (p, s, ll), vv in x.items() if s < t)
             m.Add(earned >= STANDING[c["standing"]] * xv)
         if cid == "ESE 440":
             m.Add(sum(done(e, t) for e in EL_IDS if e in C) >= 2 * xv)
-        cq = c.get("coreq")
-        if cq == []:
-            m.Add(xv == 0)
-        elif cq not in (None, [[]]):
-            if len(cq) == 1:
-                for p in cq[0]: m.Add(done(p, t, True) >= xv)
-            else:
-                calts = []
-                for ai, alt in enumerate(cq):
-                    oks = [p_ok(p, t, True) for p in alt]
-                    if any(isinstance(o, int) and o == 0 for o in oks): continue
-                    if not oks: calts = None; break
-                    b = m.NewBoolVar(f"calt_{cid}_{t}{l}_{ai}")
-                    m.AddBoolAnd(oks).OnlyEnforceIf(b)
-                    m.AddBoolOr([o.Not() for o in oks]).OnlyEnforceIf(b.Not())
-                    calts.append(b)
-                if calts is not None: m.Add(sum(calts) >= 1).OnlyEnforceIf(xv)
 
-    if opt.get("phy_b"):
-        for t in range(NT):
-            m.Add(here("PHY 133", t) == here("PHY 125", t))
-            m.Add(here("PHY 134", t) == here("PHY 126", t))
-    for t in range(NT):
-        if any(k[0] in ("ESE 280", "ESE 440") and k[1] == t for k in x):
-            m.Add(here("ESE 280", t) == here("ESE 440", t)).OnlyEnforceIf(w)
-
-    # Term loads + EXACT ec[6]/ec[7] bindings
+    # Term loads + counting credits (MIN12 excludes Spring 2 / Summer 2, so no dead ec4/ec5 vars are built)
     tot = [sum(C[c]["pl"][(tt, l)][0] * v for (c, tt, l), v in x.items() if tt == t) for t in range(NT)]
-    ese_cap = opt.get("ese_tsm", ESE_TSM_MAX)
-    w6 = sum(C[c]["ese_w"][6] * v for (c, tt, l), v in x.items() if tt == 6 and 6 in C[c]["ese_w"])
-    w7 = sum(C[c]["ese_w"][7] * v for (c, tt, l), v in x.items() if tt == 7 and 7 in C[c]["ese_w"])
-    ec6 = m.NewIntVar(0, ese_cap, "ec6")
-    ec7 = m.NewIntVar(0, ese_cap, "ec7")
-    m.AddMinEquality(ec6, [ese_cap, w6])
-    m.AddMinEquality(ec7, [ese_cap - ec6, w7])
-    cnt = [
-        sum(C[c]["pl"][(tt, l)][1] * v for (c, tt, l), v in x.items() if tt == t and not (t in (6, 7) and C[c]["ese_w"]))
-        + (ec6 if t == 6 else ec7 if t == 7 else 0)
-        for t in range(NT)
-    ]
+    cnt = {t: sum(C[c]["pl"][(tt, l)][1] * v for (c, tt, l), v in x.items() if tt == t)
+           for t in MIN12 + [OPT_FS]}
 
     for t in range(1, NT):
-        cap = opt.get("spring2_cap", FS_CAP) if t == SPRING2 else FS_CAP if t in FS else SUM_CAP if t in SUMMER else WIN_CAP
+        cap = opt.get("spring2_cap", FS_CAP) if t == SPRING2 else FS_CAP if t in FS else SUM_CAP
         m.Add(tot[t] <= cap)
-    for t in WINTER: m.Add(sum(v for (c, tt, l), v in x.items() if tt == t) <= 1)
     hard = set(opt.get("hard_set", ()))
     if hard:
         for t in SUMMER: m.Add(sum(v for (c, tt, l), v in x.items() if tt == t and c in hard) <= 1)
     for t in MIN12:
-        if not (t == SPRING2 and opt.get("spring2_zero")): m.Add(cnt[t] >= 12)
+        m.Add(cnt[t] >= 12)
 
     if opt.get("no_f5"):
         u5 = 0
@@ -352,16 +362,6 @@ def build_model(data, opt):
     if opt.get("force_s3_free"): m.Add(tot[SUMMER3] == 0)
     if opt.get("force_s3_used"): m.Add(tot[SUMMER3] >= 1)
     if opt.get("min_spring2") is not None: m.Add(tot[SPRING2] >= opt["min_spring2"])
-    if opt.get("zero_waste"):
-        for (c, t, l), v in x.items():
-            if C[c]["waste"]: m.Add(v == 0)
-    if opt.get("force_waste"):
-        m.Add(sum(C[c]["pl"][(t, l)][0] * v for (c, t, l), v in x.items() if C[c]["waste"]) >= 1)
-    if opt.get("no_ge_outside_sccc_main"):
-        for (c, t, l), v in x.items():
-            if c in GE_IDS and not (l == "S" and t in (2, 3, 4)): m.Add(v == 0)
-    if opt.get("min_ge_outside_sccc"):
-        m.Add(sum(v for (c, t, l), v in x.items() if c in GE_IDS and not (l == "S" and t in (2, 3, 4))) >= opt["min_ge_outside_sccc"])
     if opt.get("no_extra_ge"):
         for (c, t, l), v in x.items():
             if c in GE_IDS: m.Add(v == 0)
@@ -371,18 +371,17 @@ def build_model(data, opt):
         ps = set(opt["force_pair"])
         for eid, sv in sel.items(): m.Add(sv == (1 if eid in ps else 0))
 
-    # Degree & visiting constraints
-    allc = lambda fn: sum(C[c]["pl"][(t, l)][0] * v for (c, t, l), v in x.items() if fn(t, l))
-    m.Add(BASE_CR + allc(lambda t, l: True) >= TOT_MIN)
-    m.Add(BASE_CR + allc(lambda t, l: l == "S") <= MAX_XFER)
-    m.Add(allc(lambda t, l: l == "B") >= SBU_MIN)
+    # Admission requirement (degree/residency totals section intentionally deleted per spec)
     m.Add(sum(C[c]["pl"][(t, l)][0] * v for (c, t, l), v in x.items() if C[c]["qual"] and l == "B" and t <= SPRING2) >= ADM_MIN)
-    if opt.get("visit_caps"):
-        m.Add(sum(C[c]["pl"][(tt, l)][0] * v for (c, tt, l), v in x.items() if l == "B" and tt < 6) <= 24)
-        for tfs in (2, 4): m.Add(sum(C[c]["pl"][(tt, l)][0] * v for (c, tt, l), v in x.items() if l == "B" and tt == tfs) <= 9)
 
-    # EXACTLY BOUND metric auxiliary variables (AddMaxEquality / AddMinEquality — ZERO floating slack!)
-    fs_act = [t for t in (2, 4, 6, 8, 10, 12, 14, 16) if not (opt.get("no_f5") and t == 16)]
+    # Cross-enrollment visiting caps (SBU visiting <= 24 total before Spring 2, <= 9 per SCCC Fall/Spring term)
+    if opt.get("visit_caps"):
+        m.Add(sum(C[c]["pl"][(tt, l)][0] * v for (c, tt, l), v in x.items() if l == "B" and tt < SPRING2) <= VISIT_TOT_CAP)
+        for tfs in (SPRING1, FALL2):
+            m.Add(sum(C[c]["pl"][(tt, l)][0] * v for (c, tt, l), v in x.items() if l == "B" and tt == tfs) <= VISIT_FS_CAP)
+
+    # Exactly bound metric vars (AddMaxEquality / AddMinEquality — ZERO floating slack)
+    fs_act = [t for t in FS if t > 0 and not (opt.get("no_f5") and t == OPT_FS)]
     if opt.get("max_fs_load") is not None:
         for t in fs_act:
             if t != SPRING2 or opt.get("cap_includes_spring2"):
@@ -403,30 +402,29 @@ def build_model(data, opt):
 
     om = []
     for t in range(1, NT):
-        mc = sum(v for (c, tt, l), v in x.items() if tt == t and c in ("MAT 200", "MAT 203", "MAT 211", "MAT 303"))
+        mc = sum(v for (c, tt, l), v in x.items() if tt == t and c in ("MAT 203", "MAT 211", "MAT 303"))
         if not isinstance(mc, int):
             o = m.NewIntVar(0, 4, f"om_{t}")
             m.AddMaxEquality(o, [0, mc - 2])
             om.append(o)
 
     hi_ce, lo_ce = m.NewIntVar(0, 30, "hi_ce"), m.NewIntVar(0, 30, "lo_ce")
+    ce_base = [tot[6], tot[7], tot[9], tot[10]]
     if opt.get("no_f5"):
-        ce_list = [tot[t] for t in (8, 10, 12, 14)]
+        ce_list = ce_base
     else:
         f5_m = m.NewIntVar(0, 30, "f5_m")
-        m.Add(f5_m == tot[16]).OnlyEnforceIf(u5)
-        m.Add(f5_m == tot[8]).OnlyEnforceIf(u5.Not())
-        ce_list = [tot[8], tot[10], tot[12], tot[14], f5_m]
+        m.Add(f5_m == tot[OPT_FS]).OnlyEnforceIf(u5)
+        m.Add(f5_m == tot[FALL3]).OnlyEnforceIf(u5.Not())
+        ce_list = ce_base + [f5_m]
     m.AddMaxEquality(hi_ce, ce_list)
     m.AddMinEquality(lo_ce, ce_list)
 
-    calc2 = x["MAT 132", 3, "B"] if ("MAT 132", 3, "B") in x else 0
-    waste = sum(C[c]["pl"][(t, l)][0] * v for (c, t, l), v in x.items() if C[c]["waste"])
+    calc2 = x["MAT 132", SUMMER1, "B"] if ("MAT 132", SUMMER1, "B") in x else 0
     ge_used = sum(v for (c, t, l), v in x.items() if c in GE_IDS)
     ctx = {"C": C, "x": x, "sel": sel, "w": w, "seqB": seqB, "u5": u5, "tot": tot,
-           "calc2": calc2, "waste": waste, "ge_used": ge_used, "peak": peak, "ex12": ex12,
-           "om": sum(om), "s4": tot[SUMMER4], "s3": tot[SUMMER3], "win": sum(tot[t] for t in WINTER),
-           "spread": hi_ce - lo_ce}
+           "calc2": calc2, "ge_used": ge_used, "peak": peak, "ex12": ex12,
+           "om": sum(om), "s4": tot[SUMMER4], "s3": tot[SUMMER3], "spread": hi_ce - lo_ce}
     return m, ctx
 
 
@@ -436,55 +434,57 @@ def extract(solver, ctx, opt, cfg, bucket):
     for (c, t, l), v in ctx["x"].items():
         if solver.Value(v): plan[TERMS[t]].append([c, l])
     for k in plan: plan[k].sort()
-    fs_t = [2, 4, 6, 8, 10, 12, 14, 16]
+    fs_t = [t for t in FS if t > 0]
     tot_t = [sum(C[c]["pl"][(t, l)][0] for c, l in plan[TERMS[t]]) for t in range(NT)]
     used_fs = [tot_t[t] for t in fs_t if tot_t[t] > 0]
-    used_ce = [tot_t[t] for t in (8, 10, 12, 14, 16) if tot_t[t] > 0]
+    used_ce = [tot_t[t] for t in (6, 7, 9, 10, 12) if tot_t[t] > 0]
     ge_list = sorted(c for t in range(NT) for c, _ in plan[TERMS[t]] if c in GE_IDS)
     xfer = BASE_CR + sum(C[c]["pl"][(t, l)][0] for t in range(NT) for c, l in plan[TERMS[t]] if l == "S")
     tot_cr = BASE_CR + sum(tot_t)
-    courses_json = {cid: {"label": c["label"], "waste": c["waste"], "qual": c["qual"],
-                          "pl": {f"{t}|{l}": list(v) for (t, l), v in c["pl"].items()},
-                          "ese_w": {str(t): v for t, v in c["ese_w"].items()}} for cid, c in C.items()}
+    # Build browser-compatible 17-slot plan + course pl mapping (Winter lists stay empty)
+    b_plan = {tn: (plan[tn] if tn in plan else []) for tn in BROWSER_TERMS}
+    b_courses = {cid: {"label": c["label"], "waste": False, "qual": c["qual"],
+                       "pl": {f"{TO_BROWSER_IDX[t]}|{l}": list(v) for (t, l), v in c["pl"].items()},
+                       "ese_w": {str(TO_BROWSER_IDX[t]): v for t, v in c["ese_w"].items()}}
+                 for cid, c in C.items()}
     return {
-        "config": cfg, "bucket": bucket, "plan": plan, "waiver": bool(solver.Value(ctx["w"])),
+        "config": cfg, "bucket": bucket, "plan": b_plan, "waiver": bool(solver.Value(ctx["w"])),
         "phys_b": bool(solver.Value(ctx["seqB"])), "last_term": TERMS[max(t for t in range(NT) if plan[TERMS[t]])],
-        "used_f5": tot_t[16] > 0, "s3_cr": tot_t[SUMMER3], "s4_cr": tot_t[SUMMER4], "sp2_cr": tot_t[SPRING2],
-        "winter_cr": sum(tot_t[t] for t in WINTER), "summer_cr": sum(tot_t[t] for t in SUMMER),
+        "used_f5": tot_t[OPT_FS] > 0, "s3_cr": tot_t[SUMMER3], "s4_cr": tot_t[SUMMER4], "sp2_cr": tot_t[SPRING2],
+        "winter_cr": 0, "summer_cr": sum(tot_t[t] for t in SUMMER),
         "fs_loads": {TERMS[t]: tot_t[t] for t in fs_t if tot_t[t] > 0},
         "peak_fs": max(used_fs), "excess_over_12": sum(max(0, v - 12) for v in used_fs),
         "spread_ce": max(used_ce) - min(used_ce), "total_cr": tot_cr, "transfer_cr": xfer, "sbu_cr": tot_cr - xfer,
         "sbu_qual": sum(C[c]["pl"][(t, l)][0] for t in range(SPRING2 + 1) for c, l in plan[TERMS[t]] if C[c]["qual"] and l == "B"),
-        "waste_cr": sum(C[c]["pl"][(t, l)][0] for t in range(NT) for c, l in plan[TERMS[t]] if C[c]["waste"]),
-        "ge_used": len(ge_list), "ge_list": ge_list,
+        "waste_cr": 0, "ge_used": len(ge_list), "ge_list": ge_list,
         "extra_electives": sorted(c for t in range(NT) for c, _ in plan[TERMS[t]] if c in EXTRA_IDS),
-        "pre_ese": sorted({c for t in range(6) for c, l in plan[TERMS[t]] if c.startswith("ESE") and l == "B"}),
+        "pre_ese": sorted({c for t in range(SPRING2) for c, l in plan[TERMS[t]] if c.startswith("ESE") and l == "B"}),
         "ese124": next(f"{TERMS[t]}@{l}" for t in range(NT) for c, l in plan[TERMS[t]] if c == "ESE 124"),
         "calc2_sbu": any(c == "MAT 132" and loc == "B" for c, loc in plan["Summer 1"]),
         "tent_118_summer": any(c == "ESE 118" and SEAS[t] == "Summer" for t in range(NT) for c, _ in plan[TERMS[t]]),
         "options": {k: (list(v) if isinstance(v, (set, tuple, frozenset)) else v) for k, v in opt.items()},
-        "courses": courses_json,
+        "courses": b_courses,
     }
 
 
 def plan_sig(r):
-    ti = {n: i for i, n in enumerate(TERMS)}
-    return tuple(sorted((c, ti[tn], l) for tn in TERMS for c, l in r["plan"][tn]))
+    ti = {n: i for i, n in enumerate(BROWSER_TERMS)}
+    return tuple(sorted((c, ti[tn], l) for tn in BROWSER_TERMS for c, l in r["plan"][tn]))
 
 
 def x_sig(solver, x):
-    return tuple(sorted(k for k, v in x.items() if solver.Value(v)))
+    return tuple(sorted((c, TO_BROWSER_IDX[t], l) for (c, t, l), v in x.items() if solver.Value(v)))
 
 
 def solve_opt(data, opt, mode, cfg, limit_s=20, num_workers=1):
     m, ctx = build_model(data, opt)
-    stages = ([("Calc2@SBU", ctx["calc2"]), ("S4", ctx["s4"]), ("waste", ctx["waste"]), ("peak", ctx["peak"]),
-               ("ex12", ctx["ex12"]), ("spread", ctx["spread"]), ("math_ov", ctx["om"]), ("GE", ctx["ge_used"]),
-               ("win", ctx["win"]), ("S3", ctx["s3"]), ("F5", ctx["u5"])]
+    stages = ([("Calc2@SBU", ctx["calc2"]), ("S4", ctx["s4"]), ("peak", ctx["peak"]),
+               ("ex12", ctx["ex12"]), ("spread", ctx["spread"]), ("math_ov", ctx["om"]),
+               ("GE", ctx["ge_used"]), ("S3", ctx["s3"]), ("F5", ctx["u5"])]
               if mode == "balanced" else
-              [("Calc2@SBU", ctx["calc2"]), ("S4", ctx["s4"]), ("F5", ctx["u5"]), ("waste", ctx["waste"]),
-               ("peak", ctx["peak"]), ("ex12", ctx["ex12"]), ("spread", ctx["spread"]), ("math_ov", ctx["om"]),
-               ("GE", ctx["ge_used"]), ("S3", ctx["s3"])])
+              [("Calc2@SBU", ctx["calc2"]), ("S4", ctx["s4"]), ("F5", ctx["u5"]),
+               ("peak", ctx["peak"]), ("ex12", ctx["ex12"]), ("spread", ctx["spread"]),
+               ("math_ov", ctx["om"]), ("GE", ctx["ge_used"]), ("S3", ctx["s3"])])
     sv = cp_model.CpSolver()
     sv.parameters.max_time_in_seconds, sv.parameters.num_workers = limit_s, num_workers
     log = []
@@ -502,194 +502,206 @@ def solve_opt(data, opt, mode, cfg, limit_s=20, num_workers=1):
     return res
 
 
-_G_DATA = None
-_G_BASE = None
-_G_BUCKETS = None
-_G_PRIOR_BY_PAIR = None
-_G_OFF = None
-_G_UG = None
-
-
 def _opt_worker(args_t):
     key, mode, opt = args_t
     return key, mode, solve_opt(_G_DATA, opt, mode, key, 18, 1)
 
 
-def _pair_worker(pair):
-    """GIL-free worker: owns ONE disjoint extra-elective pair across ALL buckets (zero locks, zero cross-pair dups)."""
-    data, base, buckets = _G_DATA, _G_BASE, _G_BUCKETS
-    seen_p = set(_G_PRIOR_BY_PAIR.get(pair, ()))
-    per_b = {}
-    stats_p = {}
-    for bi, (ckey, blab, bex, quota) in enumerate(buckets):
-        # Oversample slightly per pair so buckets still hit 100% quota even when some pairs are infeasible
-        per = max(4, (quota + 17) // 18)
-        s_opt = {**base, **bex, "force_pair": pair}
-        m, ctx = build_model(data, s_opt)
-        x = ctx["x"]
-        xkeys = set(x.keys())
-        for sig in seen_p:
-            if all(k in xkeys for k in sig):
-                s_set = set(sig)
-                m.AddBoolOr([v.Not() if k in s_set else v for k, v in x.items()])
-        sv = cp_model.CpSolver()
-        sv.parameters.num_workers = 1
-        local, done_all, timed_out = [], False, False
-        deadline = time.time() + 1.5
-        while len(local) < per:
-            rem_t = deadline - time.time()
-            if rem_t <= 0.02:
-                timed_out = True; break
-            sv.parameters.max_time_in_seconds = max(0.2, min(1.0, rem_t))
-            st = sv.Solve(m)
-            if st == cp_model.INFEASIBLE:
-                done_all = True; break
-            if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-                timed_out = True; break
-            sig = x_sig(sv, x)
-            seen_p.add(sig)
-            local.append((sig, extract(sv, ctx, s_opt, ckey, blab)))
-            s_set = set(sig)
+def _wave_pair_worker(args_t):
+    """GIL-free single-bucket, single-pair wave worker (never mutates global seen state)."""
+    pair, s_opt, per, budget, prior_sigs, ckey, blab = args_t
+    from_browser = {b: i for i, b in enumerate(TO_BROWSER_IDX)}
+    m, ctx = build_model(_G_DATA, s_opt)
+    x = ctx["x"]
+    for sig in prior_sigs:
+        loc_sig = tuple((c, from_browser[bt], l) for c, bt, l in sig if bt in from_browser)
+        if len(loc_sig) == len(sig) and all(k in x for k in loc_sig):
+            s_set = set(loc_sig)
             m.AddBoolOr([v.Not() if k in s_set else v for k, v in x.items()])
-        if local:
-            per_b[bi] = local
-        stats_p[bi] = (done_all, timed_out)
-    return pair, per_b, stats_p
-
-
-def _verify_chunk_mp(args_t):
-    chunk, start_idx = args_t
-    return _verify_chunk(_G_OFF, _G_UG, chunk, start_idx)
+    sv = cp_model.CpSolver()
+    sv.parameters.num_workers = 1
+    local, done_all, hit_cap, timed_out = [], False, False, False
+    deadline = time.time() + budget
+    while len(local) < per:
+        rem_t = deadline - time.time()
+        if rem_t <= 0.02:
+            timed_out = True; break
+        sv.parameters.max_time_in_seconds = max(0.2, min(1.0, rem_t))
+        st = sv.Solve(m)
+        if st == cp_model.INFEASIBLE:
+            done_all = True; break
+        if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            timed_out = True; break
+        sig_b = x_sig(sv, x)
+        local.append((sig_b, extract(sv, ctx, s_opt, ckey, blab)))
+        raw_set = {k for k, v in x.items() if sv.Value(v)}
+        m.AddBoolOr([v.Not() if k in raw_set else v for k, v in x.items()])
+    if not done_all and not timed_out and len(local) >= per:
+        hit_cap = True
+    return pair, local, done_all, hit_cap, timed_out
 
 
 def enum_all_buckets_parallel(data, base, buckets, cap_extra, seen_sigs, seen_by_pair, pair_counts, workers):
-    """36-way pair-partitioned ProcessPoolExecutor: true 100% multi-core saturation, zero GIL, zero locks."""
-    global _G_DATA, _G_BASE, _G_BUCKETS, _G_PRIOR_BY_PAIR
+    """Wave-based 12-core ProcessPoolExecutor:
+    - Only ACCEPTED schedules enter seen_sigs / seen_by_pair (never bans discarded candidates).
+    - True Wave 2+ top-up across open pairs when a subset of pairs is infeasible.
+    - Reports 'timeout' ONLY on an actual solver timeout (not when a pair hits per-wave cap).
+    """
+    global _G_DATA
+    _G_DATA = data
     all_pairs = [tuple(sorted((EXTRA_IDS[i], EXTRA_IDS[j]))) for i in range(len(EXTRA_IDS)) for j in range(i + 1, len(EXTRA_IDS))]
-    _G_DATA, _G_BASE, _G_BUCKETS = data, base, buckets
-    _G_PRIOR_BY_PAIR = {p: frozenset(seen_by_pair[p]) for p in all_pairs}
-    ctx = mp.get_context("fork")
-    by_b_by_p = [collections.defaultdict(list) for _ in range(len(buckets))]
-    ex_b = [True] * len(buckets)
-    to_b = [False] * len(buckets)
-    with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
-        for pair, per_b, stats_p in pool.map(_pair_worker, all_pairs):
-            for bi, items in per_b.items():
-                by_b_by_p[bi][pair] = items
-            for bi, (done_all, timed_out) in stats_p.items():
-                if not done_all: ex_b[bi] = False
-                if timed_out: to_b[bi] = True
-
-    # Deterministic round-robin merge across all 36 pairs for each bucket
     all_out, bstats, total_acc = [], [], 0
-    for bi, (ckey, blab, _bx, quota) in enumerate(buckets):
-        out_b = []
-        p_lists = [by_b_by_p[bi][p] for p in sorted(by_b_by_p[bi], key=lambda pp: (pair_counts.get(pp, 0), pp))]
-        max_len = max((len(lst) for lst in p_lists), default=0)
-        for j in range(max_len):
-            if len(out_b) >= quota or total_acc >= cap_extra: break
-            for lst in p_lists:
-                if len(out_b) >= quota or total_acc >= cap_extra: break
-                if j >= len(lst): continue
-                sig, rec = lst[j]
-                if sig in seen_sigs: continue
-                seen_sigs.add(sig)
-                sp = tuple(sorted(c for c, _, _ in sig if c in EXTRA_IDS))
-                seen_by_pair[sp].add(sig)
-                pair_counts[sp] += 1
-                out_b.append(rec)
-                total_acc += 1
-        all_out.extend(out_b)
-        status = "capped" if len(out_b) >= quota else ("exhausted" if (ex_b[bi] and not to_b[bi]) else "timeout")
-        bstats.append((ckey, blab, len(out_b), quota, status))
+    ctx = mp.get_context("fork")
+
+    with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
+        for ckey, blab, bex, quota in buckets:
+            if total_acc >= cap_extra:
+                bstats.append((ckey, blab, 0, quota, "global_cap")); continue
+            out_b, any_timeout, exhausted_pairs = [], False, set()
+            open_pairs = sorted(all_pairs, key=lambda p: (pair_counts.get(p, 0), p))
+            # Up to 4 parallel waves per bucket to fill quota cleanly with zero wasted banning
+            for wave_idx in range(4):
+                rem = min(quota - len(out_b), cap_extra - total_acc)
+                if rem <= 0 or not open_pairs:
+                    break
+                # Wave 1 uses tight per so almost zero candidates are discarded; later waves top up from open pairs
+                per = max(1, (rem + len(open_pairs) - 1) // len(open_pairs)) if wave_idx == 0 else max(2, (rem + len(open_pairs) - 1) // len(open_pairs))
+                budget = 1.2 if wave_idx == 0 else 1.8
+                jobs = [(p, {**base, **bex, "force_pair": p}, per, budget, frozenset(seen_by_pair[p]), ckey, blab)
+                        for p in open_pairs]
+                results = list(pool.map(_wave_pair_worker, jobs))
+                # Round-robin merge so no single pair monopolizes quota; ONLY accepted schedules enter seen_sigs/seen_by_pair!
+                next_open = []
+                added_wave = 0
+                max_len = max((len(items) for _, items, _, _, _ in results), default=0)
+                for j in range(max_len):
+                    if len(out_b) >= quota or total_acc >= cap_extra: break
+                    for p, items, _da, _hc, _to in results:
+                        if len(out_b) >= quota or total_acc >= cap_extra: break
+                        if j >= len(items): continue
+                        sig, rec = items[j]
+                        if sig in seen_sigs: continue
+                        seen_sigs.add(sig)
+                        seen_by_pair[p].add(sig)
+                        pair_counts[p] += 1
+                        out_b.append(rec)
+                        total_acc += 1
+                        added_wave += 1
+                for p, _items, da, hc, to in results:
+                    if to: any_timeout = True
+                    if da:
+                        exhausted_pairs.add(p)
+                    elif hc or to:
+                        next_open.append(p)
+                open_pairs = sorted(next_open, key=lambda p: (pair_counts.get(p, 0), p))
+                if added_wave == 0 and not any(to for _, _, _, _, to in results):
+                    break
+            all_out.extend(out_b)
+            if len(out_b) >= quota:
+                status = "capped"
+            elif not open_pairs and not any_timeout:
+                status = "exhausted"
+            elif any_timeout:
+                status = "timeout"
+            else:
+                status = "partial"
+            bstats.append((ckey, blab, len(out_b), quota, status))
     return all_out, bstats
 
 
 def _verify_chunk(off, ug, chunk, start_idx):
+    b_to_l = {b: i for i, b in enumerate(TO_BROWSER_IDX)}
     bad, local_sigs, err_msgs = 0, [], []
-    manual = {"MAT 132": (["MAT 131"], False), "MAT 200": (["MAT 132"], False), "MAT 203": (["MAT 132"], False),
-              "MAT 211": (["MAT 131"], False), "MAT 303": (["MAT 132"], False), "PHY 131": (["MAT 131"], True),
-              "PHY 132": (["PHY 131"], False), "PHY 125": (["MAT 131"], True), "PHY 127": (["PHY 125"], False),
-              "PHY 126": (["PHY 127"], False)}
+    # Independent manual prereq/coreq table matching the NEW specifications
+    manual_pre = {"MAT 132": ["MAT 131"], "MAT 203": ["MAT 132"], "MAT 211": ["MAT 131"], "MAT 303": ["MAT 132"],
+                  "PHY 132": ["PHY 131"], "PHY 126": ["PHY 125"], "PHY 127": ["PHY 125"]}
+    manual_co = {"PHY 131": ["MAT 131"], "PHY 125": ["MAT 131"]}
     for offset, r in enumerate(chunk):
         idx = start_idx + offset
         errs, P, spec, opt = [], r["plan"], r["courses"], r["options"]
         local_sigs.append(plan_sig(r))
+        # Ensure zero courses placed in any Winter term
+        for wn in ("Winter 1", "Winter 2", "Winter 3", "Winter 4"):
+            if P.get(wn): errs.append(f"winter used {wn}")
         pl = {}
-        for t, tn in enumerate(TERMS):
+        for bt, tn in enumerate(BROWSER_TERMS):
             for c, l in P[tn]:
+                if bt not in b_to_l: errs.append(f"bad term {tn}"); continue
                 if c in pl: errs.append(f"{c} dup")
-                pl[c] = (t, l)
-        cr = lambda c: spec[c]["pl"][f"{pl[c][0]}|{pl[c][1]}"][0]
-        cnt = lambda c: spec[c]["pl"][f"{pl[c][0]}|{pl[c][1]}"][1]
+                pl[c] = (b_to_l[bt], l)
+        cr = lambda c: spec[c]["pl"][f"{TO_BROWSER_IDX[pl[c][0]]}|{pl[c][1]}"][0]
+        cnt = lambda c: spec[c]["pl"][f"{TO_BROWSER_IDX[pl[c][0]]}|{pl[c][1]}"][1]
         pb = r["phys_b"]
         need = REQ_ESE + ["MAT 131", "MAT 132", "MAT 203", "MAT 211", "MAT 303", "CHE 131"]
-        need += ["PHY 125", "PHY 126", "PHY 127", "PHY 133", "PHY 134"] if pb else ["PHY 131", "PHY 132"]
+        need += ["PHY 125", "PHY 126", "PHY 127"] if pb else ["PHY 131", "PHY 132"]
         for c in need:
             if c not in pl: errs.append(f"missing {c}")
+        if pb and any(c in pl for c in ("PHY 131", "PHY 132", "PHY 133", "PHY 134")): errs.append("mixed phys")
+        if not pb and any(c in pl for c in ("PHY 125", "PHY 126", "PHY 127", "PHY 133", "PHY 134")): errs.append("mixed phys")
         el = [c for c in pl if c.startswith("ESE") and c not in REQ_ESE]
         if len(el) != 7 or not all(f"ESE {n}" in el for n in REQ_EL): errs.append("electives")
-        if pl.get("MAT 131") != (2, "S") or pl.get("MAT 132", (9,))[0] != 3: errs.append("MAT131/132")
-        if opt.get("no_calc2_sbu") and pl.get("MAT 132") == (3, "B"): errs.append("calc2@SBU")
-        if opt.get("force_calc2_sbu") and pl.get("MAT 132") != (3, "B"): errs.append("force_calc2_sbu")
-        ce = opt.get("cross_ese", ())
+        if pl.get("MAT 131", (9,))[0] != SPRING1 or pl.get("MAT 132", (9,))[0] != SUMMER1: errs.append("MAT131/132 term")
+        if opt.get("no_calc2_sbu") and pl.get("MAT 132") == (SUMMER1, "B"): errs.append("calc2@SBU")
+        if opt.get("force_calc2_sbu") and pl.get("MAT 132") != (SUMMER1, "B"): errs.append("force_calc2_sbu")
         for c, (t, l) in pl.items():
-            if f"{t}|{l}" not in spec[c]["pl"]: errs.append(f"bad slot {c}")
+            if f"{TO_BROWSER_IDX[t]}|{l}" not in spec[c]["pl"]: errs.append(f"bad slot {c}")
             if c.startswith("ESE"):
-                if l != "B" or SEAS[t] not in off.get(c, set()): errs.append(f"ESE off {c}")
-                if opt.get("no_tentative") and c == "ESE 118" and SEAS[t] == "Summer": errs.append("118sum")
-                if t < 6 and not (ce == "all" or c in ce): errs.append(f"preSp2 {c}")
-                if 6 <= t < 8 and c in ug and ug[c]["major_restricted"] and not (c == "ESE 124" and opt.get("allow_124_tsm")):
-                    errs.append(f"TSM restr {c}")
+                if l != "B": errs.append(f"ESE@S {c}")
+                if c == "ESE 124":
+                    if t in (SUMMER1, SUMMER2): errs.append("124 non-CompE summer")
+                    if opt.get("no_cross") and t < SPRING2: errs.append("124 cross")
+                else:
+                    if SEAS[t] not in off.get(c, set()): errs.append(f"ESE off {c}")
+                    if opt.get("no_tentative") and c == "ESE 118" and SEAS[t] == "Summer": errs.append("118sum")
+                    if t < SPRING2: errs.append(f"preSp2 {c}")
+                    if t < FALL3 and c in ug and ug[c]["major_restricted"]: errs.append(f"restr<F3 {c}")
             if opt.get("no_cross") and ((PHASE[t] == "SCCC") == (l == "B")): errs.append(f"cross {c}")
         wvr = "ESE 300" in pl and "ESE 280" in pl and pl["ESE 300"][0] <= pl["ESE 280"][0]
         if wvr and opt.get("no_waiver"): errs.append("waiver forbidden")
-        if wvr and not (pl["ESE 280"][0] == pl["ESE 440"][0] and pl["ESE 300"][0] < pl["ESE 440"][0]): errs.append("waiver")
-        if pb and (pl["PHY 133"][0] != pl["PHY 125"][0] or pl["PHY 134"][0] != pl["PHY 126"][0]): errs.append("labs")
+        if not wvr and opt.get("force_waiver"): errs.append("waiver required")
+        if "CHE 131" in pl and pl["CHE 131"][0] < SPRING2 and pl["CHE 131"][1] == "B":
+            errs.append("CHE 131 @SBU during SCCC forbidden")
         if opt.get("force_phys_b") is True and not pb: errs.append("force_phys_b=True")
         if opt.get("force_phys_b") is False and pb: errs.append("force_phys_b=False")
         for c, (t, l) in pl.items():
             dn = {p for p, (s, _) in pl.items() if s < t}
             sm = {p for p, (s, _) in pl.items() if s <= t}
-            if c in manual:
-                for p in manual[c][0]:
-                    if p not in (sm if manual[c][1] else dn): errs.append(f"{c} pre {p}")
+            for p in manual_pre.get(c, ()):
+                if p not in dn: errs.append(f"{c} pre {p}")
+            for p in manual_co.get(c, ()):
+                if p not in sm: errs.append(f"{c} co {p}")
             if c in ug or c in USER_PRE:
                 ex = USER_PRE.get(c) or ug[c]["prereq"]
                 if not ev(TRUE if (c == "ESE 300" and wvr) else ex, dn): errs.append(f"{c} ug pre")
-            if c in ug and not ev(ug[c]["coreq"], sm): errs.append(f"{c} coreq")
+            if c in ug and not ev(ug[c]["coreq"], sm): errs.append(f"{c} ug co")
             if c in ug and ug[c]["standing"] and BASE_CR + sum(cr(p) for p in dn) < STANDING[ug[c]["standing"]]:
                 errs.append(f"{c} stand")
             if c == "ESE 440" and sum(1 for p in dn if p in el) < 2: errs.append("440 el")
         eu = 0
         tot_by_t = [0] * NT
-        for t, tn in enumerate(TERMS):
-            cs = [c for c, _ in P[tn]]
+        for t in range(NT):
+            cs = [c for c, _ in P[TERMS[t]]]
             tot_t = sum(cr(c) for c in cs)
             tot_by_t[t] = tot_t
-            cap = opt.get("spring2_cap", FS_CAP) if t == SPRING2 else FS_CAP if t in FS else SUM_CAP if t in SUMMER else WIN_CAP
-            if t and tot_t > cap: errs.append(f"{tn} cap")
-            if t in WINTER and len(cs) > 1: errs.append(f"{tn} >1 win")
-            if t in SUMMER and sum(1 for c in cs if c in set(opt.get("hard_set", ()))) > 1: errs.append(f"{tn} hard")
-            n = sum(cnt(c) for c in cs if not (t in (6, 7) and spec[c]["ese_w"]))
-            if t in (6, 7):
-                ese = sum(spec[c]["ese_w"].get(str(t), 0) for c in cs if spec[c]["ese_w"])
+            cap = opt.get("spring2_cap", FS_CAP) if t == SPRING2 else FS_CAP if t in FS else SUM_CAP
+            if t and tot_t > cap: errs.append(f"{TERMS[t]} cap")
+            if t in SUMMER and sum(1 for c in cs if c in set(opt.get("hard_set", ()))) > 1: errs.append(f"{TERMS[t]} hard")
+            n = sum(cnt(c) for c in cs if not (t in (SPRING2, SUMMER2) and spec[c]["ese_w"]))
+            if t in (SPRING2, SUMMER2):
+                ese = sum(spec[c]["ese_w"].get(str(TO_BROWSER_IDX[t]), 0) for c in cs if spec[c]["ese_w"])
                 eu += ese; n += min(ese, max(0, opt.get("ese_tsm", ESE_TSM_MAX) - (eu - ese)))
-            if t in MIN12 and not (t == SPRING2 and opt.get("spring2_zero")) and n < 12: errs.append(f"{tn} <12")
+            if t in MIN12 and n < 12: errs.append(f"{TERMS[t]} <12")
             if t == OPT_FS and cs and n < 12: errs.append("F5 <12")
         if opt.get("visit_caps"):
-            if sum(cr(c) for c, (t, l) in pl.items() if l == "B" and t < 6) > 24: errs.append("vc24")
-            for tfs in (2, 4):
-                if sum(cr(c) for c, (t, l) in pl.items() if l == "B" and t == tfs) > 9: errs.append(f"vc9 {tfs}")
-        # Bucket option constraints & stored-metric consistency
-        fs_act = [t for t in (2, 4, 6, 8, 10, 12, 14, 16) if not (opt.get("no_f5") and t == 16)]
+            if sum(cr(c) for c, (t, l) in pl.items() if l == "B" and t < SPRING2) > VISIT_TOT_CAP: errs.append("vc24")
+            for tfs in (SPRING1, FALL2):
+                if sum(cr(c) for c, (t, l) in pl.items() if l == "B" and t == tfs) > VISIT_FS_CAP: errs.append(f"vc9 {tfs}")
+        fs_act = [t for t in FS if t > 0 and not (opt.get("no_f5") and t == OPT_FS)]
         calc_peak = max(tot_by_t[t] for t in fs_act)
         calc_ex12 = sum(max(0, tot_by_t[t] - 12) for t in fs_act)
-        used_ce = [tot_by_t[t] for t in (8, 10, 12, 14, 16) if tot_by_t[t] > 0]
+        used_ce = [tot_by_t[t] for t in (6, 7, 9, 10, 12) if tot_by_t[t] > 0]
         calc_sprd = max(used_ce) - min(used_ce)
-        calc_waste = sum(cr(c) for c in pl if spec[c]["waste"])
         ge_used_list = [c for c in pl if c in GE_IDS]
-        ge_out = sum(1 for c in ge_used_list if not (pl[c][1] == "S" and pl[c][0] in (2, 3, 4)))
         if opt.get("max_fs_load") is not None:
             for t in fs_act:
                 if (t != SPRING2 or opt.get("cap_includes_spring2")) and tot_by_t[t] > opt["max_fs_load"]:
@@ -705,31 +717,31 @@ def _verify_chunk(off, ug, chunk, start_idx):
         if opt.get("force_s3_free") and tot_by_t[SUMMER3] != 0: errs.append("force_s3_free")
         if opt.get("force_s3_used") and tot_by_t[SUMMER3] == 0: errs.append("force_s3_used")
         if opt.get("min_spring2") is not None and tot_by_t[SPRING2] < opt["min_spring2"]: errs.append("min_spring2")
-        if opt.get("zero_waste") and calc_waste != 0: errs.append("zero_waste")
-        if opt.get("force_waste") and calc_waste == 0: errs.append("force_waste")
         if opt.get("no_extra_ge") and ge_used_list: errs.append("no_extra_ge")
         if opt.get("min_ge") and len(ge_used_list) < opt["min_ge"]: errs.append("min_ge")
-        if opt.get("no_ge_outside_sccc_main") and ge_out > 0: errs.append("no_ge_outside_sccc_main")
-        if opt.get("min_ge_outside_sccc") and ge_out < opt["min_ge_outside_sccc"]: errs.append("min_ge_outside_sccc")
         if opt.get("force_pair") is not None and sorted(c for c in pl if c in EXTRA_IDS) != sorted(opt["force_pair"]):
             errs.append("force_pair")
         qual = sum(cr(c) for c, (t, l) in pl.items() if spec[c]["qual"] and l == "B" and t <= SPRING2)
+        if qual < ADM_MIN: errs.append("qual<10")
         tot_cr = BASE_CR + sum(cr(c) for c in pl)
         xfer = BASE_CR + sum(cr(c) for c, (_, l) in pl.items() if l == "S")
-        if qual < ADM_MIN or tot_cr < TOT_MIN or xfer > MAX_XFER or tot_cr - xfer < SBU_MIN: errs.append("deg")
-        # Stored metadata consistency
-        if (r["peak_fs"], r["excess_over_12"], r["spread_ce"], r["waste_cr"], r["ge_used"],
+        if (r["peak_fs"], r["excess_over_12"], r["spread_ce"], r["ge_used"],
             r["s3_cr"], r["s4_cr"], r["total_cr"], r["transfer_cr"], r["sbu_cr"], r["sbu_qual"],
             r["waiver"], r["used_f5"], r["calc2_sbu"], r["tent_118_summer"], r["phys_b"]) != (
-            calc_peak, calc_ex12, calc_sprd, calc_waste, len(ge_used_list),
+            calc_peak, calc_ex12, calc_sprd, len(ge_used_list),
             tot_by_t[SUMMER3], tot_by_t[SUMMER4], tot_cr, xfer, tot_cr - xfer, qual,
-            wvr, tot_by_t[OPT_FS] > 0, pl.get("MAT 132") == (3, "B"),
+            wvr, tot_by_t[OPT_FS] > 0, pl.get("MAT 132") == (SUMMER1, "B"),
             "ESE 118" in pl and SEAS[pl["ESE 118"][0]] == "Summer", "PHY 125" in pl):
             errs.append("stored metric mismatch")
         if errs:
             bad += len(errs)
             if len(err_msgs) < 15: err_msgs.append(f"VERIFY ERR #{idx} [{r['config']}] {r['bucket']}: {errs[:5]}")
     return bad, local_sigs, err_msgs
+
+
+def _verify_chunk_mp(args_t):
+    chunk, start_idx = args_t
+    return _verify_chunk(_G_OFF, _G_UG, chunk, start_idx)
 
 
 def verify_all(data, plans, workers=1):
@@ -755,10 +767,8 @@ def verify_all(data, plans, workers=1):
 
 
 def audit_bugs(data, base, plans, bstats):
-    """Verify all three AMS/v4 bugs are genuinely fixed."""
-    # Bug 1: lock x to a single valid solution & confirm enumerate_all_solutions emits EXACTLY 1 callback!
-    opt = {**base, "no_cross": True, "force_f5": True, "force_s4_free": True, "max_fs_load": 13,
-           "cap_includes_spring2": True, "max_excess12": 1, "zero_waste": True, "no_extra_ge": True}
+    opt = {**base, "visit_caps": True, "force_f5": True, "force_s4_free": True, "max_fs_load": 13,
+           "cap_includes_spring2": True, "no_extra_ge": True}
     m, ctx = build_model(data, opt)
     sv = cp_model.CpSolver(); st = sv.Solve(m)
     assert st in (cp_model.OPTIMAL, cp_model.FEASIBLE)
@@ -770,53 +780,57 @@ def audit_bugs(data, base, plans, bstats):
             self.n += 1
             if self.n >= 50: self.StopSearch()
     cb = OneCB(); sv.Solve(m, cb)
-    # Bug 3: check every previously omitted region is populated!
-    regions = {
-        "S4_used (s4_cr>0)": sum(1 for r in plans if r["s4_cr"] > 0),
-        "3sem_phys (phys_b==True)": sum(1 for r in plans if r["phys_b"]),
-        "peak_16_19": sum(1 for r in plans if r["peak_fs"] >= 16),
-        "waste_gt_0": sum(1 for r in plans if r["waste_cr"] > 0),
-        "124_with_GE": sum(1 for r in plans if r["config"].startswith("124") and r["ge_used"] > 0),
-        "physB_with_GE": sum(1 for r in plans if r["config"].startswith("physB") and r["ge_used"] > 0),
-        "hard_with_GE": sum(1 for r in plans if r["config"].startswith("hard") and r["ge_used"] > 0),
-        "GE_outside_SCCC_main": sum(1 for r in plans if any(c in GE_IDS and not (l == "S" and t in (2, 3, 4)) for t, tn in enumerate(TERMS) for c, l in r["plan"][tn])),
-        "noT_pk13_ex12_gt_4": sum(1 for r in plans if "noT" in r["config"] and r["peak_fs"] == 13 and r["excess_over_12"] > 4),
-    }
-    zero_buckets = [(c, b, g, q, st) for c, b, g, q, st in bstats if g == 0]
     pairs_check = [tuple(sorted((EXTRA_IDS[i], EXTRA_IDS[j]))) for i in range(len(EXTRA_IDS)) for j in range(i + 1, len(EXTRA_IDS))]
-    unsorted_pairs = sum(1 for p in pairs_check if p != tuple(sorted(p)))
-    extra_pairs_seen = len({tuple(sorted(r["extra_electives"])) for r in plans})
-    regions["calc2_at_SBU"] = sum(1 for r in plans if r["calc2_sbu"])
-    regions["MAT211_Su1_SBU"] = sum(1 for r in plans if any(c == "MAT 211" and l == "B" for c, l in r["plan"]["Summer 1"]))
-    regions["physB_0GE_waste"] = sum(1 for r in plans if r["phys_b"] and r["ge_used"] == 0 and r["waste_cr"] > 0)
-    regions["F5_pk15"] = sum(1 for r in plans if r["used_f5"] and r["peak_fs"] == 15)
-    regions["Sp2_gt13_CompE_pk13"] = sum(1 for r in plans if r["sp2_cr"] > 13 and max(v for k, v in r["fs_loads"].items() if k != "Spring 2") <= 13)
-    return {"bug1_callbacks_for_fixed_x": cb.n, "unsorted_pairs": unsorted_pairs,
-            "extra_pairs_covered": f"{extra_pairs_seen}/36", "bug2_zero_buckets": zero_buckets, "bug3_regions": regions}
+    regions = {
+        "S4_used": sum(1 for r in plans if r["s4_cr"] > 0),
+        "3sem_phys_125_127": sum(1 for r in plans if r["phys_b"]),
+        "ESE124_early_SCCC": sum(1 for r in plans if r["ese124"].startswith(("Spring 1", "Fall 2"))),
+        "ESE124_TSM": sum(1 for r in plans if r["ese124"].startswith("Spring 2")),
+        "PHY_in_CompE_summer": sum(1 for r in plans if any(c.startswith("PHY ") for tn in ("Summer 3", "Summer 4") for c, _ in r["plan"][tn])),
+        "GE_used_any": sum(1 for r in plans if r["ge_used"] > 0),
+        "GE_0": sum(1 for r in plans if r["ge_used"] == 0),
+        "MAT211_Su1_SBU": sum(1 for r in plans if any(c == "MAT 211" and l == "B" for c, l in r["plan"]["Summer 1"])),
+        "MAT_PHY_at_SBU_SCCC": sum(1 for r in plans if any(c.startswith(("MAT ", "PHY ")) and l == "B" for tn in ("Spring 1", "Summer 1", "Fall 2") for c, l in r["plan"][tn])),
+        "calc2_at_SBU": sum(1 for r in plans if r["calc2_sbu"]),
+        "waiver_used": sum(1 for r in plans if r["waiver"]),
+        "waiver_no_same_term_440": sum(1 for r in plans if r["waiver"] and any(c == "ESE 280" for tn in TERMS for c, _ in r["plan"][tn]) and
+                                       next(t for t, tn in enumerate(TERMS) for c, _ in r["plan"][tn] if c == "ESE 280") !=
+                                       next(t for t, tn in enumerate(TERMS) for c, _ in r["plan"][tn] if c == "ESE 440")),
+        "summer_10cr": sum(1 for r in plans if any(sum(r["courses"][c]["pl"][f"{TO_BROWSER_IDX[t]}|{l}"][0] for c, l in r["plan"][TERMS[t]]) == 10 for t in SUMMER)),
+        "winter_used": sum(1 for r in plans if any(r["plan"][wn] for wn in ("Winter 1", "Winter 2", "Winter 3", "Winter 4"))),
+        "CHE_at_SBU_SCCC": sum(1 for r in plans if any(c == "CHE 131" and l == "B" for tn in ("Spring 1", "Summer 1", "Fall 2") for c, l in r["plan"][tn])),
+        "wvr_bucket_no_waiver": sum(1 for r in plans if r["bucket"].endswith("-wvr") and not r["waiver"]),
+    }
+    return {
+        "bug1_callbacks_for_fixed_x": cb.n,
+        "unsorted_pairs": sum(1 for p in pairs_check if p != tuple(sorted(p))),
+        "extra_pairs_covered": f"{len({tuple(sorted(r['extra_electives'])) for r in plans})}/36",
+        "zero_buckets": [(c, b, g, q, st) for c, b, g, q, st in bstats if g == 0],
+        "regions": regions,
+    }
 
 
 def fmt_detail(r, idx):
     C, opt = r["courses"], r["options"]
     fs = "/".join(f"{k.replace('Spring ', 'Sp').replace('Fall ', 'F')}:{v}" for k, v in r["fs_loads"].items())
-    out = [f"--- #{idx} [{r['config']}] ({r['bucket']}) | last={r['last_term']} | peak={r['peak_fs']} cr | ex12={r['excess_over_12']} | sprd={r['spread_ce']} | S3={r['s3_cr']} S4={r['s4_cr']} | GE={r['ge_used']} | waste={r['waste_cr']} | wvr={'Y' if r['waiver'] else 'N'} | 118s={'Y' if r['tent_118_summer'] else 'N'} | physB={'Y' if r['phys_b'] else 'N'} | {fs} ---",
+    out = [f"--- #{idx} [{r['config']}] ({r['bucket']}) | last={r['last_term']} | peak={r['peak_fs']} cr | ex12={r['excess_over_12']} | sprd={r['spread_ce']} | S3={r['s3_cr']} S4={r['s4_cr']} | GE={r['ge_used']} | wvr={'Y' if r['waiver'] else 'N'} | 118s={'Y' if r['tent_118_summer'] else 'N'} | physB={'Y' if r['phys_b'] else 'N'} | {fs} ---",
            "  Fall 1    [SCCC done] 14 cr: SPN 111, COM 100, WRT 102, MAT 120X, TCE 100"]
     cum, ese_rem = BASE_CR, opt.get("ese_tsm", ESE_TSM_MAX)
     for t in range(1, NT):
+        bt = TO_BROWSER_IDX[t]
         cs = r["plan"][TERMS[t]]
         if not cs:
             if SEAS[t] in ("Fall", "Spring") or t == SUMMER4: out.append(f"  {TERMS[t]:9s} [{PHASE[t]:9s}]  - (free)")
             continue
-        tt = sum(C[c]["pl"][f"{t}|{l}"][0] for c, l in cs)
-        ct = sum(C[c]["pl"][f"{t}|{l}"][1] for c, l in cs if not (t in (6, 7) and C[c]["ese_w"]))
-        if t in (6, 7):
-            term_ese = sum(C[c]["ese_w"].get(str(t), 0) for c, _ in cs)
-            used_ese = min(ese_rem, term_ese)
-            ese_rem -= used_ese
-            ct += used_ese
+        tt = sum(C[c]["pl"][f"{bt}|{l}"][0] for c, l in cs)
+        ct = sum(C[c]["pl"][f"{bt}|{l}"][1] for c, l in cs if not (t in (SPRING2, SUMMER2) and C[c]["ese_w"]))
+        if t in (SPRING2, SUMMER2):
+            used_ese = min(ese_rem, sum(C[c]["ese_w"].get(str(bt), 0) for c, _ in cs))
+            ese_rem -= used_ese; ct += used_ese
         cum += tt
         lab = {"SCCC": "SCCC", "TSM": "SBU-TSM", "COMPE": "SBU-CompE"}[PHASE[t]]
         items = [f"opt-GE {c[3:]} ({GE_NAME[c[3:]]}, {'SBU' if l=='B' else 'SCCC'})" if c.startswith("GE-")
-                 else C[c]["label"] + (" @SBU" if l == "B" and PHASE[t] == "SCCC" else " @SCCC" if l == "S" and PHASE[t] != "SCCC" else "") + (" *" if C[c]["waste"] else "")
+                 else C[c]["label"] + (" @SBU" if l == "B" and PHASE[t] == "SCCC" else " @SCCC" if l == "S" and PHASE[t] != "SCCC" else "")
                  for c, l in cs]
         out.append(f"  {TERMS[t]:9s} [{lab:9s}] {tt:2d} cr ({ct:2d} cnt) cum {cum:3d}: " + ", ".join(items))
     out.append(f"  Totals: {r['total_cr']} cr (SCCC {r['transfer_cr']}, SBU {r['sbu_cr']}, qual@SBU<=Sp2 {r['sbu_qual']}, ESE124={r['ese124']}, extra=[{', '.join(r['extra_electives'])}])\n")
@@ -827,52 +841,103 @@ def fmt_compact(r, idx):
     fs = " ".join(f"{k.replace('Spring ', 'Sp').replace('Fall ', 'F')}={v}" for k, v in r["fs_loads"].items())
     C, parts = r["courses"], []
     for t in range(1, NT):
+        bt = TO_BROWSER_IDX[t]
         cs = r["plan"][TERMS[t]]
         if not cs: continue
-        tn = TERMS[t].replace("Spring ", "Sp").replace("Summer ", "Su").replace("Fall ", "F").replace("Winter ", "Wi")
-        tt = sum(C[c]["pl"][f"{t}|{l}"][0] for c, l in cs)
+        tn = TERMS[t].replace("Spring ", "Sp").replace("Summer ", "Su").replace("Fall ", "F")
+        tt = sum(C[c]["pl"][f"{bt}|{l}"][0] for c, l in cs)
         sn = lambda c, l: (f"GE:{c[3:]}@{'B' if l=='B' else 'S'}" if c.startswith("GE-")
                            else f"E{c[4:]}" if c.startswith("ESE ")
                            else (f"M{c[4:]}" if c.startswith("MAT ") else f"P{c[4:]}" if c.startswith("PHY ") else "CHE" if c == "CHE 131" else c.replace(" ", ""))
-                           + ("@B" if l == "B" and PHASE[t] == "SCCC" else "@S" if l == "S" and PHASE[t] != "SCCC" else "") + ("*" if C[c]["waste"] else ""))
+                           + ("@B" if l == "B" and PHASE[t] == "SCCC" else "@S" if l == "S" and PHASE[t] != "SCCC" else ""))
         parts.append(f"{tn}({tt}):" + ",".join(sn(c, l) for c, l in cs))
-    return (f"#{idx:04d} [{r['config']}] {r['bucket']} | last={r['last_term']} pk={r['peak_fs']} ex12={r['excess_over_12']} sprd={r['spread_ce']} "
-            f"S3={r['s3_cr']} S4={r['s4_cr']} W={r['winter_cr']} GE={r['ge_used']} wst={r['waste_cr']} wvr={'Y' if r['waiver'] else 'N'} "
+    return (f"#{idx:04d} [{','.join(r.get('configs', [r['config']]))}] {r['bucket']} | last={r['last_term']} pk={r['peak_fs']} ex12={r['excess_over_12']} sprd={r['spread_ce']} "
+            f"S3={r['s3_cr']} S4={r['s4_cr']} GE={r['ge_used']} wvr={'Y' if r['waiver'] else 'N'} "
             f"118s={'Y' if r['tent_118_summer'] else 'N'} pb={'Y' if r['phys_b'] else 'N'} tot={r['total_cr']} | {fs}\n  " + " | ".join(parts) + "\n")
 
 
+def matching_configs(rec):
+    """Return every named config satisfied by this unique schedule (fixes global-seen config hiding)."""
+    P, spec = rec["plan"], rec["courses"]
+    pl = {}
+    for bt, tn in enumerate(BROWSER_TERMS):
+        for c, l in P[tn]:
+            pl[c] = (bt, l)
+    has_cross = any((PHASE[TO_BROWSER_IDX.index(t)] == "SCCC") == (l == "B") for c, (t, l) in pl.items())
+    uses_118_sum = "ESE 118" in pl and BROWSER_TERMS[pl["ESE 118"][0]].startswith("Summer")
+    pb = rec["phys_b"]
+    calc2_b = pl.get("MAT 132") == (BROWSER_TERMS.index("Summer 1"), "B")
+    cr = lambda c: spec[c]["pl"][f"{pl[c][0]}|{pl[c][1]}"][0]
+    sp1, f2, sp2 = BROWSER_TERMS.index("Spring 1"), BROWSER_TERMS.index("Fall 2"), BROWSER_TERMS.index("Spring 2")
+    vc_ok = (sum(cr(c) for c, (t, l) in pl.items() if l == "B" and t < sp2) <= VISIT_TOT_CAP
+             and sum(cr(c) for c, (t, l) in pl.items() if l == "B" and t == sp1) <= VISIT_FS_CAP
+             and sum(cr(c) for c, (t, l) in pl.items() if l == "B" and t == f2) <= VISIT_FS_CAP)
+    cfgs = []
+    if not pb and vc_ok:
+        cfgs.append("S")
+        if not uses_118_sum: cfgs.append("S-noT")
+    if not pb and not has_cross:
+        cfgs.append("nocross")
+        if not uses_118_sum: cfgs.append("nocross-noT")
+    if pb and vc_ok:
+        cfgs.append("physB")
+        if not uses_118_sum: cfgs.append("physB-noT")
+    if vc_ok and calc2_b:
+        cfgs.append("calc2-SBU")
+    return cfgs
+
+
+class _TeeStream:
+    """Mirror stdout to logs.txt (overwritten on every run)."""
+    def __init__(self, stream, log_file):
+        self._stream, self._log = stream, log_file
+
+    def write(self, data):
+        self._stream.write(data)
+        self._log.write(data)
+        return len(data)
+
+    def flush(self):
+        self._stream.flush()
+        self._log.flush()
+
+
 def main():
+    global _G_DATA
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cap", type=int, default=5000)
+    ap.add_argument("--cap", type=int, default=5500)
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 4)
     args = ap.parse_args()
+    log_path = HERE / "logs.txt"
+    orig_stdout = sys.stdout
+    with open(log_path, "w") as log_fh:
+        sys.stdout = _TeeStream(orig_stdout, log_fh)
+        try:
+            _run_main(args)
+        finally:
+            sys.stdout.flush()
+            sys.stdout = orig_stdout
+
+
+def _run_main(args):
+    global _G_DATA
     t0, cpu0, data = time.time(), os.times(), load_data()
-    base = dict(cse101_done=False, no_f5=False, no_waiver=False, no_tentative=False, cross_ese=(),
-                ese_tsm=3, spring2_zero=True, hard_set=HARD_DEF, optional_ge=True, no_calc2_sbu=True)
+    _G_DATA = data
+    # Keep no_calc2_sbu=True on standard S/S-noT/physB/physB-noT so MAT 132 @SBU doesn't crowd out
+    # SCCC-Calc-2 cross-enrollment plans; dedicated calc2-SBU buckets explicitly set no_calc2_sbu=False, force_calc2_sbu=True.
+    base = dict(no_f5=False, no_waiver=False, no_tentative=False, ese_tsm=ESE_TSM_MAX,
+                hard_set=HARD_DEF, no_calc2_sbu=True)
+    # hardN/hardW removed; ESE 305 is now inside HARD_DEF; ESE 124 allowed after Fall 1 (except non-CompE summers) in all cross configs
     configs = [
+        ("S",           dict(visit_caps=True)),
+        ("S-noT",       dict(visit_caps=True, no_tentative=True)),
         ("nocross",     dict(no_cross=True)),
         ("nocross-noT", dict(no_cross=True, no_tentative=True)),
-        ("S",           {}),
-        ("S-noT",       dict(no_tentative=True)),
-        ("S-VC",        dict(visit_caps=True)),
-        ("S-noT-VC",    dict(visit_caps=True, no_tentative=True)),
-        ("124c",        dict(cross_ese=("ESE 124",))),
-        ("124c-noT",    dict(cross_ese=("ESE 124",), no_tentative=True)),
-        ("124t",        dict(allow_124_tsm=True)),
-        ("124t-noT",    dict(allow_124_tsm=True, no_tentative=True)),
-        ("124b",        dict(cross_ese=("ESE 124",), allow_124_tsm=True)),
-        ("124b-noT",    dict(cross_ese=("ESE 124",), allow_124_tsm=True, no_tentative=True)),
-        ("physB",       dict(phy_b=True, force_phys_b=True)),
-        ("physB-noT",   dict(phy_b=True, force_phys_b=True, no_tentative=True)),
-        ("hardN",       dict(hard_set=HARD_CORE)),
-        ("hardN-noT",   dict(hard_set=HARD_CORE, no_tentative=True)),
-        ("hardW",       dict(hard_set=HARD_WIDE)),
-        ("hardW-noT",   dict(hard_set=HARD_WIDE, no_tentative=True)),
-        ("calc2-SBU",   dict(no_calc2_sbu=False, force_calc2_sbu=True)),
+        ("physB",       dict(visit_caps=True, phy_b=True, force_phys_b=True)),
+        ("physB-noT",   dict(visit_caps=True, phy_b=True, force_phys_b=True, no_tentative=True)),
+        ("calc2-SBU",   dict(visit_caps=True, no_calc2_sbu=False, force_calc2_sbu=True)),
     ]
 
-    global _G_DATA
-    _G_DATA = data
     print(f"PHASE 1: Multiprocess optimal matrix ({len(configs)*2} solves on {args.workers} processes)...", flush=True)
     seen, seen_by_pair, pair_counts, opt_plans, all_opt_plans, matrix = set(), collections.defaultdict(set), collections.Counter(), [], [], []
     opt_jobs = [(key, mode, {**base, **extra}) for key, extra in configs for mode in ("balanced", "fastest")]
@@ -880,138 +945,121 @@ def main():
         for key, mode, r in pool.map(_opt_worker, opt_jobs):
             row = {"config": key, "mode": mode, "feasible": r is not None}
             if r:
-                # Section 3 shows ONE entry per (config, mode) — never silently drop matching configs!
                 all_opt_plans.append(r)
                 sg = plan_sig(r)
                 if sg not in seen:
                     seen.add(sg)
                     sp = tuple(sorted(r["extra_electives"]))
-                    seen_by_pair[sp].add(sg)
-                    pair_counts[sp] += 1
-                    opt_plans.append(r)
+                    seen_by_pair[sp].add(sg); pair_counts[sp] += 1; opt_plans.append(r)
                 row.update(last=r["last_term"], peak=r["peak_fs"], ex12=r["excess_over_12"], spread=r["spread_ce"],
-                           S3=r["s3_cr"], S4=r["s4_cr"], Sp2=r["sp2_cr"], W=r["winter_cr"], GE=r["ge_used"],
-                           waste=r["waste_cr"], waiver=r["waiver"], tent118=r["tent_118_summer"], phys_b=r["phys_b"],
+                           S3=r["s3_cr"], S4=r["s4_cr"], Sp2=r["sp2_cr"], GE=r["ge_used"],
+                           waiver=r["waiver"], tent118=r["tent_118_summer"], phys_b=r["phys_b"],
                            qual=r["sbu_qual"], ese124=r["ese124"], fs=r["fs_loads"])
-                print(f"[{time.time()-t0:5.1f}s] {key:12s} {mode:8s} | {r['last_term']:8s} pk={r['peak_fs']} ex12={r['excess_over_12']:2d} S3={r['s3_cr']} S4={r['s4_cr']} GE={r['ge_used']} pb={'Y' if r['phys_b'] else '-'} wvr={'Y' if r['waiver'] else '-'}", flush=True)
+                print(f"[{time.time()-t0:5.1f}s] {key:12s} {mode:8s} | {r['last_term']:8s} pk={r['peak_fs']} ex12={r['excess_over_12']:2d} S3={r['s3_cr']:2d} S4={r['s4_cr']:2d} GE={r['ge_used']} pb={'Y' if r['phys_b'] else '-'} wvr={'Y' if r['waiver'] else '-'} 124={r['ese124']}", flush=True)
             matrix.append(row)
 
-    print(f"\nPHASE 2: Parallel pair-filtered exact enumeration (cap={args.cap}, workers={args.workers})...", flush=True)
+    print(f"\nPHASE 2: 36-way pair-partitioned multiprocess enumeration (cap={args.cap}, workers={args.workers})...", flush=True)
     all_plans = list(opt_plans)
+    # Main configs (balanced + fastest); dedicated calc2-SBU explicitly unlocks MAT 132 @SBU
     buckets = [
-        # Core no-cross (balanced Fall 5 + peak 15 + heavier Spring 2 + fastest Spring 4 + omitted regions)
-        ("nocross",     "F5-pk13-ex1-0GE-noW", dict(no_cross=True, no_waiver=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=1, zero_waste=True, no_extra_ge=True), 140),
-        ("nocross",     "F5-pk13-ex1-0GE",     dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=1, zero_waste=True, no_extra_ge=True), 120),
-        ("nocross",     "F5-pk13-ex3-0GE",     dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=3, zero_waste=True, no_extra_ge=True), 150),
-        ("nocross",     "F5-pk13-optGE",       dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=3, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 150),
-        ("nocross",     "F5-pk14-0GE",         dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 130),
-        ("nocross",     "F5-pk14-optGE",       dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 110),
-        ("nocross",     "F5-pk15-0GE",         dict(no_cross=True, force_f5=True, force_s4_free=True, min_peak=15, max_peak=15, zero_waste=True, no_extra_ge=True), 90),
-        ("nocross",     "F5-CEpk13-Sp2gt13",   dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=False, min_spring2=14, zero_waste=True), 90),
-        ("nocross",     "Sp4-pk15-0GE",        dict(no_cross=True, force_f5=False, force_s4_free=True, max_fs_load=15, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 120),
-        ("nocross",     "Sp4-pk15-optGE",      dict(no_cross=True, force_f5=False, force_s4_free=True, max_fs_load=15, cap_includes_spring2=True, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 110),
-        ("nocross",     "S4used-pk13-0GE",     dict(no_cross=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 90),
-        ("nocross",     "pk16-19-S4free",      dict(no_cross=True, force_s4_free=True, min_peak=16, max_peak=19, zero_waste=True), 90),
-        ("nocross",     "waste-gt0-pk14",      dict(no_cross=True, force_s4_free=True, force_waste=True, max_fs_load=14, cap_includes_spring2=True), 80),
-        ("nocross",     "GE-outside-SCCC",     dict(no_cross=True, force_s4_free=True, zero_waste=True, min_ge_outside_sccc=1, max_fs_load=14, cap_includes_spring2=True), 100),
-        # No-tentative-118 no-cross
-        ("nocross-noT", "F5-pk13-ex2-0GE",     dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=2, zero_waste=True, no_extra_ge=True), 120),
-        ("nocross-noT", "F5-pk13-ex4-0GE",     dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=4, zero_waste=True, no_extra_ge=True), 100),
-        ("nocross-noT", "F5-pk13-ex5+-optGE",  dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_excess12=5, zero_waste=True, min_ge=1), 80),
-        ("nocross-noT", "F5-pk13-optGE",       dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 100),
-        ("nocross-noT", "F5-pk14-0GE",         dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 90),
-        # Cross-enroll strict + visiting caps (incl. MAT 211 Su1@SBU, S/S-noT 0GE/Sp4/S4used)
-        ("S-VC",        "F5-pk13-ex2-0GE",     dict(visit_caps=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=2, zero_waste=True, no_extra_ge=True), 100),
-        ("S-VC",        "F5-pk13-optGE",       dict(visit_caps=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 100),
-        ("S-VC",        "Sp4-pk15-0GE",        dict(visit_caps=True, force_f5=False, force_s4_free=True, max_fs_load=15, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 80),
-        ("S-VC",        "S4used-pk13",         dict(visit_caps=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("S-noT-VC",    "F5-pk13-ex3-0GE",     dict(visit_caps=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, max_excess12=3, zero_waste=True, no_extra_ge=True), 100),
-        ("S-noT-VC",    "F5-pk13-ex5+-optGE",  dict(visit_caps=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_excess12=5, zero_waste=True, min_ge=1), 70),
-        ("S-noT-VC",    "F5-pk13-optGE",       dict(visit_caps=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 90),
-        ("S-noT-VC",    "S4used-pk13",         dict(visit_caps=True, no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("S",           "F5-pk13-0GE",         dict(force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 90),
-        ("S",           "F5-pk14-optGE",       dict(force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 80),
-        ("S",           "Sp4-pk15-0GE",        dict(force_f5=False, force_s4_free=True, max_fs_load=15, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 70),
-        ("S",           "S4used-pk13",         dict(force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("S-noT",       "F5-pk13-0GE",         dict(no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 80),
-        ("S-noT",       "F5-pk14-optGE",       dict(no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_ge_outside_sccc_main=True, min_ge=1), 80),
-        ("S-noT",       "S4used-pk13",         dict(no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        # ESE 124 early overrides (S3free, S3used, Sp4, optGE, S4used for ALL 124 configs)
-        ("124c",        "F5-pk13-S3S4free",    dict(cross_ese=("ESE 124",), force_f5=True, force_s3_free=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 80),
-        ("124c",        "F5-pk13-S3used",      dict(cross_ese=("ESE 124",), force_f5=True, force_s3_used=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("124c",        "Sp4-pk14-0GE",        dict(cross_ese=("ESE 124",), force_f5=False, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 80),
-        ("124c",        "optGE-S4free",        dict(cross_ese=("ESE 124",), force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 70),
-        ("124c",        "S4used-pk13",         dict(cross_ese=("ESE 124",), force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("124c-noT",    "F5-pk13-S3S4free",    dict(cross_ese=("ESE 124",), no_tentative=True, force_f5=True, force_s3_free=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("124c-noT",    "F5-pk13-S3used",      dict(cross_ese=("ESE 124",), no_tentative=True, force_f5=True, force_s3_used=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("124c-noT",    "S4used-pk13",         dict(cross_ese=("ESE 124",), no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124t",        "F5-pk13-0GE",         dict(allow_124_tsm=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 80),
-        ("124t",        "Sp4-pk14-0GE",        dict(allow_124_tsm=True, force_f5=False, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 70),
-        ("124t",        "optGE-S4free",        dict(allow_124_tsm=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 60),
-        ("124t",        "S4used-pk13",         dict(allow_124_tsm=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124t-noT",    "F5-pk13-0GE",         dict(allow_124_tsm=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("124t-noT",    "S4used-pk13",         dict(allow_124_tsm=True, no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124b",        "F5-pk13-S3S4free",    dict(cross_ese=("ESE 124",), allow_124_tsm=True, force_f5=True, force_s3_free=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("124b",        "F5-pk13-S3used",      dict(cross_ese=("ESE 124",), allow_124_tsm=True, force_f5=True, force_s3_used=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124b",        "Sp4-pk14-0GE",        dict(cross_ese=("ESE 124",), allow_124_tsm=True, force_f5=False, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124b",        "optGE-S4free",        dict(cross_ese=("ESE 124",), allow_124_tsm=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 50),
-        ("124b",        "S4used-pk13",         dict(cross_ese=("ESE 124",), allow_124_tsm=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124b-noT",    "F5-pk13-S3S4free",    dict(cross_ese=("ESE 124",), allow_124_tsm=True, no_tentative=True, force_f5=True, force_s3_free=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124b-noT",    "F5-pk13-S3used",      dict(cross_ese=("ESE 124",), allow_124_tsm=True, no_tentative=True, force_f5=True, force_s3_used=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("124b-noT",    "optGE-S4free",        dict(cross_ese=("ESE 124",), allow_124_tsm=True, no_tentative=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 50),
-        ("124b-noT",    "S4used-pk13",         dict(cross_ese=("ESE 124",), allow_124_tsm=True, no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        # 3-semester physics (incl. 0-GE with CSE 101 filler!)
-        ("physB",       "F5-seqB-optGE",       dict(phy_b=True, force_phys_b=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 70),
-        ("physB",       "F5-seqB-0GE-waste",   dict(phy_b=True, force_phys_b=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, force_waste=True, no_extra_ge=True), 60),
-        ("physB",       "Sp4-seqB-optGE",      dict(phy_b=True, force_phys_b=True, force_f5=False, force_s4_free=True, max_fs_load=16, cap_includes_spring2=True, zero_waste=True, min_ge=1), 60),
-        ("physB",       "S4used-seqB-optGE",   dict(phy_b=True, force_phys_b=True, force_s4_used=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 50),
-        ("physB-noT",   "F5-seqB-optGE",       dict(phy_b=True, force_phys_b=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 60),
-        ("physB-noT",   "S4used-seqB-optGE",   dict(phy_b=True, force_phys_b=True, no_tentative=True, force_s4_used=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 50),
-        # Hard sets + optGE + S4used + Calc2@SBU comparison
-        ("hardW",       "F5-pk13-0GE",         dict(hard_set=HARD_WIDE, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("hardW",       "F5-pk14-optGE",       dict(hard_set=HARD_WIDE, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, zero_waste=True, min_ge=1), 50),
-        ("hardW",       "S4used-pk13",         dict(hard_set=HARD_WIDE, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("hardW-noT",   "F5-pk13-0GE",         dict(hard_set=HARD_WIDE, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("hardN",       "F5-pk13-0GE",         dict(hard_set=HARD_CORE, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
-        ("hardN",       "S4used-pk13",         dict(hard_set=HARD_CORE, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("hardN-noT",   "F5-pk13-0GE",         dict(hard_set=HARD_CORE, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 50),
-        ("calc2-SBU",   "F5-pk13-0GE",         dict(no_calc2_sbu=False, force_calc2_sbu=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, zero_waste=True, no_extra_ge=True), 60),
+        # Main visiting-capped S (Calc 2 @SCCC; any OTHER MAT/PHY @SBU allowed during SCCC)
+        ("S",           "F5-pk13-0GE-noW",     dict(visit_caps=True, no_waiver=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 140),
+        ("S",           "F5-pk13-0GE-wvr",     dict(visit_caps=True, force_waiver=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 140),
+        ("S",           "F5-pk13-S3free-0GE",  dict(visit_caps=True, force_f5=True, force_s3_free=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 130),
+        ("S",           "F5-pk13-optGE",       dict(visit_caps=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 130),
+        ("S",           "F5-pk14-0GE",         dict(visit_caps=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, no_extra_ge=True), 120),
+        ("S",           "F5-pk15-0GE",         dict(visit_caps=True, force_f5=True, force_s4_free=True, min_peak=15, max_peak=15, no_extra_ge=True), 100),
+        ("S",           "F5-CEpk13-Sp2gt13",   dict(visit_caps=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=False, min_spring2=14), 100),
+        ("S",           "Sp4-pk14-0GE",        dict(visit_caps=True, force_f5=False, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, no_extra_ge=True), 130),
+        ("S",           "Sp4-pk15-optGE",      dict(visit_caps=True, force_f5=False, force_s4_free=True, max_fs_load=15, cap_includes_spring2=True, min_ge=1), 110),
+        ("S",           "S4used-pk13-0GE",     dict(visit_caps=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 110),
+        ("S",           "pk16-19-S4free",      dict(visit_caps=True, force_s4_free=True, min_peak=16, max_peak=19), 100),
+        # S-noT (incl. pk16-19 & F5-CEpk13-Sp2gt13)
+        ("S-noT",       "F5-pk13-0GE-wvr",     dict(visit_caps=True, no_tentative=True, force_waiver=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 130),
+        ("S-noT",       "F5-pk13-S3free-0GE",  dict(visit_caps=True, no_tentative=True, force_f5=True, force_s3_free=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 120),
+        ("S-noT",       "F5-pk13-optGE",       dict(visit_caps=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 120),
+        ("S-noT",       "F5-pk14-0GE",         dict(visit_caps=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, no_extra_ge=True), 110),
+        ("S-noT",       "F5-pk15-0GE",         dict(visit_caps=True, no_tentative=True, force_f5=True, force_s4_free=True, min_peak=15, max_peak=15, no_extra_ge=True), 90),
+        ("S-noT",       "F5-CEpk13-Sp2gt13",   dict(visit_caps=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=False, min_spring2=14), 80),
+        ("S-noT",       "S4used-pk13-0GE",     dict(visit_caps=True, no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 100),
+        ("S-noT",       "pk16-19-S4free",      dict(visit_caps=True, no_tentative=True, force_s4_free=True, min_peak=16, max_peak=19), 80),
+        # No cross-enrollment (incl. S3free, Sp2gt13, pk16-19 on nocross-noT)
+        ("nocross",     "F5-pk13-0GE-noW",     dict(no_cross=True, no_waiver=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 120),
+        ("nocross",     "F5-pk13-0GE-wvr",     dict(no_cross=True, force_waiver=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 120),
+        ("nocross",     "F5-pk13-optGE",       dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 110),
+        ("nocross",     "F5-pk14-0GE",         dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, no_extra_ge=True), 100),
+        ("nocross",     "F5-pk15-0GE",         dict(no_cross=True, force_f5=True, force_s4_free=True, min_peak=15, max_peak=15, no_extra_ge=True), 80),
+        ("nocross",     "F5-CEpk13-Sp2gt13",   dict(no_cross=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=False, min_spring2=14), 80),
+        ("nocross",     "Sp4-pk14-0GE",        dict(no_cross=True, force_f5=False, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, no_extra_ge=True), 120),
+        ("nocross",     "Sp4-pk15-optGE",      dict(no_cross=True, force_f5=False, force_s4_free=True, max_fs_load=15, cap_includes_spring2=True, min_ge=1), 90),
+        ("nocross",     "S4used-pk13-0GE",     dict(no_cross=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 90),
+        ("nocross",     "pk16-19-S4free",      dict(no_cross=True, force_s4_free=True, min_peak=16, max_peak=19), 80),
+        ("nocross-noT", "F5-pk13-0GE",         dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 110),
+        ("nocross-noT", "F5-pk13-S3free-0GE",  dict(no_cross=True, no_tentative=True, force_f5=True, force_s3_free=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 90),
+        ("nocross-noT", "F5-pk13-optGE",       dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 100),
+        ("nocross-noT", "F5-pk14-0GE",         dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, no_extra_ge=True), 90),
+        ("nocross-noT", "F5-pk15-0GE",         dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, min_peak=15, max_peak=15, no_extra_ge=True), 80),
+        ("nocross-noT", "F5-CEpk13-Sp2gt13",   dict(no_cross=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=False, min_spring2=14), 70),
+        ("nocross-noT", "S4used-pk13-0GE",     dict(no_cross=True, no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 80),
+        ("nocross-noT", "pk16-19-S4free",      dict(no_cross=True, no_tentative=True, force_s4_free=True, min_peak=16, max_peak=19), 70),
+        # 3-semester physics (PHY 125/126/127, Calc 2 @SCCC; incl. physB-noT F5-pk14 & pk16-19)
+        ("physB",       "F5-pk13-optGE",       dict(visit_caps=True, phy_b=True, force_phys_b=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 120),
+        ("physB",       "F5-pk13-noW-optGE",   dict(visit_caps=True, phy_b=True, force_phys_b=True, no_waiver=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 90),
+        ("physB",       "F5-pk14-optGE",       dict(visit_caps=True, phy_b=True, force_phys_b=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, min_ge=1), 90),
+        ("physB",       "Sp4-pk15-optGE",      dict(visit_caps=True, phy_b=True, force_phys_b=True, force_f5=False, force_s4_free=True, max_fs_load=15, cap_includes_spring2=True, min_ge=1), 90),
+        ("physB",       "S4used-pk13-optGE",   dict(visit_caps=True, phy_b=True, force_phys_b=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 80),
+        ("physB",       "pk16-19-optGE",       dict(visit_caps=True, phy_b=True, force_phys_b=True, force_s4_free=True, min_peak=16, max_peak=19, min_ge=1), 80),
+        ("physB-noT",   "F5-pk13-optGE",       dict(visit_caps=True, phy_b=True, force_phys_b=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 100),
+        ("physB-noT",   "F5-pk14-optGE",       dict(visit_caps=True, phy_b=True, force_phys_b=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, min_ge=1), 80),
+        ("physB-noT",   "S4used-pk13-optGE",   dict(visit_caps=True, phy_b=True, force_phys_b=True, no_tentative=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 80),
+        ("physB-noT",   "pk16-19-optGE",       dict(visit_caps=True, phy_b=True, force_phys_b=True, no_tentative=True, force_s4_free=True, min_peak=16, max_peak=19, min_ge=1), 70),
+        # Dedicated Calc 2 at SBU buckets (incl. physB-calc2-SBU!)
+        ("calc2-SBU",   "F5-pk13-0GE",         dict(visit_caps=True, no_calc2_sbu=False, force_calc2_sbu=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 110),
+        ("calc2-SBU",   "F5-pk13-optGE",       dict(visit_caps=True, no_calc2_sbu=False, force_calc2_sbu=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 100),
+        ("calc2-SBU",   "Sp4-pk14-0GE",        dict(visit_caps=True, no_calc2_sbu=False, force_calc2_sbu=True, force_f5=False, force_s4_free=True, max_fs_load=14, cap_includes_spring2=True, no_extra_ge=True), 90),
+        ("calc2-SBU",   "S4used-pk13-0GE",     dict(visit_caps=True, no_calc2_sbu=False, force_calc2_sbu=True, force_s4_used=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 80),
+        ("calc2-SBU",   "noT-F5-pk13-0GE",     dict(visit_caps=True, no_calc2_sbu=False, force_calc2_sbu=True, no_tentative=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, no_extra_ge=True), 80),
+        ("calc2-SBU",   "physB-F5-pk13-optGE", dict(visit_caps=True, no_calc2_sbu=False, force_calc2_sbu=True, phy_b=True, force_phys_b=True, force_f5=True, force_s4_free=True, max_fs_load=13, cap_includes_spring2=True, min_ge=1), 90),
     ]
+    quota_sum = sum(q for _, _, _, q in buckets)
     cap_extra = max(0, args.cap - len(all_plans))
+    if len(opt_plans) + quota_sum > args.cap:
+        print(f"WARNING: --cap {args.cap} is below opt ({len(opt_plans)}) + sum(quotas) ({quota_sum}) = {len(opt_plans) + quota_sum}; honoring --cap strictly.", flush=True)
     found_all, bstats = enum_all_buckets_parallel(data, base, buckets, cap_extra, seen, seen_by_pair, pair_counts, workers=args.workers)
     all_plans.extend(found_all)
+    for r in all_plans:
+        r["configs"] = matching_configs(r)
     for ckey, blab, got, quota, status in bstats:
         print(f"  {ckey:12s} {blab:18s} -> +{got:3d}/{quota:3d} ({status})", flush=True)
     print(f"[{time.time()-t0:5.1f}s] Phase 2 complete: +{len(found_all)} unique plans -> tot={len(all_plans)}", flush=True)
 
     cfg_rk = {k: i for i, (k, _) in enumerate(configs)}
-    all_plans.sort(key=lambda r: (int(r["calc2_sbu"]), r["s4_cr"] > 0, r["s4_cr"], r["waste_cr"], r["peak_fs"],
-                                  r["excess_over_12"], r["spread_ce"], r["ge_used"], r["winter_cr"], r["s3_cr"],
-                                  cfg_rk.get(r["config"], 99), r["config"]))
+    all_plans.sort(key=lambda r: (r["s4_cr"] > 0, r["s4_cr"], r["peak_fs"],
+                                  r["excess_over_12"], r["spread_ce"], r["ge_used"], r["s3_cr"],
+                                  int(r["calc2_sbu"]), cfg_rk.get(r["config"], 99), r["config"]))
 
-    print(f"\nPHASE 3: Parallel independent verification ({args.workers} workers) & bug audit...", flush=True)
+    print(f"\nPHASE 3: Parallel independent verification ({args.workers} workers) & audit...", flush=True)
     bad, dups = verify_all(data, all_plans, workers=args.workers)
     audit = audit_bugs(data, base, all_plans, bstats)
     print(f"Verify: {len(all_plans)} schedules | errors={bad} | dups={dups}")
-    print(f"Audit Bug 1 (callbacks for 1 fixed x): {audit['bug1_callbacks_for_fixed_x']} (target: 1) | unsorted_pairs={audit['unsorted_pairs']} | extra_pairs={audit['extra_pairs_covered']}")
-    print(f"Audit Bug 2 (zero-result buckets): {len(audit['bug2_zero_buckets'])} {audit['bug2_zero_buckets']}")
-    print("Audit Bug 3 (previously omitted regions):", audit["bug3_regions"])
+    print(f"Audit Bug 1: callbacks_for_fixed_x={audit['bug1_callbacks_for_fixed_x']} | unsorted_pairs={audit['unsorted_pairs']} | extra_pairs={audit['extra_pairs_covered']}")
+    print(f"Zero buckets: {audit['zero_buckets']}")
+    print("Regions:", audit["regions"])
     if bad or dups: sys.exit(1)
 
     OUT_DIR.mkdir(exist_ok=True)
     txt_p = HERE / "all_available_schedules.txt"
     with open(txt_p, "w") as f:
-        f.write("TSM_REWRITE: SCCC -> SBU TSM -> SBU CompE SCHEDULER (ALL 3 BUGS FIXED)\n" + "=" * 108 + "\n")
-        f.write(f"Unique verified schedules: {len(all_plans)} (cap {args.cap}) | errors={bad} | dups={dups}\n")
-        f.write(f"Bug 1 audit (callbacks per fixed x): {audit['bug1_callbacks_for_fixed_x']} | unsorted_pairs={audit['unsorted_pairs']} | extra_pairs={audit['extra_pairs_covered']}\n")
-        f.write(f"Bug 2 audit (0-result buckets): {len(audit['bug2_zero_buckets'])}\n")
-        f.write("Bug 3 audit (previously omitted regions): " + ", ".join(f"{k}={v}" for k, v in audit["bug3_regions"].items()) + "\n\n")
+        f.write("TSM_REWRITE: UPDATED SPECS (NO WINTERS, SUM<=10, NEW PHY/WAIVER/GE/ESE124/STANDING)\n" + "=" * 108 + "\n")
+        f.write(f"Unique verified schedules: {len(all_plans)} (cap {args.cap}, quota_sum {quota_sum}) | errors={bad} | dups={dups}\n")
+        f.write(f"Audit: callbacks_per_fixed_x={audit['bug1_callbacks_for_fixed_x']} | unsorted_pairs={audit['unsorted_pairs']} | extra_pairs={audit['extra_pairs_covered']}\n")
+        f.write("Regions: " + ", ".join(f"{k}={v}" for k, v in audit["regions"].items()) + "\n\n")
         f.write("SECTION 1: CONFIGURATION MATRIX\n" + "-" * 108 + "\n")
-        f.write(f"{'config':12s}{'mode':9s}{'ok':4s}{'last':9s}{'pk':3s}{'ex':4s}{'S3':3s}{'S4':3s}{'Sp2':4s}{'W':3s}{'GE':3s}{'pb':3s}{'wvr':4s}{'FS loads'}\n")
+        f.write(f"{'config':12s}{'mode':9s}{'ok':4s}{'last':9s}{'pk':3s}{'ex':4s}{'S3':3s}{'S4':3s}{'Sp2':4s}{'GE':3s}{'pb':3s}{'wvr':4s}{'ESE124':14s}{'FS loads'}\n")
         for r in matrix:
             if not r["feasible"]: f.write(f"{r['config']:12s}{r['mode']:9s}NO\n"); continue
-            f.write(f"{r['config']:12s}{r['mode']:9s}{'yes':4s}{r['last']:9s}{r['peak']:<3d}{r['ex12']:<4d}{r['S3']:<3d}{r['S4']:<3d}{r['Sp2']:<4d}{r['W']:<3d}{r['GE']:<3d}{'Y' if r['phys_b'] else '-':3s}{'Y' if r['waiver'] else '-':4s}{'/'.join(str(v) for v in r['fs'].values())}\n")
-        f.write("\nSECTION 2: BUCKET COUNTS (EXACT x-ONLY NO-GOOD CUTS, PAIR-FILTERED)\n" + "-" * 108 + "\n")
+            f.write(f"{r['config']:12s}{r['mode']:9s}{'yes':4s}{r['last']:9s}{r['peak']:<3d}{r['ex12']:<4d}{r['S3']:<3d}{r['S4']:<3d}{r['Sp2']:<4d}{r['GE']:<3d}{'Y' if r['phys_b'] else '-':3s}{'Y' if r['waiver'] else '-':4s}{r['ese124']:14s}{'/'.join(str(v) for v in r['fs'].values())}\n")
+        f.write("\nSECTION 2: BUCKET COUNTS\n" + "-" * 108 + "\n")
         for ckey, blab, g, q, st in bstats:
             f.write(f"  {ckey:12s} {blab:18s}: {g:4d} / {q:4d}  [{st}]\n")
         f.write("\n\nSECTION 3: DETAILED BEST PLANS (ONE PER CONFIG + MODE)\n" + "=" * 108 + "\n\n")
@@ -1019,7 +1067,6 @@ def main():
         f.write("\nSECTION 4: ALL UNIQUE VERIFIED SCHEDULES (SORTED BEST-FIRST)\n" + "=" * 108 + "\n\n")
         for i, r in enumerate(all_plans, 1): f.write(fmt_compact(r, i))
 
-    # Deduplicate course catalogs for compact JSON matching browse_schedules.py
     cats, cidx, slim = [], {}, []
     for p in all_plans:
         ck = json.dumps(p["courses"], sort_keys=True, separators=(",", ":"))
@@ -1032,7 +1079,7 @@ def main():
     cpu1 = os.times()
     cpu_used = (cpu1.user - cpu0.user) + (cpu1.system - cpu0.system) + (cpu1.children_user - cpu0.children_user) + (cpu1.children_system - cpu0.children_system)
     eff_cores = cpu_used / max(0.01, wall)
-    print(f"\nDONE in {wall:.1f}s wall | {cpu_used:.1f}s CPU ({eff_cores:.2f}x effective cores on {args.workers} threads, {eff_cores/args.workers*100:.1f}% utilization) -> {txt_p.name} ({txt_p.stat().st_size/1024/1024:.2f} MB), schedules_v4.json ({(OUT_DIR/'schedules_v4.json').stat().st_size/1024/1024:.2f} MB)")
+    print(f"\nDONE in {wall:.1f}s wall | {cpu_used:.1f}s CPU ({eff_cores:.2f}x effective cores) -> {txt_p.name} ({txt_p.stat().st_size/1024/1024:.2f} MB), schedules_v4.json ({(OUT_DIR/'schedules_v4.json').stat().st_size/1024/1024:.2f} MB)")
 
 
 if __name__ == "__main__":

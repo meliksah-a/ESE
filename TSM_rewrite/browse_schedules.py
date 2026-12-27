@@ -75,7 +75,7 @@ def load_schedules(json_path=DEFAULT_JSON):
         # Prebuild lowercase search haystack
         course_tokens = " ".join(c for tn in TERMS for c, _l in plan.get(tn, []))
         rec["_haystack"] = (
-            f"{r['config']} {r['bucket']} {r['last_term']} "
+            f"{' '.join(r.get('configs', [r['config']]))} {r['bucket']} {r['last_term']} "
             f"{'waiver' if r['waiver'] else 'nowaiver'} "
             f"{'cross' if uses_cross else 'nocross'} "
             f"{' '.join(r.get('extra_electives', []))} {course_tokens}"
@@ -96,6 +96,7 @@ def default_filters():
         "tent118": "any",      # any | no | yes
         "e124": "any",         # any | CompE | SCCC | TSM
         "phys": "any",         # any | std | 3sem
+        "config": "any",       # any | exact config tag in configs list
         "search": "",          # free-text substring / comma-separated terms
     }
 
@@ -141,6 +142,8 @@ def matches(rec, flt):
     if flt["phys"] == "std" and rec["phys_b"]:
         return False
     if flt["phys"] == "3sem" and not rec["phys_b"]:
+        return False
+    if flt["config"] != "any" and flt["config"] not in rec.get("configs", [rec["config"]]):
         return False
     q = flt["search"].strip().lower()
     if q:
@@ -280,6 +283,8 @@ def active_filter_pills(flt):
         pills.append(f"1:124={flt['e124']}")
     if flt["phys"] != "any":
         pills.append(f"Y:phys={flt['phys']}")
+    if flt["config"] != "any":
+        pills.append(f"C:cfg={flt['config']}")
     if flt["search"].strip():
         pills.append(f"/:{flt['search'].strip()!r}")
     return pills
@@ -332,6 +337,7 @@ def run_tui(all_recs, flt, sort_mode="best", ascii_mode=False):
         filter_idx = 0
         status_msg = ""
 
+        all_cfgs = ["any"] + sorted({cfg for r in all_recs for cfg in r.get("configs", [r["config"]])})
         FILTER_SPEC = [
             ("waiver",  "ESE 300 Waiver",         ["any", "yes", "no"],               lambda v: {"any": "ANY", "yes": f"YES {ok_ic}", "no": f"NO {no_ic}"}[v]),
             ("peak",    "Max Peak FS Credits",    [None, 13, 14, 15],                 lambda v: "ANY" if v is None else f"<= {v} cr"),
@@ -343,6 +349,7 @@ def run_tui(all_recs, flt, sort_mode="best", ascii_mode=False):
             ("tent118", "Tentative Summer 118",   ["any", "no", "yes"],               lambda v: {"any": "ANY", "no": f"Not used {no_ic}", "yes": f"Used {ok_ic}"}[v]),
             ("e124",    "ESE 124 Timing",         ["any", "CompE", "SCCC", "TSM"],    lambda v: "ANY" if v == "any" else v),
             ("phys",    "Physics Sequence",       ["any", "std", "3sem"],             lambda v: {"any": "ANY", "std": "PHY 131/132", "3sem": "PHY 125/126/127"}[v]),
+            ("config",  "Config (exact tag)",     all_cfgs,                           lambda v: "ANY" if v == "any" else v),
         ]
 
         def refilter(keep_msg=False):
@@ -534,6 +541,7 @@ def run_tui(all_recs, flt, sort_mode="best", ascii_mode=False):
                     "  t  cycle tentative summer ESE 118 (ANY / Not used / Used)",
                     "  1  cycle ESE 124 timing (ANY / CompE / SCCC / TSM)",
                     "  y  cycle physics sequence (ANY / 131-132 / 125-127)",
+                    "  C  cycle exact config tag (uses multi-config 'configs' list)",
                     "  /  search courses, electives, or config names",
                     "  o  cycle sort order   |   c  clear all filters",
                     "  e  export currently filtered schedules to a .txt file",
@@ -635,6 +643,9 @@ def run_tui(all_recs, flt, sort_mode="best", ascii_mode=False):
             elif ch == ord("y"):
                 flt["phys"] = _cycle(flt["phys"], ["any", "std", "3sem"])
                 refilter()
+            elif ch == ord("C"):
+                flt["config"] = _cycle(flt["config"], all_cfgs)
+                refilter()
             elif ch == ord("o"):
                 sort_keys = [k for k, _ in SORT_MODES]
                 sort_mode = _cycle(sort_mode, sort_keys)
@@ -672,6 +683,7 @@ def main():
     ap.add_argument("--no-118-summer", action="store_true")
     ap.add_argument("--e124", choices=["any", "CompE", "SCCC", "TSM"], default="any")
     ap.add_argument("--phys", choices=["any", "std", "3sem"], default="any")
+    ap.add_argument("--config", default="any", help="Exact config tag filter (matches configs list)")
     ap.add_argument("--search", default="")
     ap.add_argument("--sort", choices=[k for k, _ in SORT_MODES], default="best")
     ap.add_argument("--ascii", action="store_true", help="Use Y/X instead of checkmark/cross icons")
@@ -694,6 +706,7 @@ def main():
         "tent118": "no" if args.no_118_summer else "any",
         "e124": args.e124,
         "phys": args.phys,
+        "config": args.config,
         "search": args.search,
     })
 
