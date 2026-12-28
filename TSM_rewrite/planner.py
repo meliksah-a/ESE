@@ -62,14 +62,11 @@ TABLE_FIELDS = (
     "elective restriction", "hd/ca restriction", "repeatable",
 )
 TABLE_FIELD_RE = re.compile(rf"(?:^|;\s*)({'|'.join(re.escape(k) for k in TABLE_FIELDS)}):\s*")
-OMITTED_LABS = {"PHY 133", "PHY 134"}
-# Explicit overrides where catalog tables reference courses outside our degree path:
-# - MAT 123 (precalc prereq on MAT 131) is satisfied by Fall 1 MAT 120X.
-# - MAT 211 lists corequisite MAT 126 (only applicable for the MAT 125 track, not MAT 131).
-# Note: ESE 346's ESE 306 requirement is now read directly from ESE.txt (corequisite: ESE 306).
-USER_PRE = {}
-USER_CO = {"MAT 211": ("true",)}
-ALIASES = {"ESE 218": "ESE 118", "MAT 123": "MAT 120X"}
+# CompE-required MAT/PHY/ESE courses eligible for the 10-credit admission qual requirement
+# (excludes MAT 120X, ESE 300, ESE 301, CHE 131, GE, and electives)
+REQ_MAT = ("MAT 131", "MAT 132", "MAT 203", "MAT 211", "MAT 303")
+REQ_PHY = ("PHY 131", "PHY 132", "PHY 125", "PHY 126", "PHY 127")
+COMP_E_QUAL = set(REQ_MAT) | set(REQ_PHY) | (set(REQ_ESE) - {"ESE 300", "ESE 301"})
 DONE0 = {"WRT 102", "SPN 111", "COM 100", "MAT 120X", "TCE 100"}
 GE = ["HUM", "GLO", "USA", "ARTS", "SBS"]
 GE_IDS = [f"GE-{g}" for g in GE]
@@ -95,10 +92,7 @@ def parse_clause(c):
             continue
         atoms = []
         for p in re.split(r"\s+and\s+", a):
-            raw_cs = [f"{x} {y}" for x, y in CODE_RE.findall(p)]
-            cs = [z for z in raw_cs if z not in OMITTED_LABS]
-            if raw_cs and not cs:
-                continue  # standalone omitted lab (e.g., PHY 133/134)
+            cs = [f"{x} {y}" for x, y in CODE_RE.findall(p)]
             atoms.append(TRUE if not cs else ("course", cs[0]) if len(cs) == 1 else ("and", [("course", z) for z in cs]))
         if atoms:
             alts.append(("and", atoms))
@@ -184,7 +178,7 @@ def dnf(expr, plan):
     if k == "true": return [frozenset()]
     if k == "false": return []
     if k == "course":
-        c = ALIASES.get(expr[1], expr[1])
+        c = expr[1]
         return [frozenset([c])] if c in plan else ([frozenset()] if c in DONE0 else [])
     if k == "or":
         out = []
@@ -200,7 +194,7 @@ def ev(expr, done):
     k = expr[0]
     if k == "true": return True
     if k == "false": return False
-    if k == "course": c = ALIASES.get(expr[1], expr[1]); return c in done or c in DONE0
+    if k == "course": c = expr[1]; return c in done or c in DONE0
     return (any if k == "or" else all)(ev(x, done) for x in expr[1])
 
 
@@ -229,36 +223,33 @@ def build_courses(data, opt):
     pids = set(non_ese_pool) | set(pool) | set(GE_IDS)
 
     def req_dnf(cid, field):
-        if field == "prereq":
-            ex = USER_PRE.get(cid) or (ug[cid]["prereq"] if cid in ug else TRUE)
-        else:
-            ex = USER_CO.get(cid) or (ug[cid]["coreq"] if cid in ug else TRUE)
+        ex = ug[cid][field] if cid in ug else TRUE
         return [sorted(a) for a in dnf(ex, pids)]
 
     def sbu_cr(cid):
         return cred[cid] if cid in cred else ug[cid]["credits"]
 
-    add("MAT 131", qual=True, prereq=req_dnf("MAT 131", "prereq"), coreq=req_dnf("MAT 131", "coreq"))
+    add("MAT 131", qual=("MAT 131" in COMP_E_QUAL), prereq=req_dnf("MAT 131", "prereq"), coreq=req_dnf("MAT 131", "coreq"))
     put("MAT 131", [SPRING1], "S", 4, 4)
     if cross: put("MAT 131", [SPRING1], "B", sbu_cr("MAT 131"), 0)
 
-    add("MAT 132", qual=True, prereq=req_dnf("MAT 132", "prereq"), coreq=req_dnf("MAT 132", "coreq"))
+    add("MAT 132", qual=("MAT 132" in COMP_E_QUAL), prereq=req_dnf("MAT 132", "prereq"), coreq=req_dnf("MAT 132", "coreq"))
     put("MAT 132", [SUMMER1], "S", 4, 4)
     if cross: put("MAT 132", [SUMMER1], "B", sbu_cr("MAT 132"), 0)
 
     for m in ("MAT 203", "MAT 211", "MAT 303"):
         crb = sbu_cr(m)
-        add(m, qual=True, prereq=req_dnf(m, "prereq"), coreq=req_dnf(m, "coreq"))
+        add(m, qual=(m in COMP_E_QUAL), prereq=req_dnf(m, "prereq"), coreq=req_dnf(m, "coreq"))
         put(m, SCCC_T, "S", 4, 4)
         if cross: put(m, SCCC_T, "B", crb, 0)
         put(m, TSM_T, "B", crb, 0)
         put(m, COMPE_T, "B", crb, crb)
 
-    # --- Physics (credits & prereq/coreq read directly from SCIENCE.txt / ESE_PROGRAM.txt; no PHY 133/134 labs) ---
+    # --- Physics (credits & prereq/coreq read directly from SCIENCE.txt / ESE_PROGRAM.txt) ---
     # physA: PHY 131 (4 cr), PHY 132 (4 cr)
     for pid in ("PHY 131", "PHY 132"):
         crp = sbu_cr(pid)
-        add(pid, "physA", qual=True, prereq=req_dnf(pid, "prereq"), coreq=req_dnf(pid, "coreq"))
+        add(pid, "physA", qual=(pid in COMP_E_QUAL), prereq=req_dnf(pid, "prereq"), coreq=req_dnf(pid, "coreq"))
         put(pid, SCCC_T, "S", crp, crp)
         if cross: put(pid, SCCC_T, "B", crp, 0)
         put(pid, TSM_T, "B", crp, crp)
@@ -268,13 +259,13 @@ def build_courses(data, opt):
     if opt.get("phy_b"):
         for pid in ("PHY 125", "PHY 126", "PHY 127"):
             crp = sbu_cr(pid)
-            add(pid, "physB", qual=True, prereq=req_dnf(pid, "prereq"), coreq=req_dnf(pid, "coreq"))
+            add(pid, "physB", qual=(pid in COMP_E_QUAL), prereq=req_dnf(pid, "prereq"), coreq=req_dnf(pid, "coreq"))
             if cross: put(pid, SCCC_T, "B", crp, 0)
             put(pid, TSM_T, "B", crp, crp)
             put(pid, COMPE_T, "B", crp, crp)
 
     # --- Chemistry (available every term; SCCC only during SCCC phase — only MAT/PHY allowed @SBU during SCCC) ---
-    add("CHE 131", label="CHE 131 (Suffolk: e.g. CHE 133)", prereq=req_dnf("CHE 131", "prereq"), coreq=req_dnf("CHE 131", "coreq"))
+    add("CHE 131", prereq=req_dnf("CHE 131", "prereq"), coreq=req_dnf("CHE 131", "coreq"))
     put("CHE 131", SCCC_T, "S", sbu_cr("CHE 131"), sbu_cr("CHE 131"))
     put("CHE 131", TSM_T, "B", sbu_cr("CHE 131"), sbu_cr("CHE 131"))
     put("CHE 131", COMPE_T, "B", sbu_cr("CHE 131"), sbu_cr("CHE 131"))
@@ -297,7 +288,7 @@ def build_courses(data, opt):
         add(code, "req" if code in REQ_ESE else "elective",
             prereq=req_dnf(code, "prereq"),
             coreq=req_dnf(code, "coreq"),
-            qual=(code in REQ_ESE and code not in ("ESE 300", "ESE 301")))
+            qual=(code in COMP_E_QUAL))
         C[code]["standing"] = ug[code]["standing"] if code in ug else 0
         for t in ALL_T:
             if code == "ESE 124":
@@ -746,12 +737,11 @@ def _verify_chunk(off, ug, chunk, start_idx):
                 if p not in dn: errs.append(f"{c} pre {p}")
             for p in manual_co.get(c, ()):
                 if p not in sm: errs.append(f"{c} co {p}")
-            if c in ug or c in USER_PRE:
-                ex = USER_PRE.get(c) or ug[c]["prereq"]
-                if not ev(TRUE if (c == "ESE 300" and wvr) else ex, dn): errs.append(f"{c} ug pre")
-            if c in ug or c in USER_CO:
-                co_ex = USER_CO.get(c) or ug[c]["coreq"]
-                if not ev(co_ex, sm): errs.append(f"{c} ug co")
+            if c in ug:
+                if not ev(TRUE if (c == "ESE 300" and wvr) else ug[c]["prereq"], dn): errs.append(f"{c} ug pre")
+                if not ev(ug[c]["coreq"], sm): errs.append(f"{c} ug co")
+            if spec[c]["qual"] != (c in COMP_E_QUAL):
+                errs.append(f"{c} qual flag mismatch")
             if c in ug and l == "B" and cr(c) != ug[c]["credits"]:
                 errs.append(f"{c} credits {cr(c)}!={ug[c]['credits']}")
             if c == "ESE 271" and not (("PHY 127" in sm) or ("PHY 132" in sm)):

@@ -1,12 +1,12 @@
 PHASE 1: Multiprocess optimal matrix (14 solves on 12 processes)...
-[  0.8s] S            balanced | Fall 5   pk=13 ex12= 1 S3= 0 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
-[  0.8s] S            fastest  | Spring 4 pk=14 ex12= 5 S3= 8 S4= 0 GE=0 pb=- wvr=- 124=Spring 2@B
-[  0.8s] S-noT        balanced | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
-[  0.8s] S-noT        fastest  | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
-[  0.8s] nocross      balanced | Fall 5   pk=13 ex12= 1 S3= 0 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
-[  0.8s] nocross      fastest  | Spring 4 pk=14 ex12= 5 S3= 8 S4= 0 GE=0 pb=- wvr=- 124=Spring 2@B
-[  0.8s] nocross-noT  balanced | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
-[  0.8s] nocross-noT  fastest  | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
+[  0.9s] S            balanced | Fall 5   pk=13 ex12= 1 S3= 0 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
+[  0.9s] S            fastest  | Spring 4 pk=14 ex12= 5 S3= 8 S4= 0 GE=0 pb=- wvr=- 124=Spring 2@B
+[  0.9s] S-noT        balanced | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
+[  0.9s] S-noT        fastest  | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
+[  0.9s] nocross      balanced | Fall 5   pk=13 ex12= 1 S3= 0 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
+[  0.9s] nocross      fastest  | Spring 4 pk=14 ex12= 5 S3= 8 S4= 0 GE=0 pb=- wvr=- 124=Spring 2@B
+[  0.9s] nocross-noT  balanced | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
+[  0.9s] nocross-noT  fastest  | Fall 5   pk=13 ex12= 1 S3= 3 S4= 0 GE=0 pb=- wvr=Y 124=Spring 2@B
 [  1.0s] physB        balanced | Fall 5   pk=13 ex12= 3 S3=10 S4= 0 GE=3 pb=Y wvr=Y 124=Spring 2@B
 [  1.0s] physB        fastest  | Spring 4 pk=15 ex12=14 S3=10 S4= 0 GE=3 pb=Y wvr=Y 124=Spring 2@B
 [  1.0s] physB-noT    balanced | Fall 5   pk=13 ex12= 3 S3=10 S4= 0 GE=3 pb=Y wvr=Y 124=Spring 2@B
@@ -45,7 +45,7 @@ PHASE 2: 36-way pair-partitioned multiprocess enumeration (cap=5500, workers=12)
   nocross      S4used-pk13-0GE    -> + 90/ 90 (capped)
   nocross      pk16-19-S4free     -> + 80/ 80 (capped)
   nocross-noT  F5-pk13-0GE        -> +110/110 (capped)
-  nocross-noT  F5-pk13-S3free-0GE -> + 58/ 90 (exhausted)
+  nocross-noT  F5-pk13-S3free-0GE -> + 59/ 90 (exhausted)
   nocross-noT  F5-pk13-optGE      -> +100/100 (capped)
   nocross-noT  F5-pk14-0GE        -> + 90/ 90 (capped)
   nocross-noT  F5-pk15-0GE        -> + 80/ 80 (capped)
@@ -68,12 +68,12 @@ PHASE 2: 36-way pair-partitioned multiprocess enumeration (cap=5500, workers=12)
   calc2-SBU    S4used-pk13-0GE    -> + 80/ 80 (capped)
   calc2-SBU    noT-F5-pk13-0GE    -> + 80/ 80 (capped)
   calc2-SBU    physB-F5-pk13-optGE -> + 90/ 90 (capped)
-[ 61.2s] Phase 2 complete: +5218 unique plans -> tot=5232
+[ 65.1s] Phase 2 complete: +5219 unique plans -> tot=5233
 
 PHASE 3: Parallel independent verification (12 workers) & audit...
-Verify: 5232 schedules | errors=0 | dups=0
+Verify: 5233 schedules | errors=0 | dups=0
 Audit Bug 1: callbacks_for_fixed_x=1 | unsorted_pairs=0 | extra_pairs=29/36
 Zero buckets: []
-Regions: {'S4_used': 620, '3sem_phys_125_127': 974, 'ESE124_early_SCCC': 97, 'ESE124_TSM': 4114, 'PHY_in_CompE_summer': 578, 'GE_used_any': 2394, 'GE_0': 2838, 'MAT211_Su1_SBU': 543, 'MAT_PHY_at_SBU_SCCC': 1302, 'calc2_at_SBU': 552, 'waiver_used': 3380, 'waiver_no_same_term_440': 875, 'summer_10cr': 2051, 'winter_used': 0, 'CHE_at_SBU_SCCC': 0, 'wvr_bucket_no_waiver': 0}
+Regions: {'S4_used': 620, '3sem_phys_125_127': 974, 'ESE124_early_SCCC': 98, 'ESE124_TSM': 4074, 'PHY_in_CompE_summer': 578, 'GE_used_any': 2394, 'GE_0': 2839, 'MAT211_Su1_SBU': 530, 'MAT_PHY_at_SBU_SCCC': 1284, 'calc2_at_SBU': 552, 'waiver_used': 3397, 'waiver_no_same_term_440': 924, 'summer_10cr': 2010, 'winter_used': 0, 'CHE_at_SBU_SCCC': 0, 'wvr_bucket_no_waiver': 0}
 
-DONE in 67.9s wall | 516.1s CPU (7.60x effective cores) -> all_available_schedules.txt (2.27 MB), schedules_v4.json (8.77 MB)
+DONE in 71.5s wall | 527.2s CPU (7.37x effective cores) -> all_available_schedules.txt (2.27 MB), schedules_v4.json (8.77 MB)
